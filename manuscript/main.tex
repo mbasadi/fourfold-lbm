@@ -1,0 +1,160 @@
+\documentclass[pre,twocolumn,superscriptaddress,showpacs,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,amsthm,bm,graphicx}
+\newtheorem{proposition}{Proposition}
+\newcommand{\e}{\mathbf{e}}
+\newcommand{\F}{\mathbf{F}}
+\newcommand{\M}{\mathbf{M}}
+
+\begin{document}
+
+\title{Kinetic origin of the fourfold deformation of drops in forced lattice Boltzmann models}
+
+\author{Mohammad Asadi}
+
+\date{\today}
+
+\begin{abstract}
+% DRAFT. To be written last. Goal, novelty, main finding; few numbers.
+Drops simulated with pseudopotential lattice Boltzmann models are not exactly round: they
+carry a small fourfold deformation that follows the lattice axes. The usual explanation is
+the limited isotropy of the interaction force. We show that the collision--streaming step
+contributes a deformation of its own, which depends on the relaxation times and changes sign.
+For the two-relaxation-time collision with Guo forcing we derive the exact condition for a
+density field to be held at rest. It depends on the relaxation times only through the
+``magic'' combination $\Lambda$, and its first relaxation-dependent anisotropic term vanishes
+at $\Lambda=1/10$, not at the value $1/12$ that removes third-order errors. Simulations confirm
+both statements.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+% DRAFT outline:
+% - Pseudopotential LBM [Shan1993, Shan1994]; isotropy of the force [Shan2006, Sbragaglia2007];
+%   forcing schemes and thermodynamic consistency [Li2012, Chen2014].
+% - Third-order analysis [HuangWu2016]: anisotropic term vanishes for alpha = 1.
+% - Observation: BGK drops still deform, with a tau-dependent sign.
+% - TRT parametrization [Ginzburg2008]: steady states depend on Lambda.
+% - This paper: exact rest condition in closed form; fifth-order anisotropy; Lambda = 1/10.
+Pseudopotential lattice Boltzmann models~\cite{Shan1993,Shan1994} represent a liquid--vapor
+interface by a short-range force on a lattice. Because the lattice has a discrete set of
+directions, a drop that should be round is slightly deformed along the lattice axes. Work on
+this lattice anisotropy has concentrated on the force: stencils that are isotropic to higher
+order reduce it~\cite{Shan2006,Sbragaglia2007}. A third-order analysis of the full
+scheme~\cite{HuangWu2016} found an anisotropic term in the pressure tensor that vanishes when
+the equilibrium has its classical form.
+
+%======================================================================
+\section{Exact rest condition}\label{sec:rest}
+
+\subsection{Scheme}
+We consider the D2Q9 lattice with velocities $\e_i$, weights $w_i$ and $c_s^2=1/3$. The
+two-relaxation-time (TRT) collision relaxes the symmetric and antisymmetric parts of each
+population pair $(i,\bar\imath)$, $\e_{\bar\imath}=-\e_i$, at rates $\omega_+$ and $\omega_-$.
+The body force $\F$ enters through the Guo source~\cite{Guo2002}, which is odd in $\e_i$ when
+the velocity vanishes; it is therefore applied with the antisymmetric prefactor
+$1-\omega_-/2$. The physical velocity is $\rho\mathbf u=\sum_i\e_i f_i+\F/2$. The BGK scheme is
+the case $\omega_+=\omega_-=1/\tau$. We write
+\begin{equation}
+\Lambda=\Big(\frac{1}{\omega_+}-\frac12\Big)\Big(\frac{1}{\omega_-}-\frac12\Big),
+\label{eq:lambda}
+\end{equation}
+so that $\Lambda=(\tau-\tfrac12)^2$ for BGK.
+
+We ask when a density field $\rho(\mathbf x)$ and a force field $\F(\mathbf x)$ admit a steady
+state with $\mathbf u=0$ everywhere. The force is left arbitrary; for a pseudopotential model it
+is a given functional of $\rho$.
+
+\subsection{Pair variables}
+Let $D_i=\e_i\cdot\nabla$, so that $e^{D_i}$ shifts a field by one link. At rest the equilibrium
+is $w_i\rho$ and the Guo source is $3w_i\,\e_i\cdot\F$. A steady state satisfies
+$f_i(\mathbf x+\e_i)=f_i^{\ast}(\mathbf x)$, the post-collision value. For a pair write
+$f_i=p+m$, $f_{\bar\imath}=p-m$, $s=(1-\omega_-/2)\,3w_i\,\e_i\cdot\F$ and $c=\cosh D_i$. The
+sum and difference of the two streaming relations give
+\begin{align}
+(c-1+\omega_+)\,p+\sinh D_i\,m&=\omega_+w_i\rho,\label{eq:pair1}\\
+\sinh D_i\,p+(c-1+\omega_-)\,m&=s.\label{eq:pair2}
+\end{align}
+Eliminating $p$, and using $\sinh^2D_i=c^2-1$ and Eq.~\eqref{eq:lambda},
+\begin{equation}
+\Big[1-2(c-1)\big(\Lambda-\tfrac14\big)\Big]\,m
+=\frac{s}{\omega_-}\Big(1+\frac{c-1}{\omega_+}\Big)-\frac{w_i\rho}{\omega_-}\sinh D_i .
+\label{eq:m}
+\end{equation}
+The rest condition is $\sum_i\e_i m_i+\F/2=0$, where the sum runs over all nine velocities
+($m_{\bar\imath}=-m_i$).
+
+\subsection{Closed form}
+Write $1/\omega_-=q+\tfrac12$ and $1/\omega_+-\tfrac12=\Lambda/q$. The right side of
+Eq.~\eqref{eq:m} splits into a part proportional to $q+\tfrac12$ and a part that depends on
+$\Lambda$ alone. Summed with $\e_i$ and added to $\F/2$, the second part cancels identically, because
+$\sum_i 3w_i\e_i\e_i=\mathbf I$. What remains is $(q+\tfrac12)$ times a $\Lambda$-dependent
+expression. With $T_i=\tanh(D_i/2)$, $\cosh^2(D_i/2)-4\Lambda\sinh^2(D_i/2)=\cosh^2(D_i/2)(1-4\Lambda T_i^2)$
+and $\sinh D_i=2\sinh(D_i/2)\cosh(D_i/2)$, this gives:
+
+\begin{proposition}\label{prop:rest}
+A steady state with zero velocity exists if and only if
+\begin{equation}
+\sum_i w_i\,\e_i\,\frac{3\,\e_i\cdot\F-2T_i\,\rho}{1-4\Lambda T_i^2}=0,
+\qquad T_i=\tanh\frac{\e_i\cdot\nabla}{2}.
+\label{eq:rest}
+\end{equation}
+\end{proposition}
+
+The operators act on fields through their power series, or exactly in Fourier space, where
+$T_i=\mathrm{i}\tan(\mathbf k\cdot\e_i/2)$. Equation~\eqref{eq:rest} agrees with a direct inversion
+of the full nine-population system to machine precision for random wave vectors, relaxation
+times and values of $\Lambda$ (\texttt{theory/exact\_rest.py}).
+
+Two consequences are immediate. First, the rest state depends on the two relaxation rates only
+through $\Lambda$; this is the steady-state parametrization of the TRT scheme~\cite{Ginzburg2008},
+here in closed form for a forced state at rest. Second, the condition is linear in $\rho$ and
+$\F$ and contains no other property of the force model.
+
+%======================================================================
+\section{Gradient expansion and anisotropy}\label{sec:expansion}
+Expanding the two scalar functions in Eq.~\eqref{eq:rest},
+\begin{align}
+\frac{2T}{1-4\Lambda T^2}={}&D+\big(\Lambda-\tfrac1{12}\big)D^3\nonumber\\
+&+\big(\Lambda^2-\tfrac{\Lambda}{4}+\tfrac1{120}\big)D^5+O(D^7),\\
+\frac{1}{1-4\Lambda T^2}={}&1+\Lambda D^2+\Lambda\big(\Lambda-\tfrac16\big)D^4+O(D^6).
+\end{align}
+Define the lattice moments $\M_n[\rho]=\sum_i w_i\e_i D_i^n\rho$. The D2Q9 weights are isotropic
+through fourth order, so $\M_1=c_s^2\nabla\rho$ and $\M_3=c_s^4\,3\nabla\nabla^2\rho$, but not
+at sixth order. Solving Eq.~\eqref{eq:rest} for $\F$ order by order gives
+\begin{align}
+\F={}&c_s^2\nabla\rho-\tfrac1{12}\M_3[\rho]+\tfrac{\Lambda}{36}\nabla\nabla^4\rho\nonumber\\
+&-\frac{\Lambda-\frac1{10}}{12}\,\M_5[\rho]+O(\nabla^7).
+\label{eq:F5}
+\end{align}
+The third-order term is isotropic and independent of the relaxation, in agreement
+with Ref.~\cite{HuangWu2016} for the classical equilibrium. The first anisotropic term that
+depends on the relaxation is the fifth-order term, and it vanishes at $\Lambda=1/10$, i.e., at
+$\tau=\tfrac12+1/\sqrt{10}\approx0.816$ for BGK. Only the isotropy of the fourth moments was used,
+so the coefficient holds for D3Q19 and D3Q27 as well.
+
+% TODO: seventh-order coefficient; Fourier form of the fourfold symbol; remainder from the force
+% stencil's own fifth-order term.
+
+%======================================================================
+\section{From the rest condition to the drop shape}\label{sec:shape}
+% TODO (main open step): solvability integral about the flat-interface solution.
+% - zeroth order: flat interface, rest iff discrete normal pressure constant (Lean proof).
+% - project the M5 term on cos(4 theta) at first order in curvature -> N_4(Lambda).
+% - a4 = R |N_4| / (15 sigma); distinguish displacement (a4 R const) from tension (a4 const).
+
+%======================================================================
+\section{Simulations}\label{sec:sims}
+% TODO: dense Lambda scan with TRT at two tau+; radii over one registration period;
+% R = 10-40; force-stencil and Guo-variant controls at Lambda = 1/10; one 3D check.
+% Preliminary (data/): BGK tau scan zero at Lambda = 0.103 +- 0.002; TRT at fixed Lambda gives
+% the same mean a4 R to 2e-4 for tau+ from 0.7 to 3.0.
+
+%======================================================================
+\section{Conclusions}\label{sec:conclusions}
+% TODO
+
+\bibliography{refs}
+
+\end{document}

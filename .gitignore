@@ -1,0 +1,14 @@
+solver/sc2d
+__pycache__/
+*.bin
+*.bin.*
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.fls
+manuscript/*.fdb_latexmk
+manuscript/*Notes.bib
+lean/.lake/
+.pytest_cache/
