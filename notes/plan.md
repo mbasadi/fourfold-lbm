@@ -3,7 +3,7 @@
 | Step | Work | Status |
 | --- | --- | --- |
 | 1 | Exact rest condition, fifth-order expansion, Lambda-only property | Closed form derived and checked; written in manuscript Secs. II-III |
-| 2 | Solvability integral for the fourfold normal load N4(Lambda) about the flat-interface orbit | Not started |
+| 2 | From the exact equations to the drop shape a4(Lambda) | In progress: exact steady equations with flow (Prop. 1), flat-interface theorem (Prop. 2), slab scans done; shape theory open |
 | 3 | Dense Lambda scan with TRT at two tau+; radii over one registration period; R = 10-40 | Not started (~1 CPU-hour) |
 | 4 | Force-stencil (FORCE_STENCIL=6,8) and Guo-variant controls at Lambda = 1/10 | Not started |
 | 5 | Second force model (free energy or another pseudopotential) and one 3D check of the zero | Not started |
@@ -27,3 +27,49 @@
   Lambda using the closed form (in 1D the condition is a scalar recurrence).
 - First order in curvature: project the M5 term on cos 4 theta; obtain N4 and decide between
   displacement (N4 ~ 1/R^2) and tension (N4 ~ 1/R).
+
+## Step 2 progress (2026-11-24)
+
+**Correction.** The first version of the rest condition used momentum only. A steady state
+also needs mass consistency (the populations must sum back to rho). Without it the staggered
+(Nyquist) modes are free, which is why a first flat-interface solver returned nonsense.
+
+**Proposition 1 (exact steady equations, with flow).** With q = tau- - 1/2, J = j/q,
+S_i = (even Guo part)/q, E_i = quadratic equilibrium, T_i = tanh(e_i.grad/2):
+
+    r_i = [3 e_i.(F + J) - 2 T_i (rho + E_i/w_i) - 2 Lambda T_i S_i/w_i] / (1 - 4 Lambda T_i^2)
+    momentum: sum_i w_i e_i r_i = J        mass: sum_i w_i T_i r_i = 0
+
+Exact (`theory/steady_symbolic.py`); holds to 2e-15 on a converged 2D drop
+(`theory/steady_check.py`). Only E_i (order u^2) breaks the Lambda-only dependence; dropping it
+leaves a residual of 1e-4 of the force. So the shape is a function of Lambda and the flow scales
+as 1/nu at fixed Lambda.
+
+**Proposition 2 (flat interfaces).** Axis-normal: static iff rho_{n+1} - rho_n = (3/2)(F_n + F_{n+1}),
+for every Lambda (extends the Lean tau = 1 result). Diagonal: no static state for any Lambda or
+force law (momentum and mass would need 2 T_1 = T_2). Slabs confirm (`data/slab_bgk.txt`,
+`data/slab_trt.txt`): axis slabs reach |u| ~ 1e-13 with Lambda-independent plateaus; diagonal
+slabs keep a normal flow ~1e-2 (scaling as 1/nu at fixed Lambda) and a Lambda-dependent vapor
+plateau.
+
+| Lambda | 0.04 | 0.09 | 0.10 | 0.1225 | 0.25 | 0.5625 | 2.25 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| diagonal slab rho_v | 0.04853 | 0.05371 | 0.05401 | 0.05471 | 0.05701 | 0.05984 | 0.06453 |
+| drop mean a4 R | -0.0327 | -0.0072 | -0.0032 | 0.0055 | 0.0405 | 0.0864 | 0.1572 |
+
+(axis slab rho_v: 0.05557-0.05692 band, independent of Lambda.) From Lambda = 0.09 to 2.25 the
+drop amplitude rises about 15 per unit of diagonal rho_v; at Lambda = 0.04 the ratio is 5. So the
+diagonal interface tracks the drop deformation but is not the whole story.
+
+**Reading.** All the relaxation dependence of the drop shape enters through non-axis orientations,
+which cannot be static and carry a steady flow. The drop's fourfold circulation is this flow.
+
+## Next for step 2
+
+1. Flat interfaces at other rational orientations, e.g. normal (2,1): same 1D reduction, steady
+   states with flow. Gives the orientation dependence of the interface state for each Lambda.
+2. A 1D steady solver for Prop. 1 (unknowns rho_n, J_n), to get flat interfaces at any Lambda
+   without running the LBM (and below the LBM stability limit).
+3. Connect to the drop: an orientation-dependent interface offset delta(theta) (displacement
+   mechanism, a4 R constant) versus an orientation-dependent load (a4 growing with R). The rise of
+   a4 R at R = 80 in the parent repo's scan may be the second.

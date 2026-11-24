@@ -6,24 +6,26 @@ on the relaxation time?
 
 ## Main results so far
 
-1. **Exact rest condition in closed form** (`theory/exact_rest.py`, manuscript Sec. II). For
-   D2Q9 TRT or BGK with Guo forcing, a density field `rho` and force `F` admit a steady state with
-   zero velocity iff
-
-       sum_i w_i e_i [3 e_i.F - 2 T_i rho] / (1 - 4 Lambda T_i^2) = 0,   T_i = tanh(e_i.grad / 2),
-
-   with `Lambda = (tau+ - 1/2)(tau- - 1/2)`. It matches the full nine-population system to
-   machine precision. Corollary: the rest state depends on the collision only through `Lambda`.
-2. **Fifth-order anisotropy** (manuscript Sec. III). Expanding gives
+1. **Exact steady equations in closed form** (manuscript Sec. II, `theory/steady_symbolic.py`,
+   `theory/steady_check.py`). For D2Q9 TRT or BGK with Guo forcing, with
+   `r_i = [3 e_i.(F + J) - 2 T_i (rho + E_i/w_i) - 2 Lambda T_i S_i/w_i] / (1 - 4 Lambda T_i^2)`,
+   `T_i = tanh(e_i.grad/2)`, `J = rho u/(tau- - 1/2)`, the fields are steady iff
+   `sum_i w_i e_i r_i = J` (momentum) and `sum_i w_i T_i r_i = 0` (mass). Holds to 2e-15 on a
+   converged drop. Up to the O(u^2) term `E_i`, the shape depends only on
+   `Lambda = (tau+ - 1/2)(tau- - 1/2)` and the flow scales as `1/nu`.
+2. **Flat interfaces** (Prop. 2): axis-normal interfaces are static for every Lambda, with a
+   Lambda-independent profile; diagonal interfaces can never be static and carry a steady flow
+   whose state depends on Lambda. Confirmed by slab runs.
+3. **Fifth-order anisotropy** (manuscript Sec. III). Expanding gives
    `F = cs^2 grad rho - M3/12 + (Lambda/36) grad lap^2 rho - ((Lambda - 1/10)/12) M5 + O(grad^7)`.
    The first relaxation-dependent anisotropic term vanishes at `Lambda = 1/10`
    (BGK `tau = 0.816`), not at the third-order value 1/12.
-3. **Simulations agree** (`data/`). The BGK tau scan changes sign at `Lambda = 0.103 +- 0.002`.
+4. **Simulations agree** (`data/`). The BGK tau scan changes sign at `Lambda = 0.103 +- 0.002`.
    TRT runs at fixed `Lambda` give the same mean `a4 R` to `2e-4` for `tau+` from 0.7 to 3.0.
 
 ## Open (see `notes/plan.md`)
 
-- Curved-interface solvability integral: from Eq. (F5) to the drop shape `a4(Lambda, R)`.
+- From the exact equations to the drop shape `a4(Lambda, R)`.
 - The small remainder `a4 R = -0.003` at `Lambda = 1/10`.
 - Dense TRT scans, force-stencil controls, one 3D check.
 
@@ -33,6 +35,7 @@ on the relaxation time?
 | --- | --- |
 | `solver/sc2d.c` | 2D Shan-Chen D2Q9 solver, BGK or TRT (`TRT_LAMBDA=<value>` sets `tau-`) |
 | `analysis/` | Shape measurement (`an.py`) and its geometry helpers (`isotropy.py`, from the parent repo) |
+| `scripts/slabscan.py` | Axis and diagonal slabs versus relaxation |
 | `scripts/scan.py` | Scan of `tau` (or `tau+` with `TRT_LAMBDA`) over several radii; fits mean and registration oscillation |
 | `theory/` | Symbolic and numerical derivations |
 | `lean/` | Lean 4 proofs of the lattice facts and the flat-interface rest condition (from the parent repo) |

@@ -46,75 +46,125 @@ scheme~\cite{HuangWu2016} found an anisotropic term in the pressure tensor that 
 the equilibrium has its classical form.
 
 %======================================================================
-\section{Exact rest condition}\label{sec:rest}
+\section{Exact steady-state equations}\label{sec:rest}
 
 \subsection{Scheme}
 We consider the D2Q9 lattice with velocities $\e_i$, weights $w_i$ and $c_s^2=1/3$. The
 two-relaxation-time (TRT) collision relaxes the symmetric and antisymmetric parts of each
 population pair $(i,\bar\imath)$, $\e_{\bar\imath}=-\e_i$, at rates $\omega_+$ and $\omega_-$.
-The body force $\F$ enters through the Guo source~\cite{Guo2002}, which is odd in $\e_i$ when
-the velocity vanishes; it is therefore applied with the antisymmetric prefactor
-$1-\omega_-/2$. The physical velocity is $\rho\mathbf u=\sum_i\e_i f_i+\F/2$. The BGK scheme is
-the case $\omega_+=\omega_-=1/\tau$. We write
+The equilibrium is the standard second-order polynomial in the velocity $\mathbf u$, and the body
+force $\F$ enters through the Guo source~\cite{Guo2002}: its odd part $3w_i\,\e_i\cdot\F$ is
+applied with the prefactor $1-\omega_-/2$, its even part
+$S_i=w_i[9(\e_i\cdot\mathbf u)(\e_i\cdot\F)-3\mathbf u\cdot\F]$ with $1-\omega_+/2$. The
+physical momentum is $\mathbf j=\rho\mathbf u=\sum_i\e_i f_i+\F/2$. The BGK scheme is the case
+$\omega_+=\omega_-=1/\tau$. We write
 \begin{equation}
 \Lambda=\Big(\frac{1}{\omega_+}-\frac12\Big)\Big(\frac{1}{\omega_-}-\frac12\Big),
+\qquad q=\frac{1}{\omega_-}-\frac12,
 \label{eq:lambda}
 \end{equation}
-so that $\Lambda=(\tau-\tfrac12)^2$ for BGK.
+so that $\Lambda=(\tau-\tfrac12)^2$ for BGK. At fixed $\Lambda$ the kinematic viscosity
+$\nu=c_s^2(1/\omega_+-\tfrac12)=c_s^2\Lambda/q$ is set by $q$.
 
-We ask when a density field $\rho(\mathbf x)$ and a force field $\F(\mathbf x)$ admit a steady
-state with $\mathbf u=0$ everywhere. The force is left arbitrary; for a pseudopotential model it
-is a given functional of $\rho$.
+We ask which fields $\rho$, $\mathbf j$ and $\F$ are steady states of the scheme. The force is
+left arbitrary; for a pseudopotential model it is a given functional of $\rho$.
 
 \subsection{Pair variables}
-Let $D_i=\e_i\cdot\nabla$, so that $e^{D_i}$ shifts a field by one link. At rest the equilibrium
-is $w_i\rho$ and the Guo source is $3w_i\,\e_i\cdot\F$. A steady state satisfies
-$f_i(\mathbf x+\e_i)=f_i^{\ast}(\mathbf x)$, the post-collision value. For a pair write
-$f_i=p+m$, $f_{\bar\imath}=p-m$, $s=(1-\omega_-/2)\,3w_i\,\e_i\cdot\F$ and $c=\cosh D_i$. The
-sum and difference of the two streaming relations give
+Let $D_i=\e_i\cdot\nabla$, so that $e^{D_i}$ shifts a field by one link. A steady state
+satisfies $f_i(\mathbf x+\e_i)=f_i^{\ast}(\mathbf x)$, where $f_i^\ast$ is the post-collision
+value. For a pair write $f_i=p+m$, $f_{\bar\imath}=p-m$, $c=\cosh D_i$ and $s=\sinh D_i$. Split
+the equilibrium into its even part $w_i\rho+E_i$, where $E_i=w_i\rho[\tfrac92(\e_i\cdot\mathbf u)^2-\tfrac32u^2]$,
+and its odd part $3w_i\,\e_i\cdot\mathbf j$. The sum and difference of the two streaming relations give
 \begin{align}
-(c-1+\omega_+)\,p+\sinh D_i\,m&=\omega_+w_i\rho,\label{eq:pair1}\\
-\sinh D_i\,p+(c-1+\omega_-)\,m&=s.\label{eq:pair2}
+(c-1+\omega_+)\,p+s\,m&=\omega_+(w_i\rho+E_i)+\big(1-\tfrac{\omega_+}{2}\big)S_i,\label{eq:pair1}\\
+s\,p+(c-1+\omega_-)\,m&=3w_i\Big[\omega_-\,\e_i\cdot\mathbf j+\big(1-\tfrac{\omega_-}{2}\big)\e_i\cdot\F\Big].\label{eq:pair2}
 \end{align}
-Eliminating $p$, and using $\sinh^2D_i=c^2-1$ and Eq.~\eqref{eq:lambda},
-\begin{equation}
-\Big[1-2(c-1)\big(\Lambda-\tfrac14\big)\Big]\,m
-=\frac{s}{\omega_-}\Big(1+\frac{c-1}{\omega_+}\Big)-\frac{w_i\rho}{\omega_-}\sinh D_i .
-\label{eq:m}
-\end{equation}
-The rest condition is $\sum_i\e_i m_i+\F/2=0$, where the sum runs over all nine velocities
-($m_{\bar\imath}=-m_i$).
+These determine $p$ and $m$ for given fields. The fields are a steady state if the populations
+return them: $\sum_i\e_i f_i+\F/2=\mathbf j$ (momentum) and $\sum_i f_i=\rho$ (mass). The second
+condition is equivalent to $\sum_i[(c-1)p+s\,m]=0$.
 
 \subsection{Closed form}
-Write $1/\omega_-=q+\tfrac12$ and $1/\omega_+-\tfrac12=\Lambda/q$. The right side of
-Eq.~\eqref{eq:m} splits into a part proportional to $q+\tfrac12$ and a part that depends on
-$\Lambda$ alone. Summed with $\e_i$ and added to $\F/2$, the second part cancels identically, because
-$\sum_i 3w_i\e_i\e_i=\mathbf I$. What remains is $(q+\tfrac12)$ times a $\Lambda$-dependent
-expression. With $T_i=\tanh(D_i/2)$, $\cosh^2(D_i/2)-4\Lambda\sinh^2(D_i/2)=\cosh^2(D_i/2)(1-4\Lambda T_i^2)$
-and $\sinh D_i=2\sinh(D_i/2)\cosh(D_i/2)$, this gives:
-
-\begin{proposition}\label{prop:rest}
-A steady state with zero velocity exists if and only if
+Solving Eqs.~\eqref{eq:pair1} and \eqref{eq:pair2}, writing $c$ and $s$ in terms of
+$T_i=\tanh(D_i/2)$, and expressing $\omega_\pm$ through $\Lambda$ and $q$, every term that
+depends on $q$ separately cancels from both conditions, apart from an overall factor. The
+algebra is short and is checked symbolically in \texttt{theory/}. Define the reduced momentum and
+even source
 \begin{equation}
-\sum_i w_i\,\e_i\,\frac{3\,\e_i\cdot\F-2T_i\,\rho}{1-4\Lambda T_i^2}=0,
-\qquad T_i=\tanh\frac{\e_i\cdot\nabla}{2}.
-\label{eq:rest}
+\hat{\mathbf J}=\frac{\mathbf j}{q},\qquad \hat S_i=\frac{S_i}{q}
+=\frac{w_i}{\rho}\big[9(\e_i\cdot\hat{\mathbf J})(\e_i\cdot\F)-3\hat{\mathbf J}\cdot\F\big],
+\end{equation}
+and for each link
+\begin{equation}
+r_i=\frac{3\,\e_i\cdot(\F+\hat{\mathbf J})-2T_i\big(\rho+E_i/w_i\big)-2\Lambda T_i\hat S_i/w_i}{1-4\Lambda T_i^2}.
+\label{eq:ri}
+\end{equation}
+
+\begin{proposition}\label{prop:steady}
+The fields $\rho$, $\mathbf j$, $\F$ are a steady state of the TRT scheme with Guo forcing if and only if
+\begin{equation}
+\sum_i w_i\,\e_i\,r_i=\hat{\mathbf J},\qquad \sum_i w_i\,T_i\,r_i=0.
+\label{eq:steady}
 \end{equation}
 \end{proposition}
 
-The operators act on fields through their power series, or exactly in Fourier space, where
-$T_i=\mathrm{i}\tan(\mathbf k\cdot\e_i/2)$. Equation~\eqref{eq:rest} agrees with a direct inversion
-of the full nine-population system to machine precision for random wave vectors, relaxation
-times and values of $\Lambda$ (\texttt{theory/exact\_rest.py}).
+The operators act through their power series, or exactly in Fourier space, where
+$T_i=\mathrm{i}\tan(\mathbf k\cdot\e_i/2)$; multiplying numerator and denominator of
+Eq.~\eqref{eq:ri} by $\cos^2(\mathbf k\cdot\e_i/2)$ removes the apparent singularity. Evaluated on
+the converged fields of a two-dimensional drop, both conditions hold to $2\times10^{-15}$, against
+a force of order $0.3$.
 
-Two consequences are immediate. First, the rest state depends on the two relaxation rates only
-through $\Lambda$; this is the steady-state parametrization of the TRT scheme~\cite{Ginzburg2008},
-here in closed form for a forced state at rest. Second, the condition is linear in $\rho$ and
-$\F$ and contains no other property of the force model.
+Three consequences follow.
+
+(i) \emph{Rest states.} With $\mathbf j=0$, Eq.~\eqref{eq:steady} reduces to
+\begin{gather}
+\sum_i w_i\,\e_i\,r_i^0=0,\qquad \sum_i w_i\,T_i\,r_i^0=0,\label{eq:rest}\\
+r_i^0=\frac{3\,\e_i\cdot\F-2T_i\,\rho}{1-4\Lambda T_i^2}.\nonumber
+\end{gather}
+The momentum condition alone leaves the staggered (Nyquist) modes free; the mass condition fixes
+them. To leading order in gradients the mass condition is the divergence of the momentum
+condition, so the two differ only at high order.
+
+(ii) \emph{Dependence on the relaxation.} The only term that is not a function of $\Lambda$ is the
+quadratic equilibrium $E_i$, of second order in the velocity. Neglecting it, the steady density is
+a function of $\Lambda$ alone and the momentum scales as $q$, i.e., as $1/\nu$ at fixed $\Lambda$.
+For the drop above, dropping $E_i$ changes the residual to $10^{-4}$ of the force. This is the
+steady-state parametrization of the TRT scheme~\cite{Ginzburg2008}, here in closed form for a
+forced, flowing state.
+
+(iii) \emph{Force model.} The conditions are linear in $\rho$ and $\F$ (at fixed $\mathbf u$) and
+contain no property of the force model.
+
+\subsection{Flat interfaces}
+For a flat interface with normal $\boldsymbol\nu$, all fields depend on $n=\e\cdot\boldsymbol\nu$
+only, and link $i$ shifts $n$ by $\sigma_i=\e_i\cdot\boldsymbol\nu$.
+
+\begin{proposition}\label{prop:flat}
+(a) An interface normal to a lattice axis is at rest if and only if
+$\rho_{n+1}-\rho_n=\tfrac32(F_n+F_{n+1})$ for all $n$, for every $\Lambda$.
+(b) An interface normal to a lattice diagonal cannot be at rest, for any $\Lambda$ and any force law.
+\end{proposition}
+
+\emph{Proof.} (a) For $\boldsymbol\nu=(1,0)$ the links with $\sigma_i=\pm1$ carry total weight
+$1/6$ each and $r_i^0$ is odd in $\sigma_i$. Both conditions in Eq.~\eqref{eq:rest} reduce to
+$T\,r^0=0$ and $r^0=0$ with $T=\tanh(\partial_n/2)$, which together require
+$3\cosh(\partial_n/2)F=2\sinh(\partial_n/2)\rho$, the stated recurrence. (b) For
+$\boldsymbol\nu=(1,1)$, $\sigma_i\in\{0,\pm1,\pm2\}$. Momentum gives $4r_1^0+r_2^0=0$ and mass gives
+$8T_1r_1^0+T_2r_2^0=0$, where $T_\sigma=\tanh(\sigma\partial_n/2)$. Since
+$2T_1-T_2=2T_1^3/(1+T_1^2)\neq0$ for every nonzero wave number, $r_1^0=r_2^0=0$, i.e.,
+$3F=2T_1\rho$ and $6F=2T_2\rho$, which forces $\rho$ to be uniform. $\square$
+
+At $\tau=1$, part (a) is the condition that the discrete normal pressure
+$P_n=\rho_n/3+(G/12)\psi_n(\psi_{n+1}+\psi_{n-1})$ be constant, which we have checked in Lean;
+Proposition~\ref{prop:flat} extends it to every relaxation time. Simulations agree: axis-normal
+slabs relax to rest ($|\mathbf u|<10^{-13}$ once converged) and their plateau densities fall in
+the same band of static states for every $\Lambda$,
+while diagonal slabs keep a steady normal flow of order $10^{-2}$ whose plateau densities change
+with $\Lambda$ and, at fixed $\Lambda$, not with $\nu$.
+% TODO: table or figure of diagonal-slab plateau densities and flow versus Lambda (data/slab_*.txt).
 
 %======================================================================
 \section{Gradient expansion and anisotropy}\label{sec:expansion}
-Expanding the two scalar functions in Eq.~\eqref{eq:rest},
+Consider the momentum condition at rest, Eq.~\eqref{eq:rest}. Expanding its two scalar functions,
 \begin{align}
 \frac{2T}{1-4\Lambda T^2}={}&D+\big(\Lambda-\tfrac1{12}\big)D^3\nonumber\\
 &+\big(\Lambda^2-\tfrac{\Lambda}{4}+\tfrac1{120}\big)D^5+O(D^7),\\
@@ -122,7 +172,7 @@ Expanding the two scalar functions in Eq.~\eqref{eq:rest},
 \end{align}
 Define the lattice moments $\M_n[\rho]=\sum_i w_i\e_i D_i^n\rho$. The D2Q9 weights are isotropic
 through fourth order, so $\M_1=c_s^2\nabla\rho$ and $\M_3=c_s^4\,3\nabla\nabla^2\rho$, but not
-at sixth order. Solving Eq.~\eqref{eq:rest} for $\F$ order by order gives
+at sixth order. Solving it for $\F$ order by order gives
 \begin{align}
 \F={}&c_s^2\nabla\rho-\tfrac1{12}\M_3[\rho]+\tfrac{\Lambda}{36}\nabla\nabla^4\rho\nonumber\\
 &-\frac{\Lambda-\frac1{10}}{12}\,\M_5[\rho]+O(\nabla^7).

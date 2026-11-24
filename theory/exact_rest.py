@@ -4,7 +4,8 @@ Claim: a steady state with zero velocity exists iff
     sum_i w_i e_i [3 e_i.F - 2 T_i rho] / (1 - 4 Lambda T_i^2) = 0,  T_i = tanh(D_i/2), D_i = e_i.grad,
 with Lambda = (tau+ - 1/2)(tau- - 1/2) (BGK: (tau - 1/2)^2).
 Checked here against the brute-force Fourier solution of the full 9-population system,
-then expanded in gradients.
+then expanded in gradients. A rest state also needs the mass condition (manuscript Prop. 1;
+steady_symbolic.py and steady_check.py).
 """
 
 import numpy as np
