@@ -22,9 +22,29 @@ def psi(r):
     return 1 - np.exp(-r)
 
 
+def force_stencil(name):
+    """Force stencils of solver/sc2d.c: "0" (D2Q9 weights), "6" and "8" (higher-order isotropy)."""
+    w1, w2, w4, w5, w8 = {
+        "0": (1 / 3, 1 / 12, 0, 0, 0),
+        "6": (4 / 15, 1 / 10, 1 / 120, 0, 0),
+        "8": (4 / 21, 4 / 45, 1 / 60, 2 / 315, 1 / 5040),
+    }[name]
+    table = {1: w1, 2: w2, 4: w4, 5: w5, 8: w8}
+    out = []
+    for dy in range(-2, 3):
+        for dx in range(-2, 3):
+            w = table.get(dx * dx + dy * dy, 0)
+            if w > 0:
+                out.append((np.array([dx, dy]), w / 3))
+    return out
+
+
 class Flat:
-    def __init__(self, normal, n, lam, q=None, g=G, rho_l=RHO_L, rho_v=RHO_V):
+    def __init__(
+        self, normal, n, lam, q=None, g=G, rho_l=RHO_L, rho_v=RHO_V, stencil="0"
+    ):
         self.g, self.rho_l, self.rho_v = g, rho_l, rho_v
+        self.stencil = force_stencil(stencil)
         self.nu = np.array(normal)
         self.n, self.lam, self.q = n, lam, q
         self.sig = E @ self.nu
@@ -36,8 +56,8 @@ class Flat:
     def force(self, r):
         p = psi(r)
         acc = np.zeros((2, self.n))
-        for j in range(9):
-            acc += W[j] * E[j][:, None] * np.roll(p, -self.sig[j])[None, :]
+        for e, w in self.stencil:
+            acc += w * e[:, None] * np.roll(p, -int(e @ self.nu))[None, :]
         return -self.g * p * acc
 
     def residual(self, x, mass):

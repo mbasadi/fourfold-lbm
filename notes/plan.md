@@ -133,3 +133,23 @@ u ~ 0.09): the O(u^2) term.
 2. What sets A (~0.03, nearly Lambda-independent below 1/4)? Compare with the fifth-order
    term and with the force-stencil remainder (FORCE_STENCIL=6, 8 runs).
 3. Robustness of B(Lambda): other G (interface width), force stencils, one 3D check.
+
+## Mechanism of B: first tests (2026-11-24, night)
+
+**Virial tension does not explain B.** `theory/tension.py`: the lattice virial of a steady flat
+state (kinetic part c_s^2 M I + sum[rho u u + (tau+ - 1/2)(uF + Fu)] from Prop. 1, plus the
+Shan-Chen bond stress). sigma_axis ~ 0.065 (Laplace value 0.059). Anisotropy
+eps = (sigma_axis - sigma_diag)/(sum) ~ +0.025 at G = -5.5, nearly Lambda-independent, decreasing
+for wider interfaces (0.011 at G = -5.0, 0.005 at G = -4.6). B is ten times smaller and changes sign
+with Lambda. So the drop shape does not follow the virial tension of flat interfaces.
+
+**Prediction recorded before map2** (`theory/predict_B.py`, `data/predict_B.json`). Zero of B where
+the diagonal steady state crosses the top of the axis band:
+
+| variant | axis band rho_v | predicted Lambda* |
+| --- | --- | --- |
+| map1 (G -5.5, D2Q9 stencil) | 0.05557-0.05693 | 0.245 (measured 0.24) |
+| G -5.0 | 0.11935-0.11950 | 0.165 |
+| G -5.8 | 0.02910-0.03237 | 0.385 |
+| force stencil 6 | 0.06119-0.06201 | 0.147 |
+| force stencil 8 | 0.07212-0.07234 | 0.131 |
