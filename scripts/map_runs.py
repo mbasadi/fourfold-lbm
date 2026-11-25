@@ -8,6 +8,7 @@ Usage: map_runs.py OUT.jsonl [--quick] [--procs N]
 """
 
 import argparse
+import functools
 import json
 import multiprocessing as mp
 import os
@@ -19,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "analysis"))
 import an
+import an3d
 import numpy as np
 
 LAMBDAS = [
@@ -86,6 +88,80 @@ def jobs2(variants=None, lams=None):
                     )
     out.sort(key=lambda j: -(j["box"] ** 2) * j["steps"])
     return out
+
+
+# map3d: D3Q19 spheres, TRT at tau+ = 1, D3Q19 force stencil.
+LAMBDAS3 = [0.1, 0.2, 0.25, 0.3, 0.35, 0.5]
+SIZES3 = {13: (64, 40000), 20: (96, 80000)}
+
+
+def jobs3d(quick=False):
+    out = []
+    sizes = {8: (32, 3000)} if quick else SIZES3
+    for lam in [0.25] if quick else LAMBDAS3:
+        for rt, (box, steps) in sizes.items():
+            for k in range(4):
+                out.append(
+                    {
+                        "dim": 3,
+                        "lam": lam,
+                        "taup": 1.0,
+                        "rt": rt,
+                        "r0": rt + 0.3 + 0.25 * k,
+                        "box": box,
+                        "steps": steps,
+                    }
+                )
+    out.sort(key=lambda j: -(j["box"] ** 3) * j["steps"])
+    return out
+
+
+def run3d(job, threads):
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d) / "f.bin"
+        snap = job["steps"] * 3 // 4
+        box = job["box"]
+        c = str(box / 2)
+        args = [
+            str(ROOT / "solver" / "sc3d"),
+            str(box),
+            str(box),
+            str(job["r0"]),
+            c,
+            c,
+            c,
+            str(job["steps"]),
+            str(out),
+            str(job["taup"]),
+            "-5.5",
+            "2.853086805802012",
+            "2.2469301651685667",
+            "0.055759661281720184",
+            str(snap),
+        ]
+        env = {
+            **os.environ,
+            "OMP_NUM_THREADS": str(threads),
+            "TRT_LAMBDA": repr(job["lam"]),
+        }
+        try:
+            subprocess.run(args, check=True, env=env, capture_output=True)
+            res = dict(job)
+            for name, path in (("", out), ("_snap", Path(f"{out}.{snap}"))):
+                a = an3d.load(path, box)
+                o = an3d.measure(a[0])
+                res["c4R" + name] = o["c4"] * o["Req"]
+                if not name:
+                    res.update(
+                        Req=o["Req"],
+                        rho_v=o["rout"],
+                        rho_l=o["rin"],
+                        umax=float(np.sqrt((a[1:4] ** 2).sum(0)).max()),
+                        rms_res=o["rms_residual"],
+                    )
+        except Exception as e:  # noqa: BLE001  (keep going; record the failure)
+            res = dict(job, error=str(e)[:300])
+    return res
 
 
 def jobs(quick=False):
@@ -183,9 +259,13 @@ if __name__ == "__main__":
     ap.add_argument(
         "--lams", help="comma-separated Lambda values for map2 (default: LAMBDAS2)"
     )
+    ap.add_argument("--three-d", action="store_true", help="D3Q19 sphere map")
+    ap.add_argument("--threads", type=int, default=1, help="OpenMP threads per 3D job")
     ap.add_argument("--procs", type=int, default=os.cpu_count())
     a = ap.parse_args()
-    if a.map2:
+    if a.three_d:
+        js = jobs3d(a.quick)
+    elif a.map2:
         js = jobs2(
             a.variants.split(",") if a.variants else None,
             [float(x) for x in a.lams.split(",")] if a.lams else None,
@@ -205,13 +285,14 @@ if __name__ == "__main__":
     ]
     print(f"{len(js)} jobs on {a.procs} processes", flush=True)
     with mp.Pool(a.procs) as pool, open(a.out, "a") as f:
-        for r in pool.imap_unordered(run, js):
+        worker = functools.partial(run3d, threads=a.threads) if a.three_d else run
+        for r in pool.imap_unordered(worker, js):
             f.write(json.dumps(r) + "\n")
             f.flush()
             print(
                 r.get("lam"),
                 r.get("rt"),
                 r.get("r0"),
-                r.get("a4R", r.get("error")),
+                r.get("a4R", r.get("c4R", r.get("error"))),
                 flush=True,
             )

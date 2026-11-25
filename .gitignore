@@ -1,4 +1,5 @@
 solver/sc2d
+solver/sc3d
 __pycache__/
 *.bin
 *.bin.*

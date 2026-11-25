@@ -177,3 +177,17 @@ Measured Lambda* = 0.430 (predicted from (1,1): 0.385; from (2,1): 0.421). With 
 cause. (2,1) crossings: map1 0.272 (measured 0.24), G -5.0 0.175 (0.162), G -5.8 0.421 (0.430).
 Measured zeros lie near the (1,1)-(2,1) range; a weighting over all non-axis orientations is the
 open step. `data/map3/`, `data/map2/fit_with_map3.json`, `data/predict_B.json` (Lambda_star_taup1).
+
+## 3D check (started 2026-11-24, ~21:30)
+
+`solver/sc3d.c` (D3Q19, TRT, Guo, D3Q19 force stencil): with Lz = 1 it reproduces sc2d to 1e-13.
+`analysis/an3d.py`: c4 (cubic harmonic, positive = bulge along axes), level from the equimolar volume.
+`theory/flat1d.py` now handles D3Q19 normals; (1,0,0) and (1,1,0) reproduce the 2D axis and diagonal
+values exactly (projection). Benchmark ~3.4e6 node updates/s/core (2 cores here).
+
+**Prediction recorded before the 3D runs.** Crossing of the top of the axis band (0.05693):
+(1,1,0) 0.245, (2,1,0) 0.272, (1,1,1) 0.328. Expect the 3D zero of B between ~0.25 and 0.33,
+above the 2D value 0.24, if the flat-interface picture holds and (1,1,1) matters.
+
+Run: 6 Lambda (0.1, 0.2, 0.25, 0.3, 0.35, 0.5) x R 13 (64^3), 20 (96^3) x 4 radii = 48 runs,
+~220 core-hours, one spot c7a.16xlarge, 16 jobs x 4 threads.

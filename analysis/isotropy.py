@@ -74,7 +74,8 @@ def periodic_centroid(weight: np.ndarray) -> np.ndarray:
         profile = weight.sum(axis=others)
         angle = 2.0 * math.pi * np.arange(length) / length
         mean = math.atan2(
-            float(np.sum(profile * np.sin(angle))), float(np.sum(profile * np.cos(angle)))
+            float(np.sum(profile * np.sin(angle))),
+            float(np.sum(profile * np.cos(angle))),
         )
         centre.append((mean % (2.0 * math.pi)) * length / (2.0 * math.pi))
     return np.array(centre)
@@ -115,7 +116,9 @@ def ray_radii(
     for _ in range(40):
         mid = 0.5 * (low + high)
         coords = centre[None, :] + mid[:, None] * directions
-        value = map_coordinates(coefficients, coords.T, order=3, mode="grid-wrap", prefilter=False)
+        value = map_coordinates(
+            coefficients, coords.T, order=3, mode="grid-wrap", prefilter=False
+        )
         go_out = (value - level > 0.0) if inside_high else (level - value > 0.0)
         low = np.where(go_out, mid, low)
         high = np.where(go_out, high, mid)
@@ -127,7 +130,9 @@ def cylinder_modes(
 ) -> dict[str, Any]:
     coefficients = spline_filter(section, order=3, mode="grid-wrap")
     excess = (
-        np.clip(section - level, 0.0, None) if inside_high else np.clip(level - section, 0.0, None)
+        np.clip(section - level, 0.0, None)
+        if inside_high
+        else np.clip(level - section, 0.0, None)
     )
     centre = periodic_centroid(excess)
     theta = 2.0 * math.pi * np.arange(N_THETA) / N_THETA
@@ -142,9 +147,9 @@ def cylinder_modes(
         modes[f"b{order}"] = float(2.0 * np.mean(delta * np.sin(order * theta)))
     kept = delta.copy()
     for order in (1, 4, 8):
-        kept -= modes[f"a{order}"] * np.cos(order * theta) + modes[f"b{order}"] * np.sin(
-            order * theta
-        )
+        kept -= modes[f"a{order}"] * np.cos(order * theta) + modes[
+            f"b{order}"
+        ] * np.sin(order * theta)
     eta_pred = sum(
         (order**2 - 1) * (modes[f"a{order}"] ** 2 + modes[f"b{order}"] ** 2) / 4.0
         for order in range(2, 13)
@@ -165,9 +170,15 @@ def cylinder_modes(
     }
 
 
-def ball_modes(field: np.ndarray, level: float, inside_high: bool, guess: float) -> dict[str, Any]:
+def ball_modes(
+    field: np.ndarray, level: float, inside_high: bool, guess: float
+) -> dict[str, Any]:
     coefficients = spline_filter(field, order=3, mode="grid-wrap")
-    excess = np.clip(field - level, 0.0, None) if inside_high else np.clip(level - field, 0.0, None)
+    excess = (
+        np.clip(field - level, 0.0, None)
+        if inside_high
+        else np.clip(level - field, 0.0, None)
+    )
     centre = periodic_centroid(excess)
     directions = fibonacci_sphere()
     radius = ray_radii(coefficients, centre, directions, level, guess, inside_high)
@@ -239,11 +250,15 @@ def synthetic(length: int, kind: str, radius: float, offset: float) -> np.ndarra
     centre = length / 2.0 + offset
     d = (grid - centre + length / 2.0) % length - length / 2.0
     if kind == "ball":
-        r = np.sqrt(d[:, None, None] ** 2 + d[None, :, None] ** 2 + d[None, None, :] ** 2)
+        r = np.sqrt(
+            d[:, None, None] ** 2 + d[None, :, None] ** 2 + d[None, None, :] ** 2
+        )
     else:
         r2d = np.sqrt(d[None, :, None] ** 2 + d[None, None, :] ** 2)
         r = np.broadcast_to(r2d, (length, length, length))
-    return 0.5 * (RHO_L + RHO_V) - 0.5 * (RHO_L - RHO_V) * np.tanh(2.0 * (r - radius) / W0)
+    return 0.5 * (RHO_L + RHO_V) - 0.5 * (RHO_L - RHO_V) * np.tanh(
+        2.0 * (r - radius) / W0
+    )
 
 
 def cmd_floor(args: argparse.Namespace) -> int:
@@ -290,7 +305,9 @@ def cmd_floor(args: argparse.Namespace) -> int:
             )
             print(length, kind, radius, label, f"{value:.3e}", flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "floor.json").write_text(json.dumps({"w0": W0, "rows": rows}, indent=1) + "\n")
+    (OUT / "floor.json").write_text(
+        json.dumps({"w0": W0, "rows": rows}, indent=1) + "\n"
+    )
     return 0
 
 
@@ -325,7 +342,9 @@ def cmd_runs(args: argparse.Namespace) -> int:
         target.write_text(json.dumps({**row, **result}, indent=1) + "\n")
         done += 1
     remaining = sum(
-        1 for row in listing["runs"] if not (cache_dir / f"{row['run_id']}.json").is_file()
+        1
+        for row in listing["runs"]
+        if not (cache_dir / f"{row['run_id']}.json").is_file()
     )
     print(json.dumps({"measured": done, "remaining": remaining}))
     return 0
@@ -387,7 +406,9 @@ def cmd_list(args: argparse.Namespace) -> int:
     replicates = json.loads((GENERATED / "replicates.json").read_text())
     for row in replicates["runs"]:
         run_dir = queue / "revision-replicates" / str(row["run_id"])
-        radius = _radius_of(run_dir, str(row["kind"]), float(row["phi_eq"]), int(row["L"]))
+        radius = _radius_of(
+            run_dir, str(row["kind"]), float(row["phi_eq"]), int(row["L"])
+        )
         if radius is None:
             continue
         rows.append(
@@ -472,7 +493,9 @@ def _speed(run_dir: Path) -> float | None:
 
 
 def cmd_summary(args: argparse.Namespace) -> int:
-    cache = [json.loads(path.read_text()) for path in sorted((OUT / "cache").glob("*.json"))]
+    cache = [
+        json.loads(path.read_text()) for path in sorted((OUT / "cache").glob("*.json"))
+    ]
     cache = [row for row in cache if "missing" not in row]
     width = (
         float(
@@ -547,11 +570,16 @@ def cmd_summary(args: argparse.Namespace) -> int:
     # The two cylinder windows separately: within a box the amplitude varies by up to a
     # factor of three between runs of nearly equal radius, so one law over both windows hides
     # a dependence on the window (volume fraction) as well as on R/w.
-    for window, inside in (("m1", lambda phi: phi < 0.25), ("m2", lambda phi: phi >= 0.25)):
+    for window, inside in (
+        ("m1", lambda phi: phi < 0.25),
+        ("m2", lambda phi: phi >= 0.25),
+    ):
         points = [
             (float(r["R_eq"]) / width, float(r["a4"]))
             for r in cache
-            if r["group"] == "production" and r["kind"] == "cylinder" and inside(float(r["phi_eq"]))
+            if r["group"] == "production"
+            and r["kind"] == "cylinder"
+            and inside(float(r["phi_eq"]))
         ]
         fits[f"production_cylinder_a4_{window}_window"] = _power_law(points)
         scaled = [a4 * radius for radius, a4 in points]
@@ -559,7 +587,11 @@ def cmd_summary(args: argparse.Namespace) -> int:
         fits[f"production_cylinder_a4_{window}_window"]["A_max"] = max(scaled)
         by_length: dict[str, float] = {}
         for r in cache:
-            if r["group"] == "production" and r["kind"] == "cylinder" and inside(float(r["phi_eq"])):
+            if (
+                r["group"] == "production"
+                and r["kind"] == "cylinder"
+                and inside(float(r["phi_eq"]))
+            ):
                 key = str(int(r["L"]))
                 by_length[key] = max(by_length.get(key, 0.0), abs(float(r["a4"])))
         fits[f"production_cylinder_a4_{window}_window"]["a4_abs_max_by_L"] = by_length
@@ -568,7 +600,9 @@ def cmd_summary(args: argparse.Namespace) -> int:
     measured = {row["run_id"]: row for row in cache if row["group"] == "production"}
     excess_rows = []
     areas_path = ROOT / "results" / "queue" / "vm-revision3" / "areas.json"
-    uniform = json.loads(areas_path.read_text())["entries"] if areas_path.is_file() else {}
+    uniform = (
+        json.loads(areas_path.read_text())["entries"] if areas_path.is_file() else {}
+    )
     for run in stored["runs"]:
         area = run.get("area_over_L2") if int(run["factor"]) == 4 else None
         if area is None:
@@ -581,7 +615,9 @@ def cmd_summary(args: argparse.Namespace) -> int:
         predicted = None
         if shape is not None:
             predicted = float(
-                shape["eta_predicted"] if run["kind"] == "cylinder" else shape["eta_predicted_k4"]
+                shape["eta_predicted"]
+                if run["kind"] == "cylinder"
+                else shape["eta_predicted_k4"]
             )
         excess_rows.append(
             {
@@ -645,7 +681,12 @@ def main() -> None:
     floor.add_argument("--max-length", type=int, default=256)
     sub.add_parser("summary")
     args = parser.parse_args()
-    handlers = {"list": cmd_list, "runs": cmd_runs, "floor": cmd_floor, "summary": cmd_summary}
+    handlers = {
+        "list": cmd_list,
+        "runs": cmd_runs,
+        "floor": cmd_floor,
+        "summary": cmd_summary,
+    }
     raise SystemExit(handlers[args.command](args))
 
 
