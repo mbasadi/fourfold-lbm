@@ -23,14 +23,15 @@ on the relaxation time?
 4. **Simulations agree** (`data/`). The BGK tau scan at R ~ 13 changes sign at
    `Lambda = 0.103 +- 0.002`. TRT runs at fixed `Lambda` give the same mean `a4 R` to `2e-4` for
    `tau+` from 0.7 to 3.0.
-5. **Two contributions** (manuscript Sec. IV). Doubling R shows `a4 R ~ A(Lambda) + B(Lambda) R^2`:
-   the Lambda = 1/10 zero holds only near R = 13. The load part B follows the mismatch between the
-   Lambda-dependent steady states of non-axis flat interfaces (1D solver, `theory/flat1d.py`) and
-   the Lambda-independent axis band; all orientations are compatible for Lambda ~ 0.16-0.25.
+5. **Two contributions** (manuscript Sec. IV, `data/map1/`). A (Lambda, R) map of 216 runs gives
+   `a4 = B(Lambda) + A(Lambda)/R`: a size-independent shape anisotropy B (zero at Lambda ~ 0.24)
+   and a fixed displacement A (~0.03). The Lambda = 1/10 zero at R = 13 is a cancellation of the
+   two. B follows the mismatch between the diagonal flat-interface band (1D solver,
+   `theory/flat1d.py`) and the top of the Lambda-independent axis band (correlation 0.99).
 
 ## Open (see `notes/plan.md`)
 
-- (Lambda, R) map (step 3), quantitative load from the flat-interface bands.
+- Mechanism of the size-independent anisotropy B; what sets A.
 - The small remainder `a4 R = -0.003` at `Lambda = 1/10`.
 - Dense TRT scans, force-stencil controls, one 3D check.
 
@@ -41,6 +42,7 @@ on the relaxation time?
 | `solver/sc2d.c` | 2D Shan-Chen D2Q9 solver, BGK or TRT (`TRT_LAMBDA=<value>` sets `tau-`) |
 | `analysis/` | Shape measurement (`an.py`) and its geometry helpers (`isotropy.py`, from the parent repo) |
 | `scripts/slabscan.py` | Axis and diagonal slabs versus relaxation |
+| `scripts/map_runs.py`, `map_fit.py`, `cloud/bootstrap.sh` | (Lambda, R) map on EC2 and its fit |
 | `scripts/scan.py` | Scan of `tau` (or `tau+` with `TRT_LAMBDA`) over several radii; fits mean and registration oscillation |
 | `theory/` | Symbolic and numerical derivations |
 | `lean/` | Lean 4 proofs of the lattice facts and the flat-interface rest condition (from the parent repo) |

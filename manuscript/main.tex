@@ -19,11 +19,14 @@ Drops simulated with pseudopotential lattice Boltzmann models are not exactly ro
 carry a small fourfold deformation that follows the lattice axes. The usual explanation is
 the limited isotropy of the interaction force. We show that the collision--streaming step
 contributes a deformation of its own, which depends on the relaxation times and changes sign.
-For the two-relaxation-time collision with Guo forcing we derive the exact condition for a
-density field to be held at rest. It depends on the relaxation times only through the
-``magic'' combination $\Lambda$, and its first relaxation-dependent anisotropic term vanishes
-at $\Lambda=1/10$, not at the value $1/12$ that removes third-order errors. Simulations confirm
-both statements.
+For the two-relaxation-time collision with Guo forcing we derive the exact steady-state
+equations in closed form. They depend on the relaxation times only through the combination
+$\Lambda$, and they imply that a flat interface can be at rest only when it is normal to a
+lattice axis. Interfaces of every other orientation carry a steady flow and prefer a
+coexistence state that moves with $\Lambda$. Simulations over a range of drop sizes show that
+the deformation has two parts: a fixed displacement of the interface and a size-independent
+shape anisotropy. The second dominates large drops, vanishes near $\Lambda=1/4$, and follows
+the mismatch between diagonal and axis-normal flat interfaces.
 \end{abstract}
 
 \maketitle
@@ -192,26 +195,56 @@ so the coefficient holds for D3Q19 and D3Q27 as well.
 % DRAFT. Numbers are preliminary (2D, D2Q9 force stencil, G = -5.5); see data/rscale.txt, data/bands.json.
 
 \subsection{Two contributions}
-The mean fourfold amplitude of a drop contains two parts with different dependence on the radius.
-Doubling the radius from $R\approx13$ to $R\approx26$ leaves $a_4R$ unchanged at $\Lambda=1/4$
-(and up to $R\approx40$), but changes it from $-0.017$ to $-0.070$ at $\Lambda=0.0625$, from
-$-0.003$ to $-0.039$ at $\Lambda=0.1$, and from $0.157$ to $0.219$ at $\Lambda=2.25$. Changing the
-box at fixed radius has a much smaller effect. Writing $a_4R\simeq A(\Lambda)+B(\Lambda)R^2$, the
-first part is a displacement of the interface by a fixed, orientation-dependent distance; the
-second is the response to a normal load that does not decrease with the radius,
-$a_4=RN_4/(15\sigma)$. For large drops the second part dominates, so the relaxation time at which
-the amplitude changes sign depends on the drop size.
-% TODO: (Lambda, R) map to establish the form A + B R^2 (step 3).
+We mapped the mean amplitude over thirteen values of $\Lambda$ between $0.02$ and $2.25$ and four
+radii, $R\approx13$, $20$, $26$ and $40$, with the TRT collision at $\tau_+=1$ and four initial
+radii per point to remove the registration oscillation. Within the scatter of the
+registration average, $a_4R$ is linear in $R$ (rms deviation $\approx10^{-3}$, against
+$5\times10^{-3}$ for a quadratic law):
+\begin{equation}
+a_4=B(\Lambda)+\frac{A(\Lambda)}{R}.
+\label{eq:AB}
+\end{equation}
+The first term is a shape anisotropy that does not decrease with the radius, as for an
+anisotropic surface tension; the second is a fixed displacement of the interface. $B$ increases
+monotonically with $\Lambda$ and vanishes at $\Lambda\approx0.24$; $A$ is positive, about $0.03$
+for $\Lambda\le1/4$, and grows to $0.1$ at $\Lambda=2.25$ (Table~\ref{tab:AB}). Because the two
+terms have opposite signs for $\Lambda<0.24$, the amplitude of a drop of given radius vanishes at a
+value of $\Lambda$ that depends on the radius: $0.108$, $0.146$, $0.164$ and $0.182$ for
+$R\approx13$, $20$, $26$ and $40$, approaching $0.24$ for large drops. The coincidence of the first
+value with the zero of the fifth-order term of Sec.~\ref{sec:expansion} is therefore not a
+cancellation of the deformation but of two contributions. At fixed $\Lambda$, doubling $\tau_+$
+changes $a_4R$ by $0.002$ at $\Lambda=0.1$ and by $0.009$ at $\Lambda=2.25$, where the peak velocity is
+$0.09$; this is the order-$u^2$ term that Proposition~\ref{prop:steady} leaves out.
+
+\begin{table}
+\caption{Fit of Eq.~\eqref{eq:AB} to the mean amplitude over $R\approx13$--$40$.}
+\label{tab:AB}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+$\Lambda$ & $A$ & $10^3B$\\
+\hline
+0.02   & 0.029 & $-5.7$\\
+0.0625 & 0.028 & $-3.6$\\
+0.1    & 0.030 & $-2.5$\\
+1/6    & 0.033 & $-1.1$\\
+0.2    & 0.035 & $-0.56$\\
+0.25   & 0.037 & $+0.14$\\
+0.35   & 0.041 & $+1.2$\\
+0.5625 & 0.054 & $+2.4$\\
+1      & 0.069 & $+3.6$\\
+2.25   & 0.098 & $+4.3$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
 
 \subsection{Steady states of flat interfaces}
-Proposition~\ref{prop:flat} implies that a pressure-type load must exist. Axis-normal interfaces
+Proposition~\ref{prop:flat} suggests where $B$ comes from. Axis-normal interfaces
 are static, and their steady states form a band of vapor densities that does not depend on
 $\Lambda$. Interfaces of every other orientation carry a steady flow, and their steady states,
 computed directly from Eq.~\eqref{eq:steady} by a one-dimensional solver, occupy much narrower
 bands whose position moves with $\Lambda$ (Table~\ref{tab:bands}). A drop has one vapor density.
 When the preferred state of the non-axis orientations lies outside the axis band, the interface
-cannot be in its preferred state at every orientation, and the mismatch acts as an
-orientation-dependent normal load.
+cannot be in its preferred state at every orientation.
 
 \begin{table}
 \caption{Vapor density of steady flat interfaces (range over interface positions).}
@@ -230,12 +263,15 @@ $\Lambda$ & normal $(1,0)$ & normal $(1,1)$ & normal $(2,1)$\\
 \end{ruledtabular}
 \end{table}
 
-All orientations are compatible for $0.16\lesssim\Lambda\lesssim0.25$, and the two non-axis
-orientations cross at $\Lambda\approx0.163$, close to the value $1/6$. Below this window the load
-is negative and above it positive, as the drop amplitudes show. A load equal to the full pressure
-mismatch, with $\sigma\approx0.059$, overestimates $B$ by a factor of two to five; the axis band and
-the drop's own vapor density absorb part of it.
-% TODO: quantitative load from the bands; more orientations; relation of the crossing to 1/6.
+The size-independent part $B$ follows the position of the diagonal band relative to the upper
+edge of the axis band, $\rho_v^{(1,1)}-\rho_v^{(1,0),\max}$: the correlation over the six values
+of $\Lambda$ in Table~\ref{tab:bands} is $0.99$, the ratio is $0.6$--$0.9$, and both change sign at
+$\Lambda\approx0.24$--$0.25$. The $(2,1)$ orientation gives a correlation of $0.97$. The
+large-drop shape anisotropy is thus predicted, to within a factor of order one, by flat
+interfaces alone. Why a mismatch of plateau densities acts as a tension anisotropy (an amplitude
+independent of $R$) rather than as a pressure load (an amplitude growing with $R$) is not yet
+understood.
+% TODO: mechanism of the tension-like response; more orientations; relation of the crossing to 1/6.
 % TODO: relation of A(Lambda) to the fifth-order term of Sec. III.
 
 %======================================================================

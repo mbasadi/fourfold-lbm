@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 1 | Exact rest condition, fifth-order expansion, Lambda-only property | Closed form derived and checked; written in manuscript Secs. II-III |
 | 2 | From the exact equations to the drop shape a4(Lambda) | In progress: exact steady equations with flow (Prop. 1), flat-interface theorem (Prop. 2), slab scans done; shape theory open |
-| 3 | (Lambda, R) map with TRT: ~10 Lambda values x R = 13, 20, 26, 40, radii over one registration period | Not started; on AWS (CPU). Estimate ~3 CPU-hours |
+| 3 | (Lambda, R) map with TRT: 13 Lambda values x R = 13, 20, 26, 40, four radii each | Done on AWS (c7a.8xlarge, ~55 min, 216 runs; data/map1/) |
 | 4 | Force-stencil (FORCE_STENCIL=6,8) and Guo-variant controls at Lambda = 1/10 | Not started |
 | 5 | Second force model (free energy or another pseudopotential) and one 3D check of the zero | Not started |
 
@@ -106,3 +106,30 @@ theory, matters too. No single Lambda removes both.
 2. Quantitative load: from the bands and the drop's vapor density to N4, then B.
 3. More orientations ((3,1), (3,2)) and the question of whether the crossing is exactly 1/6.
 4. Speed up flat1d (analytic Jacobian) before many orientations.
+
+## Step 3 result (2026-11-24, map1 on AWS)
+
+216 runs (13 Lambda x 4 R x 4 radii + 2 tau+ checks), c7a.8xlarge, ~55 min, instance
+self-terminated. 17 runs excluded (a4 R moved > 2e-3 over the last quarter; drops drifting).
+`scripts/map_fit.py data/map1/map.jsonl` -> `data/map1/fit.json`.
+
+**Correction to the R^2 picture.** a4 R is linear in R (rms 1e-3; R^2 law rms 5e-3):
+a4 = B(Lambda) + A(Lambda)/R. B: size-independent shape anisotropy (tension-like); A: fixed
+displacement. B monotonic, zero at Lambda ~ 0.24. A ~ +0.03 for Lambda <= 1/4, 0.1 at 2.25.
+Zero of mean a4 R: Lambda ~ 0.108 (R 13), 0.146 (20), 0.164 (26), 0.182 (40) -> 0.24.
+So the Lambda = 1/10 zero at R = 13 is a cancellation of A and B R.
+
+**B and flat interfaces.** B correlates with rho_v(diagonal band) - (top of axis band, 0.05698):
+r = 0.99, ratio 0.6-0.9; both change sign at Lambda ~ 0.24-0.25. (2,1): r = 0.97.
+Mechanism (why a tension-like response) open.
+
+Lambda-only check at R 26: tau+ 1 vs 2 differ by 0.002 (Lambda 0.1) and 0.009 (Lambda 2.25,
+u ~ 0.09): the O(u^2) term.
+
+## Next
+
+1. Mechanism: why the coexistence mismatch gives a size-independent anisotropy. Try a
+   curvature expansion of Prop. 1 about the flat steady states (axis and diagonal).
+2. What sets A (~0.03, nearly Lambda-independent below 1/4)? Compare with the fifth-order
+   term and with the force-stencil remainder (FORCE_STENCIL=6, 8 runs).
+3. Robustness of B(Lambda): other G (interface width), force stencils, one 3D check.
