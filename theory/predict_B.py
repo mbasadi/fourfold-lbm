@@ -39,7 +39,7 @@ def axis_band(g, rl, rv, st, n=64, positions=24):
 
 def diag(lam, g, rl, rv, st, n=64):
     fl = Flat((1, 1), n, lam, g=g, rho_l=rl, rho_v=rv, stencil=st)
-    r, J, res = fl.solve()
+    r, _, res = fl.solve()
     return r.min(), res
 
 
