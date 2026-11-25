@@ -153,3 +153,27 @@ the diagonal steady state crosses the top of the axis band:
 | G -5.8 | 0.02910-0.03237 | 0.385 |
 | force stencil 6 | 0.06119-0.06201 | 0.147 |
 | force stencil 8 | 0.07212-0.07234 | 0.131 |
+
+## map2 result (2026-11-24, late)
+
+288 runs (4 variants x 6 Lambda x R 13/20/26 x 4 radii), c7a.8xlarge ~35 min, 0 errors.
+`scripts/map2_fit.py data/map2/map.jsonl data/map2/fit.json`.
+
+| variant | predicted Lambda* | measured | A (Lambda <= 1/4) |
+| --- | --- | --- | --- |
+| G -5.0 | 0.165 | 0.162 | ~0.028-0.030 |
+| G -5.8 | 0.385 | 0.52 (coarse) | 0.034-0.047 |
+| stencil 6 | 0.147 | 0.141 | 0.001-0.010 |
+| stencil 8 | 0.131 | 0.140 | 0.000-0.006 |
+
+B vs band mismatch: corr 0.97-1.00 per variant; slope 1.76 (G -5.0), 0.42 (G -5.8), 0.81-0.82
+(stencils), 0.75 (map1). The zero is predicted; the magnitude needs a G-dependent constant.
+A is mostly a force-stencil effect. map3 (G -5.8, Lambda 0.4-0.75) running to pin its zero.
+
+## map3 (G -5.8, Lambda 0.4-0.75; 60 runs, ~15 min)
+
+Measured Lambda* = 0.430 (predicted from (1,1): 0.385; from (2,1): 0.421). With the u^2 term
+(tau+ = 1) the (1,1) predictions move by <= 0.02 (G -5.8: 0.364), so the flow speed is not the
+cause. (2,1) crossings: map1 0.272 (measured 0.24), G -5.0 0.175 (0.162), G -5.8 0.421 (0.430).
+Measured zeros lie near the (1,1)-(2,1) range; a weighting over all non-axis orientations is the
+open step. `data/map3/`, `data/map2/fit_with_map3.json`, `data/predict_B.json` (Lambda_star_taup1).

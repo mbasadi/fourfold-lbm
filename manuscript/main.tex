@@ -272,6 +272,49 @@ interfaces alone. Why a mismatch of plateau densities acts as a tension anisotro
 independent of $R$) rather than as a pressure load (an amplitude growing with $R$) is not yet
 understood.
 % TODO: mechanism of the tension-like response; more orientations; relation of the crossing to 1/6.
+
+\subsection{Robustness and prediction}
+To test whether flat interfaces predict the large-drop anisotropy, we computed, before running
+any drops, the value $\Lambda^\ast$ at which the diagonal steady state crosses the upper edge of the
+axis band for four further models: two interaction strengths, $G=-5.0$ (wider interface) and
+$G=-5.8$ (narrower), and two force stencils isotropic to sixth and eighth
+order~\cite{Sbragaglia2007}. We then mapped $a_4R$ for six values of $\Lambda$ and three radii in each
+model. Table~\ref{tab:predict} compares the predicted and measured zeros of $B$. With the diagonal
+as reference orientation, the prediction agrees to within $0.01$ for four of the five models, over
+a range of $\Lambda^\ast$ from $0.13$ to $0.25$; for the narrowest interface, $G=-5.8$, the measured
+zero, $0.43$, is closer to the crossing of the $(2,1)$ orientation, $0.42$, than to that of the
+diagonal, $0.39$. Including the order-$u^2$ term changes the predictions by at most $0.02$. A
+prediction that weights all non-axis orientations is left for future work.
+Within each model $B$ remains proportional to the band mismatch (correlation $0.97$--$1.00$); the
+ratio is about $0.8$ for both force stencils at $G=-5.5$ but changes with $G$ ($1.8$ at
+$G=-5.0$, $0.4$ at $G=-5.8$), so the size of $B$, unlike its zero, still needs a model-dependent
+constant.
+
+The displacement $A$ behaves differently. With the sixth- and eighth-order force stencils it falls
+from about $0.03$ to between $0$ and $0.01$, while $B$ keeps its dependence on $\Lambda$. The
+displacement is therefore set mainly by the isotropy of the force stencil, and the
+size-independent anisotropy by the collision through $\Lambda$. A higher-order force stencil and
+$\Lambda=\Lambda^\ast$ together reduce the mean amplitude to below $10^{-2}/R$.
+
+\begin{table}
+\caption{Zero of the size-independent anisotropy $B$: crossing of the upper edge of the axis band
+by the $(1,1)$ and $(2,1)$ flat-interface states (computed before the drop runs for $(1,1)$), and
+measured from drops ($R\approx13$--$26$; $R\approx13$--$40$ for the first row).}
+\label{tab:predict}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+model & $(1,1)$ & $(2,1)$ & measured\\
+\hline
+$G=-5.5$, D2Q9 force stencil & 0.245 & 0.272 & 0.24\\
+$G=-5.0$ & 0.165 & 0.175 & 0.162\\
+$G=-5.8$ & 0.385 & 0.421 & 0.430\\
+sixth-order stencil & 0.147 & & 0.141\\
+eighth-order stencil & 0.131 & & 0.140\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+
 % TODO: relation of A(Lambda) to the fifth-order term of Sec. III.
 
 %======================================================================
