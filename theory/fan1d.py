@@ -23,9 +23,14 @@ from flat1d import Flat
 class FanSlab(Flat):
     def __init__(self, normal, n, lam, fan_width=3.0, **kw):
         super().__init__(normal, n, lam, **kw)
-        k = np.hypot(*normal)
+        k = float(np.sqrt((np.array(normal) ** 2).sum()))
+        k = np.sqrt((np.array(normal) ** 2).sum())
         self.nh = np.array(normal) / k
-        self.th = np.array([-self.nh[1], self.nh[0]])
+        if len(normal) == 3:  # any unit tangent (only used for the slip diagnostic)
+            t = np.cross(self.nh, [0.0, 0.0, 1.0] if abs(self.nh[2]) < 0.9 else [1.0, 0.0, 0.0])
+            self.th = t / np.linalg.norm(t)
+        else:
+            self.th = np.array([-self.nh[1], self.nh[0]])
         idx = np.arange(n)
         w = fan_width * k
 
@@ -76,7 +81,7 @@ class FanSlab(Flat):
 
     def plateau(self, r, J, c, side, depth_phys=(4.0, 8.0)):
         """Mean density and velocity between depth_phys (physical units) away from index c on one side."""
-        k = np.hypot(*self.nu)
+        k = np.sqrt((self.nu**2).sum())
         i0, i1 = int(depth_phys[0] * k), int(depth_phys[1] * k)
         idx = (c + side * np.arange(i0, i1)) % self.n
         rr = r[idx]
@@ -85,7 +90,7 @@ class FanSlab(Flat):
 
 
 def kinetic(normal, lam, Jn_list=(2e-3,), n_phys=48, offset_shift=0.0, verbose=False):
-    k = np.hypot(*normal)
+    k = float(np.sqrt((np.array(normal) ** 2).sum()))
     n = int(round(n_phys * k))
     fs = FanSlab(normal, n, lam)
     # static state first (A = 0, Jn = 0), from the flat1d solver

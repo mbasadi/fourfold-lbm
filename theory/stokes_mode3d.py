@@ -52,3 +52,10 @@ s = sp.solve([sp.Eq(R * J, sig * (l - 1) * (l + 2) * a + 2 * T4), sp.Eq(R * K, -
 aa = sp.simplify(s[a].subs({mv: ml}))
 print("a (m_l = m_v = m) =", sp.factor(aa))
 print("a general =", sp.factor(sp.simplify(s[a])))
+
+# With the non-symmetric layer excess Q = e(Sigma_theta r) (Herring torque; P = e(Sigma_r theta) = 0):
+#   [S_rr] = (18 sigma a + 2 T4 + 20 Q4)/R ,  [S_rt] = -(T4 + Q4)/R   (degree 4; Wulff check: Q4 = -T4 gives a = T4/sigma)
+Q4, s_ = sp.symbols("Q_4 s")
+s2 = sp.solve([sp.Eq(R * J, sig * 18 * a + 2 * T4 + 20 * Q4), sp.Eq(R * K, -(T4 + Q4)), sp.Eq(tv - tl, s_)], [a, tl, tv], dict=True)[0]
+print("a with Q, slip s = t_v - t_l, m_l = m_v = m:")
+print("  a =", sp.collect(sp.expand(sp.simplify(s2[a].subs({mv: ml}))), [ml, s_, T4, Q4]))

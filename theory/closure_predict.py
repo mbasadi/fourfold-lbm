@@ -38,7 +38,7 @@ KW = VARIANTS["G-5.5"]
 
 
 def static_rho(normal, lam, n_phys=48, shifts=(0.0, 0.25, 0.5, 0.75)):
-    k = np.hypot(*normal)
+    k = np.sqrt((np.array(normal) ** 2).sum())
     n = int(round(n_phys * k))
     vals = []
     for s in shifts:
@@ -57,11 +57,43 @@ def kinetic_K(normal, lam, depth=(8.0, 12.0)):
             if err < 1e-10:
                 return K, err
             best = (K, err)
+        break
+    K, err, _ = kinetic_K_lsq(normal, lam, depth=depth)
+    if err < 1e-10:
+        return K, err
     return best
 
 
+def kinetic_K_lsq(normal, lam, n_phys=96, Jn=2e-4, depth=(8.0, 12.0), mass_shift=0.0):
+    """Kinetic coefficient by least squares (works where hybr stalls: axis and diagonal, whose static
+    states form bands). mass_shift (fraction of one lattice period) selects the offset."""
+    from scipy.optimize import least_squares
+
+    k = np.sqrt((np.array(normal) ** 2).sum())
+    n = int(round(n_phys * k))
+    fs = FanSlab(normal, n, lam, **KW)
+    fs.A = 0.0
+    r_s, J_s, _ = Flat.solve(fs, fs.initial())
+    if mass_shift:
+        m0 = r_s.sum() + mass_shift * 2 * (KW["rho_l"] - KW["rho_v"])
+        r_s, J_s, _ = Flat.solve(fs, r_s, J_s, mass=m0)
+    c1, _ = fs.interfaces(r_s)
+    fs.pin = (c1, r_s[c1])
+    fs.Jn = Jn
+    mass = r_s.sum()
+    x0 = np.concatenate([r_s, J_s.ravel(), [0.0]])
+    sol = least_squares(lambda x: fs.residual_full(x, mass), x0, xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=400)
+    x = sol.x
+    err = np.abs(fs.residual_full(x, mass)).max()
+    r, J = x[:n], x[n:-1].reshape(fs.d, n)
+    c1, c2 = fs.interfaces(r)
+    l1 = fs.plateau(r, J, c1, -1, depth)[0]
+    l2 = fs.plateau(r, J, c2 + 1, +1, depth)[0]
+    return 2 * Jn / (l1 - l2), err, float(r_s[n // 2])
+
+
 def _kinetic_K(normal, lam, n_phys, Jn, depth):
-    k = np.hypot(*normal)
+    k = np.sqrt((np.array(normal) ** 2).sum())
     n = int(round(n_phys * k))
     fs = FanSlab(normal, n, lam, **KW)
     fs.A = 0.0
@@ -88,6 +120,20 @@ def axis_band_scan(lam=0.25, n=48, steps=48):
         if res < 1e-10:
             vals.append(r[n // 2])
     return min(vals), max(vals)
+
+
+def axis_offset_average(lam, n=48, steps=48):
+    """Axis plateau averaged over interface positions (offsets) uniformly in one lattice period."""
+    fl = Flat((1, 0), n, lam, **KW)
+    r, J, res = fl.solve()
+    m0 = r.sum()
+    dm = 2 * (KW["rho_l"] - KW["rho_v"])
+    vals = []
+    for t in np.linspace(0, 1, steps, endpoint=False):
+        r, J, res = fl.solve(r0=r, J0=J, mass=m0 + t * dm)
+        if res < 1e-10:
+            vals.append(r[n // 2])
+    return float(np.mean(vals)), len(vals)
 
 
 def axis_band(path="../data/bands.json"):
