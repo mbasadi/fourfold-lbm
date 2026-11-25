@@ -246,3 +246,46 @@ Diagnostics of steady drops (`theory/drop_diagnostics.py`, `theory/stress_balanc
 Path to closure: matched asymptotics with the inner (interface-layer) problem solved by the 1D
 steady solver with imposed through-flux and curvature, giving the effective jump conditions
 (anisotropic tension/offset and a kinetic coefficient) at each orientation.
+
+## Mechanism of B, part 2: toward closure (2026-11-25)
+
+Scripts: `theory/stokes_mode.py`, `theory/interface_stress.py`, `theory/size_extrap.py`,
+`theory/surface_current.py`; data in `data/closure/`. Drops: D2Q9, G -5.5, TRT tau+ = 1, box/R = 4.9,
+R ~ 13 (L 64), 26 (L 128, 8 Lambda), 39 (L 192, Lambda 0.125, 0.25, 1).
+
+1. **Outer problem, exact.** Mode-4 two-phase Stokes flow outside the interface layer, written in terms
+   of the interface data extrapolated to R (normal mass fluxes m_l, m_v; tangential velocities t_l, t_v):
+   R J4 = -2 nu [4 (m_l + m_v) + (rho_l t_l + rho_v t_v)],
+   R K4 = -2 nu [(m_l + m_v) + 4 (rho_l t_l + rho_v t_v)]
+   (J4 normal-stress jump, cos 4theta; K4 shear-stress jump, sin 4theta). With no slip and equal fluxes
+   this gives a4 = -nu m / sigma, independent of R and of the densities.
+2. **Layer jump conditions, exact to O(1/R).** Integrating the polar momentum equations across the layer,
+   with line stress T = sigma + T4 cos 4theta and excess shear P = P4 sin 4theta:
+   R J4 = 15 sigma a4 + T4 - 4 P4,   R K4 = 4 T4 - 2 P4.
+   Eliminating: 15 sigma a4 = 7 T4 + 14 nu (rho_l t_l + rho_v t_v) - 4 nu (m_l + m_v) (pure Stokes bulk).
+3. **The no-slip picture is wrong.** At R 26 the vapor slides along the interface at 0.01-0.06 (sin 4theta
+   amplitude) while the liquid moves at ~0.002, and m_l != m_v (about 0.6 m_v): the layer carries a
+   tangential mass current and a slip. No single line tension fits the normal and shear balances together.
+4. **Surface current from flat interfaces.** A flat non-symmetric interface (periodic slab, flat1d) carries an
+   intrinsic tangential mass current Q(theta) = Q1 sin 4theta + ... (zero on axes and diagonals). On a drop it
+   forces m_l - m_v = 4 Q1 / R. Measured R (m_l - m_v)/4 is size-independent at Lambda 0.25 (3.0, 3.0,
+   3.1e-3 at R 13, 26, 39) against Q1 = 3.9e-3; across 8 Lambda at R 26 a fit gives slope 1.02 (theory 1)
+   but with an offset -1.3e-3, and Lambda 0.125 disagrees in sign. Partial confirmation only.
+5. **Correction to part 1.** With joint Stokes fits (u_r and u_theta) at three radii, the flux and the slip
+   are mostly O(1/R), not R-independent (Lambda 1: m_v -4.0e-3 at R 26, -3.0e-3 at R 39; O(1) part
+   ~ -0.2 to -0.7e-3). The earlier R 13 vs R 26 comparison used a cruder extrapolation and an L 64 box in
+   which the vapor fit reaches the box edge. The circulation therefore feeds both A and B; the linear
+   fit B = B_s + c m of part 1 is empirical, not a mechanism.
+6. **Size-extrapolated decomposition (q = q0 + q1/R).** B = a4_bulk + a4_layer, with
+   a4_layer = (4 P4 - T4)/(15 sigma):
+   Lambda 0.25: a4_bulk 3.4e-3, a4_layer -3.0 to -3.4e-3, B 0.0-0.5e-3;
+   Lambda 1:    a4_bulk 6.0-6.9e-3, a4_layer -3.4 to -3.5e-3, B 2.6-3.4e-3;
+   Lambda 0.125: B -1.8 to -2.0e-3, split unstable (R 13 box effects).
+   The layer part is nearly the same at Lambda 0.25 and 1; the Lambda dependence of B sits in the O(1)
+   part of the circulation, which at these Lambda is driven mostly by the slip, not the normal flux.
+7. **Not closed.** What is missing is the inner problem with through-flux and free tangential motion on an
+   open domain: it would give the O(1) flux and slip (kinetic relations) and the layer stresses T4, P4 at
+   each orientation. A first open-boundary strip (`theory/strip1d.py`) failed: its reservoir and outflow
+   select one through-flux state whatever is prescribed. Next: a steady Newton solver for the open 1D
+   problem with characteristic (Riemann-invariant) boundary conditions, or a 2D strip LBM with proper
+   pressure boundaries; plus larger boxes (box/R >= 8) to remove the R 13 contamination.
