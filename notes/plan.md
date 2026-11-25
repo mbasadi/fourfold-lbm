@@ -289,3 +289,39 @@ R ~ 13 (L 64), 26 (L 128, 8 Lambda), 39 (L 192, Lambda 0.125, 0.25, 1).
    select one through-flux state whatever is prescribed. Next: a steady Newton solver for the open 1D
    problem with characteristic (Riemann-invariant) boundary conditions, or a 2D strip LBM with proper
    pressure boundaries; plus larger boxes (box/R >= 8) to remove the R 13 contamination.
+
+## Mechanism of B, part 3: closure of the Lambda dependence (2026-11-25, afternoon)
+
+Scripts: `theory/fan1d.py` (kinetic relation), `theory/closure_predict.py` (prediction),
+`scripts/closure_compare.py` (comparison); data and figure in `data/closure/`.
+
+1. **Jump conditions with a non-symmetric layer stress.** Integrating the polar momentum equations
+   without assuming Sigma_rt = Sigma_tr: with T = e(Sigma_tt), P = e(Sigma_rt), Q = e(Sigma_tr),
+   R J4 = 15 sigma a4 + T4 - 4 Q4,  R K4 = 4 T4 - P4 - Q4. With the outer solution of part 2,
+   a4 = -nu (m_l + m_v)/(2 sigma) + (15 Q4 - P4)/(60 sigma); the tension anisotropy T4 and the slip
+   drop out. Check: an equilibrium interface (Herring, Q = -dsigma/dtheta, P = 0, no flow) gives the
+   Wulff result a4 = T4/sigma. For a flat steady interface P = 0 exactly (tangential momentum).
+   So B = -nu m4/sigma + B_s, m4 the O(1) cos 4theta flux amplitude, B_s a static layer term.
+2. **Kinetic relation from the exact steady equations (`fan1d.py`).** Periodic slab, two interfaces of
+   one orientation, imposed mean normal flux J (reduced), zero-net-force "fans" in the bulk supply the
+   pressure difference; Newton on Prop. 1 with the fan amplitude as unknown and one pinning condition.
+   Linear response rho_l = rho*(theta) + J/K(theta); converged in box size (n_phys >= 64) and plateau
+   depth. K is nearly orientation-independent and K Lambda ~ -0.27 (G -5.5): nu m = Lambda J/3 is
+   Lambda-only as it must be. The axis has a band of static states (no flux inside the band); the
+   diagonal has a narrow band of its own (flux solve fails there; K taken from neighbours).
+3. **Prediction.** At O(1) all orientations share the bulk liquid state rho_l0, so
+   J(theta) = K(theta) (rho_l0 - rho*(theta)) (axis: zero inside its band, else K from the nearest
+   vicinal orientation times the distance to the band edge), rho_l0 from zero net flux, orientations
+   (1,0), (6,1), (4,1), (3,1), (2,1), (3,2), (4,3), (1,1) fitted with cos 4theta, cos 8theta.
+   B_flux = -(Lambda/3) J4 / sigma. No fitted parameter; sigma from the Laplace law of each model.
+4. **Result.** Against the drop maps (five 2D models, 35 (model, Lambda) points), B_meas = s B_flux + B_s
+   with slope s = 0.86-1.01 for every model, and a Lambda-independent offset B_s:
+   G -5.0: -0.14e-3, stencil 8: -0.29e-3, stencil 6: -0.36e-3, G -5.5: -0.86e-3, G -5.8: -1.41e-3.
+   The predicted O(1) fluxes match the size-extrapolated drop fluxes within the extrapolation scatter
+   (G -5.5: Lambda 0.125 +4.4e-4 vs +3.9..5.8e-4; 0.25 -2.1e-4 vs -2.5..-2.9e-4; at Lambda 1 the
+   prediction is 2x larger, where the axis is far outside its band and the axis K is an assumption).
+5. **What remains: B_s.** It grows with the width of the axis band (2e-4 -> 5e-3 in rho_l) and is
+   about zero for the widest interface (G -5.0). Candidates: the static layer term (15 Q4 - P4)/(60 sigma)
+   (non-symmetric part of the lattice stress at non-symmetric orientations), or a bias of the map fits
+   (box/R ~ 5). Big-box drops (box/R = 8, R 20, 30, 40, 8 Lambda; cloud, `cloud/bootstrap_bigbox.sh`)
+   decide the second.
