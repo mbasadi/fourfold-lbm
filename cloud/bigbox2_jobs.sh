@@ -14,5 +14,5 @@ run() { th=$1; L=$2; R=$3; st=$4; lam=$5; rt=$6; k=$7; c=$((L/2)); f=out/ob_L${L
 export -f run
 mkdir -p out
 N=$(nproc)
-cat jobs1.txt | xargs -P $((N/4)) -L 1 bash -c 'run "$@"' _
-cat jobs2.txt | xargs -P $N -L 1 bash -c 'run "$@"' _
+cat jobs1.txt | xargs -r -P $((N/4)) -L 1 bash -c 'run "$@"' _
+cat jobs2.txt | xargs -r -P $N -L 1 bash -c 'run "$@"' _
