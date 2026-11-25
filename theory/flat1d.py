@@ -23,7 +23,8 @@ def psi(r):
 
 
 class Flat:
-    def __init__(self, normal, n, lam, q=None):
+    def __init__(self, normal, n, lam, q=None, g=G, rho_l=RHO_L, rho_v=RHO_V):
+        self.g, self.rho_l, self.rho_v = g, rho_l, rho_v
         self.nu = np.array(normal)
         self.n, self.lam, self.q = n, lam, q
         self.sig = E @ self.nu
@@ -37,7 +38,7 @@ class Flat:
         acc = np.zeros((2, self.n))
         for j in range(9):
             acc += W[j] * E[j][:, None] * np.roll(p, -self.sig[j])[None, :]
-        return -G * p * acc
+        return -self.g * p * acc
 
     def residual(self, x, mass):
         n, lam = self.n, self.lam
@@ -74,7 +75,9 @@ class Flat:
         x = np.arange(self.n) - self.n / 2 + shift
         d = np.abs(x) - frac * self.n / 2
         w0 = 2.853 * np.sqrt((self.nu**2).sum())  # width in units of n
-        return 0.5 * (RHO_L + RHO_V) - 0.5 * (RHO_L - RHO_V) * np.tanh(2 * d / w0)
+        return 0.5 * (self.rho_l + self.rho_v) - 0.5 * (
+            self.rho_l - self.rho_v
+        ) * np.tanh(2 * d / w0)
 
     def solve(self, r0=None, J0=None, mass=None):
         r0 = self.initial() if r0 is None else r0

@@ -17,7 +17,7 @@ def load(name, L):
 
 def bulks(rho):
     L = rho.shape[0]
-    c = iso.periodic_centroid(np.clip(rho - 1.15, 0, None))
+    c = iso.periodic_centroid(np.clip(rho - 0.5 * (rho.max() + rho.min()), 0, None))
     y, x = np.indices(rho.shape)
     dy = (y - c[0] + L / 2) % L - L / 2
     dx = (x - c[1] + L / 2) % L - L / 2
@@ -41,7 +41,8 @@ def measure(rho, level=None, nth=720):
         return 0.5 * np.mean(rad**2) * 2 * math.pi
 
     if level is None:
-        level = brentq(lambda lv: area(lv) - phi * L * L, 0.3, 2.0, xtol=1e-10)
+        lo, hi = rout + 0.1 * (rin - rout), rin - 0.1 * (rin - rout)
+        level = brentq(lambda lv: area(lv) - phi * L * L, lo, hi, xtol=1e-10)
     out = iso.cylinder_modes(rho, level, True, Req)
     out.update(level=level, phi=phi, Req=Req, rin=rin, rout=rout)
     return out

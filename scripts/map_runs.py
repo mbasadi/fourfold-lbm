@@ -47,6 +47,44 @@ CHECKS = [
     (2.25, 2.0, 26),
 ]  # (Lambda, tau+, R): Lambda-only check at another viscosity
 
+# map2: robustness of A and B. Variants of the interface width (G) and of the force stencil.
+DEFAULT = {
+    "G": -5.5,
+    "rhol": 2.2469301651685667,
+    "rhov": 0.055759661281720184,
+    "stencil": "0",
+}
+VARIANTS = {
+    "G-5.0": {"G": -5.0, "rhol": 1.888335, "rhov": 0.119346, "stencil": "0"},
+    "G-5.8": {"G": -5.8, "rhol": 2.449582, "rhov": 0.031463, "stencil": "0"},
+    "stencil6": {**DEFAULT, "stencil": "6"},
+    "stencil8": {**DEFAULT, "stencil": "8"},
+}
+LAMBDAS2 = [0.0625, 0.1, 1 / 6, 0.25, 0.35, 1.0]
+SIZES2 = {13: (64, 50000), 20: (96, 100000), 26: (128, 160000)}
+
+
+def jobs2():
+    out = []
+    for name, v in VARIANTS.items():
+        for lam in LAMBDAS2:
+            for rt, (box, steps) in SIZES2.items():
+                for k in range(4):
+                    out.append(
+                        {
+                            "variant": name,
+                            **v,
+                            "lam": lam,
+                            "taup": 1.0,
+                            "rt": rt,
+                            "r0": rt + 0.3 + 0.25 * k,
+                            "box": box,
+                            "steps": steps,
+                        }
+                    )
+    out.sort(key=lambda j: -(j["box"] ** 2) * j["steps"])
+    return out
+
 
 def jobs(quick=False):
     out = []
@@ -109,13 +147,18 @@ def run(job):
             str(job["steps"]),
             str(out),
             str(job["taup"]),
-            "-5.5",
+            repr(job.get("G", -5.5)),
             "2.853086805802012",
-            "2.2469301651685667",
-            "0.055759661281720184",
+            repr(job.get("rhol", 2.2469301651685667)),
+            repr(job.get("rhov", 0.055759661281720184)),
             str(snap),
         ]
-        env = {**os.environ, "OMP_NUM_THREADS": "1", "TRT_LAMBDA": repr(job["lam"])}
+        env = {
+            **os.environ,
+            "OMP_NUM_THREADS": "1",
+            "TRT_LAMBDA": repr(job["lam"]),
+            "FORCE_STENCIL": job.get("stencil", "0"),
+        }
         try:
             subprocess.run(args, check=True, env=env, capture_output=True)
             res = dict(job, **measure(out, box))
@@ -129,16 +172,25 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("out")
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument(
+        "--map2",
+        action="store_true",
+        help="robustness map (G and force-stencil variants)",
+    )
     ap.add_argument("--procs", type=int, default=os.cpu_count())
     a = ap.parse_args()
-    js = jobs(a.quick)
+    js = jobs2() if a.map2 else jobs(a.quick)
     done = set()
     if Path(a.out).exists():
         with open(a.out) as f:
             for line in f:
                 r = json.loads(line)
-                done.add((r["lam"], r["taup"], r["r0"]))
-    js = [j for j in js if (j["lam"], j["taup"], j["r0"]) not in done]
+                done.add((r.get("variant", ""), r["lam"], r["taup"], r["r0"]))
+    js = [
+        j
+        for j in js
+        if (j.get("variant", ""), j["lam"], j["taup"], j["r0"]) not in done
+    ]
     print(f"{len(js)} jobs on {a.procs} processes", flush=True)
     with mp.Pool(a.procs) as pool, open(a.out, "a") as f:
         for r in pool.imap_unordered(run, js):
