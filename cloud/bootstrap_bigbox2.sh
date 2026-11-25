@@ -1,7 +1,7 @@
 #!/bin/bash
-# EC2 user data (Amazon Linux 2023): large-box 2D drops. Self-terminates when done, hard limit 7 h.
+# EC2 user data (Amazon Linux 2023): large-box 2D drops. Self-terminates when done, hard limit 9 h.
 set -x
-shutdown -h +420
+shutdown -h +540
 BUCKET=torus-lbm-778812951108-use1
 PREFIX=fourfold-lbm/bigbox2
 exec > >(tee /var/log/fourfold.log) 2>&1
