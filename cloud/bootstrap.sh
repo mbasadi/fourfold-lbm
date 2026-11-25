@@ -9,7 +9,7 @@ exec > >(tee /var/log/fourfold.log) 2>&1
 dnf install -y gcc make python3-pip tar gzip
 pip3 install numpy scipy
 mkdir -p /opt/ff && cd /opt/ff
-aws s3 cp "s3://$BUCKET/$PREFIX/code.tar.gz" . && tar xzf code.tar.gz
+aws s3 cp "s3://$BUCKET/$PREFIX/code.b64" . && base64 -d code.b64 > code.tar.gz && tar xzf code.tar.gz
 make solver/sc2d
 ( while true; do aws s3 cp map.jsonl "s3://$BUCKET/$PREFIX/map.jsonl" --only-show-errors; aws s3 cp /var/log/fourfold.log "s3://$BUCKET/$PREFIX/log.txt" --only-show-errors; sleep 120; done ) &
 python3 scripts/map_runs.py map.jsonl --procs "$(nproc)"
