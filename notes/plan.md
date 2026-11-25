@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | 1 | Exact rest condition, fifth-order expansion, Lambda-only property | Closed form derived and checked; written in manuscript Secs. II-III |
 | 2 | From the exact equations to the drop shape a4(Lambda) | In progress: exact steady equations with flow (Prop. 1), flat-interface theorem (Prop. 2), slab scans done; shape theory open |
-| 3 | Dense Lambda scan with TRT at two tau+; radii over one registration period; R = 10-40 | Not started (~1 CPU-hour) |
+| 3 | (Lambda, R) map with TRT: ~10 Lambda values x R = 13, 20, 26, 40, radii over one registration period | Not started; on AWS (CPU). Estimate ~3 CPU-hours |
 | 4 | Force-stencil (FORCE_STENCIL=6,8) and Guo-variant controls at Lambda = 1/10 | Not started |
 | 5 | Second force model (free energy or another pseudopotential) and one 3D check of the zero | Not started |
 
@@ -73,3 +73,36 @@ which cannot be static and carry a steady flow. The drop's fourfold circulation 
 3. Connect to the drop: an orientation-dependent interface offset delta(theta) (displacement
    mechanism, a4 R constant) versus an orientation-dependent load (a4 growing with R). The rise of
    a4 R at R = 80 in the parent repo's scan may be the second.
+
+## Step 2 progress, continued (2026-11-24, evening)
+
+**The Lambda = 1/10 zero holds only near R = 13.** Mean a4 R (data/rscale.txt):
+
+| Lambda (BGK tau) | R ~ 13 | R ~ 26 |
+| --- | --- | --- |
+| 0.0625 (0.75) | -0.020 (box 64), -0.017 (box 128) | -0.070 |
+| 0.10 (0.816) | -0.003 | -0.039 |
+| 0.25 (1.0) | 0.041 | ~0.04 (flat to R = 40 in the parent repo) |
+| 2.25 (2.0) | 0.157 | 0.219 |
+
+So a4 R ~ A(Lambda) + B(Lambda) R^2: a displacement part and a load part. Two-radius estimates:
+B = -1.0e-4 (0.0625), -5e-5 (0.1), ~0 (0.25), +1.2e-4 (2.25); A ~ 0 (0.0625), 0.006 (0.1),
+0.04 (0.25), 0.14 (2.25). Box size matters little.
+
+**Flat-interface bands** (`theory/flat1d.py`, `theory/bands.py`, `data/bands.json`). The 1D
+solver reproduces an LBM diagonal slab to 4e-12 in density and 3e-14 in velocity
+(test). Axis band of vapor densities 0.0556-0.0570 for every Lambda; diagonal and (2,1) bands are
+narrow and move with Lambda (table in manuscript Sec. IV). All orientations compatible for
+0.16 <~ Lambda <~ 0.25; diagonal and (2,1) cross at Lambda ~ 0.163 (near 1/6). B changes sign
+across this window, as the mismatch predicts. Full-mismatch load overestimates B by 2-5x.
+
+**Revised picture.** Large drops: deformation dominated by the load, minimal for Lambda in
+~[0.16, 0.25] (BGK tau ~ 0.9-1.0). Small drops: the displacement part, with the fifth-order
+theory, matters too. No single Lambda removes both.
+
+## Next
+
+1. Step 3 on AWS: (Lambda, R) map to establish A + B R^2 and locate the zeros of A and B.
+2. Quantitative load: from the bands and the drop's vapor density to N4, then B.
+3. More orientations ((3,1), (3,2)) and the question of whether the crossing is exactly 1/6.
+4. Speed up flat1d (analytic Jacobian) before many orientations.

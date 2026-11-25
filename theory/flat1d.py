@@ -1,0 +1,114 @@
+"""Steady flat interfaces from the exact closed-form equations (manuscript Prop. 1), for any
+rational normal (a, b) and any Lambda, without time stepping.
+
+Fields depend on n = a x + b y (mod N). Unknowns rho_n and the reduced momentum J_n = j_n/q
+(two components). Equations: momentum (2N) and mass (N); their k = 0 parts vanish identically
+and are replaced by fixed mass and zero mean momentum. The quadratic equilibrium term E_i is
+included when q = tau- - 1/2 is given, and dropped (Lambda-only limit) when q is None.
+"""
+
+import numpy as np
+from scipy.optimize import root
+
+E = np.array(
+    [(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)]
+)
+W = np.array([4 / 9] + [1 / 9] * 4 + [1 / 36] * 4)
+G = -5.5
+RHO_L, RHO_V = 2.2469301651685667, 0.055759661281720184
+
+
+def psi(r):
+    return 1 - np.exp(-r)
+
+
+class Flat:
+    def __init__(self, normal, n, lam, q=None):
+        self.nu = np.array(normal)
+        self.n, self.lam, self.q = n, lam, q
+        self.sig = E @ self.nu
+        k = 2 * np.pi * np.fft.fftfreq(n)
+        th = np.outer(self.sig, k) / 2
+        self.c, self.s = np.cos(th), np.sin(th)
+        self.den = self.c**2 + 4 * lam * self.s**2
+
+    def force(self, r):
+        p = psi(r)
+        acc = np.zeros((2, self.n))
+        for j in range(9):
+            acc += W[j] * E[j][:, None] * np.roll(p, -self.sig[j])[None, :]
+        return -G * p * acc
+
+    def residual(self, x, mass):
+        n, lam = self.n, self.lam
+        r, J = x[:n], x[n:].reshape(2, n)
+        F = self.force(r)
+        mom = np.zeros((2, n), complex)
+        mas = np.zeros(n, complex)
+        for i in range(9):
+            e = E[i]
+            eJ, eF = e @ J, e @ F
+            extra = (9 * eJ * eF - 3 * (J * F).sum(0)) / r * lam  # Lambda * S_i / w_i
+            if self.q is not None:
+                u = self.q * J / r
+                extra = extra + r * (
+                    4.5 * (e @ u) ** 2 - 1.5 * (u**2).sum(0)
+                )  # E_i / w_i
+            a = np.fft.fft(3 * (eF + eJ))
+            b = np.fft.fft(r + extra)
+            c, s = self.c[i], self.s[i]
+            ri = (c**2 * a - 2j * s * c * b) / self.den[i]
+            tri = 1j * s * (c * a - 2j * s * b) / self.den[i]
+            mom += W[i] * e[:, None] * ri[None, :]
+            mas += W[i] * tri
+        mom -= np.fft.fft(J, axis=1)
+        out = np.concatenate(
+            [
+                np.fft.ifft(mas).real + (r.sum() - mass) / n,
+                (np.fft.ifft(mom, axis=1).real + J.sum(1)[:, None] / n).ravel(),
+            ]
+        )
+        return out
+
+    def initial(self, shift=0.0, frac=0.5):
+        x = np.arange(self.n) - self.n / 2 + shift
+        d = np.abs(x) - frac * self.n / 2
+        w0 = 2.853 * np.sqrt((self.nu**2).sum())  # width in units of n
+        return 0.5 * (RHO_L + RHO_V) - 0.5 * (RHO_L - RHO_V) * np.tanh(2 * d / w0)
+
+    def solve(self, r0=None, J0=None, mass=None):
+        r0 = self.initial() if r0 is None else r0
+        J0 = np.zeros((2, self.n)) if J0 is None else J0
+        mass = r0.sum() if mass is None else mass
+        sol = root(
+            self.residual,
+            np.concatenate([r0, J0.ravel()]),
+            args=(mass,),
+            method="hybr",
+            options={"xtol": 1e-13, "maxfev": 200000},
+        )
+        x = sol.x
+        res = np.abs(self.residual(x, mass)).max()
+        return x[: self.n], x[self.n :].reshape(2, self.n), res
+
+
+def plateaus(r):
+    return r.min(), r.max()
+
+
+if __name__ == "__main__":
+    for normal, lam, q in (
+        ((1, 0), 0.25, None),
+        ((1, 1), 0.25, None),
+        ((1, 1), 0.25, 1.5),
+        ((1, 1), 0.1, None),
+        ((1, 1), 0.1, 0.0667),
+    ):
+        fl = Flat(normal, 64, lam, q)
+        r, J, res = fl.solve()
+        rv, rl = plateaus(r)
+        qq = q if q is not None else 1.0
+        un = qq * J / r
+        print(
+            f"normal={normal} Lambda={lam} q={q}: resid {res:.1e} rho_v={rv:.6f} rho_l={rl:.6f} max|J|={np.abs(J).max():.3e} max|u| (q={qq})={np.abs(un).max():.3e}"
+        )

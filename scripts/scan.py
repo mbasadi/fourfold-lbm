@@ -30,7 +30,7 @@ for tau in taus:
                 str(tau),
             ],
             check=True,
-            env={**os.environ, "OMP_NUM_THREADS": "1", **env_extra},
+            env={**os.environ, "OMP_NUM_THREADS": "2", **env_extra},
         )
         a = an.load(name, L)
         o = an.measure(a[0])

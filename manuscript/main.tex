@@ -188,11 +188,55 @@ so the coefficient holds for D3Q19 and D3Q27 as well.
 % stencil's own fifth-order term.
 
 %======================================================================
-\section{From the rest condition to the drop shape}\label{sec:shape}
-% TODO (main open step): solvability integral about the flat-interface solution.
-% - zeroth order: flat interface, rest iff discrete normal pressure constant (Lean proof).
-% - project the M5 term on cos(4 theta) at first order in curvature -> N_4(Lambda).
-% - a4 = R |N_4| / (15 sigma); distinguish displacement (a4 R const) from tension (a4 const).
+\section{From flat interfaces to the drop shape}\label{sec:shape}
+% DRAFT. Numbers are preliminary (2D, D2Q9 force stencil, G = -5.5); see data/rscale.txt, data/bands.json.
+
+\subsection{Two contributions}
+The mean fourfold amplitude of a drop contains two parts with different dependence on the radius.
+Doubling the radius from $R\approx13$ to $R\approx26$ leaves $a_4R$ unchanged at $\Lambda=1/4$
+(and up to $R\approx40$), but changes it from $-0.017$ to $-0.070$ at $\Lambda=0.0625$, from
+$-0.003$ to $-0.039$ at $\Lambda=0.1$, and from $0.157$ to $0.219$ at $\Lambda=2.25$. Changing the
+box at fixed radius has a much smaller effect. Writing $a_4R\simeq A(\Lambda)+B(\Lambda)R^2$, the
+first part is a displacement of the interface by a fixed, orientation-dependent distance; the
+second is the response to a normal load that does not decrease with the radius,
+$a_4=RN_4/(15\sigma)$. For large drops the second part dominates, so the relaxation time at which
+the amplitude changes sign depends on the drop size.
+% TODO: (Lambda, R) map to establish the form A + B R^2 (step 3).
+
+\subsection{Steady states of flat interfaces}
+Proposition~\ref{prop:flat} implies that a pressure-type load must exist. Axis-normal interfaces
+are static, and their steady states form a band of vapor densities that does not depend on
+$\Lambda$. Interfaces of every other orientation carry a steady flow, and their steady states,
+computed directly from Eq.~\eqref{eq:steady} by a one-dimensional solver, occupy much narrower
+bands whose position moves with $\Lambda$ (Table~\ref{tab:bands}). A drop has one vapor density.
+When the preferred state of the non-axis orientations lies outside the axis band, the interface
+cannot be in its preferred state at every orientation, and the mismatch acts as an
+orientation-dependent normal load.
+
+\begin{table}
+\caption{Vapor density of steady flat interfaces (range over interface positions).}
+\label{tab:bands}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+$\Lambda$ & normal $(1,0)$ & normal $(1,1)$ & normal $(2,1)$\\
+\hline
+0.0625 & 0.0556--0.0570 & 0.0515--0.0525 & 0.0535\\
+0.1    & 0.0556--0.0570 & 0.0540 & 0.0545\\
+0.16   & 0.0556--0.0570 & 0.0555 & 0.0555\\
+0.25   & 0.0556--0.0568 & 0.0570 & 0.0567\\
+0.5625 & 0.0556--0.0570 & 0.0598 & 0.0593\\
+2.25   & 0.0556--0.0570 & 0.0639--0.0640 & 0.0642\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+All orientations are compatible for $0.16\lesssim\Lambda\lesssim0.25$, and the two non-axis
+orientations cross at $\Lambda\approx0.163$, close to the value $1/6$. Below this window the load
+is negative and above it positive, as the drop amplitudes show. A load equal to the full pressure
+mismatch, with $\sigma\approx0.059$, overestimates $B$ by a factor of two to five; the axis band and
+the drop's own vapor density absorb part of it.
+% TODO: quantitative load from the bands; more orientations; relation of the crossing to 1/6.
+% TODO: relation of A(Lambda) to the fifth-order term of Sec. III.
 
 %======================================================================
 \section{Simulations}\label{sec:sims}

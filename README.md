@@ -20,12 +20,17 @@ on the relaxation time?
    `F = cs^2 grad rho - M3/12 + (Lambda/36) grad lap^2 rho - ((Lambda - 1/10)/12) M5 + O(grad^7)`.
    The first relaxation-dependent anisotropic term vanishes at `Lambda = 1/10`
    (BGK `tau = 0.816`), not at the third-order value 1/12.
-4. **Simulations agree** (`data/`). The BGK tau scan changes sign at `Lambda = 0.103 +- 0.002`.
-   TRT runs at fixed `Lambda` give the same mean `a4 R` to `2e-4` for `tau+` from 0.7 to 3.0.
+4. **Simulations agree** (`data/`). The BGK tau scan at R ~ 13 changes sign at
+   `Lambda = 0.103 +- 0.002`. TRT runs at fixed `Lambda` give the same mean `a4 R` to `2e-4` for
+   `tau+` from 0.7 to 3.0.
+5. **Two contributions** (manuscript Sec. IV). Doubling R shows `a4 R ~ A(Lambda) + B(Lambda) R^2`:
+   the Lambda = 1/10 zero holds only near R = 13. The load part B follows the mismatch between the
+   Lambda-dependent steady states of non-axis flat interfaces (1D solver, `theory/flat1d.py`) and
+   the Lambda-independent axis band; all orientations are compatible for Lambda ~ 0.16-0.25.
 
 ## Open (see `notes/plan.md`)
 
-- From the exact equations to the drop shape `a4(Lambda, R)`.
+- (Lambda, R) map (step 3), quantitative load from the flat-interface bands.
 - The small remainder `a4 R = -0.003` at `Lambda = 1/10`.
 - Dense TRT scans, force-stencil controls, one 3D check.
 
