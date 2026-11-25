@@ -221,3 +221,28 @@ expansion, virial tension, open questions), conclusions, four appendices. Figure
 
 Open before submission: affiliation/acknowledgments/data availability; R ~ 26 spheres; decide whether
 to keep the fifth-order expansion in an appendix; mechanism of B.
+
+## Mechanism of B: derivation attempt, part 1 (2026-11-25)
+
+Diagnostics of steady drops (`theory/drop_diagnostics.py`, `theory/stress_balance.py`,
+`data/diagnostics.json`), G = -5.5, D2Q9, TRT tau+ = 1:
+
+1. **A steady fourfold evaporation-condensation cycle.** Mass crosses the interface with a cos 4theta
+   pattern and recirculates through both phases. At Lambda = 1 it condenses along the axes and
+   evaporates along the diagonals; at Lambda = 0.0625 the reverse. Direction consistent with the
+   flat-interface mismatch.
+2. **Scalings (exact properties of the Lambda-only steady state, confirmed):** the flux through the
+   interface is nearly independent of R (Lambda = 1: -3.4e-3 at R 13, -3.0e-3 at R 26) and scales as
+   1/nu at fixed Lambda (ratio 3.03 for tau+ 1 vs 2; shape unchanged). Stresses of the circulation
+   then decay as 1/R, which is why its contribution to a4 is size-independent.
+3. **Decomposition.** Over Lambda 0.0625-0.35, B = B_s + c m_v4 with B_s ~ -0.8e-3, c ~ -2.0 (per unit
+   vapor-side flux at tau+ = 1), residual <= 0.2e-3. The flux vanishes at Lambda ~ 0.19, near where
+   the (1,1) and (2,1) states cross (~1/6), i.e. the cycle is driven by differences between non-axis
+   orientations. B vanishes at 0.245, where the circulation part cancels the static part B_s.
+4. **What does not close.** A sharp-interface normal-stress balance with bulk Stokes fields and an
+   isotropic tension misses by up to x3 (Lambda = 1): the interface layer carries anisotropic stresses
+   of its own. B_s and c are not derived.
+
+Path to closure: matched asymptotics with the inner (interface-layer) problem solved by the 1D
+steady solver with imposed through-flux and curvature, giving the effective jump conditions
+(anisotropic tension/offset and a kinetic coefficient) at each orientation.
