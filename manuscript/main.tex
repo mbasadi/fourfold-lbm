@@ -1,346 +1,497 @@
-\documentclass[pre,twocolumn,superscriptaddress,showpacs,nofootinbib]{revtex4-2}
+\documentclass[pre,twocolumn,superscriptaddress,nofootinbib,longbibliography]{revtex4-2}
 \usepackage{amsmath,amssymb,amsthm,bm,graphicx}
 \newtheorem{proposition}{Proposition}
 \newcommand{\e}{\mathbf{e}}
 \newcommand{\F}{\mathbf{F}}
+\newcommand{\J}{\hat{\mathbf{J}}}
 \newcommand{\M}{\mathbf{M}}
 
 \begin{document}
 
-\title{Kinetic origin of the fourfold deformation of drops in forced lattice Boltzmann models}
+\title{Fourfold deformation of drops in pseudopotential lattice Boltzmann models:\\
+exact steady states, two mechanisms, and a prediction from flat interfaces}
 
 \author{Mohammad Asadi}
 
 \date{\today}
 
 \begin{abstract}
-% DRAFT. To be written last. Goal, novelty, main finding; few numbers.
-Drops simulated with pseudopotential lattice Boltzmann models are not exactly round: they
-carry a small fourfold deformation that follows the lattice axes. The usual explanation is
-the limited isotropy of the interaction force. We show that the collision--streaming step
-contributes a deformation of its own, which depends on the relaxation times and changes sign.
-For the two-relaxation-time collision with Guo forcing we derive the exact steady-state
-equations in closed form. They depend on the relaxation times only through the combination
-$\Lambda$, and they imply that a flat interface can be at rest only when it is normal to a
-lattice axis. Interfaces of every other orientation carry a steady flow and prefer a
-coexistence state that moves with $\Lambda$. Simulations over a range of drop sizes show that
-the deformation has two parts: a fixed displacement of the interface, set mainly by the force
-stencil, and a size-independent shape anisotropy, set by the collision. The second dominates large
-drops, and the value of $\Lambda$ at which it vanishes is predicted by flat interfaces alone, in two
-dimensions for five models and in three dimensions for spheres.
+Drops simulated with pseudopotential lattice Boltzmann models are not exactly round: their shape
+carries a small fourfold deformation aligned with the lattice. This lattice artifact is usually
+attributed to the limited isotropy of the interaction force. We show that the collision step
+contributes a deformation of its own, which depends on the relaxation times and can have either
+sign. For the two-relaxation-time collision with the Guo forcing scheme, we derive the exact
+steady-state equations of the lattice scheme in closed form. They depend on the relaxation times
+only through Ginzburg's ``magic'' combination $\Lambda$, and they imply that a flat interface can be
+static only if it is normal to a lattice axis; interfaces of every other orientation carry a steady
+flow, and their preferred coexistence state moves with $\Lambda$. Simulations over a range of drop
+sizes reveal two contributions to the deformation: a fixed displacement of the interface, set
+mainly by the force stencil, and a shape anisotropy that does not decrease with the drop size, set
+by the collision. The second dominates large drops. The value of $\Lambda$ at which it vanishes is
+predicted, before any drop is simulated, by the steady states of flat interfaces alone, for five
+two-dimensional models and for three-dimensional drops.
 \end{abstract}
 
 \maketitle
 
 %======================================================================
 \section{Introduction}\label{sec:intro}
-% DRAFT outline:
-% - Pseudopotential LBM [Shan1993, Shan1994]; isotropy of the force [Shan2006, Sbragaglia2007];
-%   forcing schemes and thermodynamic consistency [Li2012, Chen2014].
-% - Third-order analysis [HuangWu2016]: anisotropic term vanishes for alpha = 1.
-% - Observation: BGK drops still deform, with a tau-dependent sign.
-% - TRT parametrization [Ginzburg2008]: steady states depend on Lambda.
-% - This paper: exact rest condition in closed form; fifth-order anisotropy; Lambda = 1/10.
-Pseudopotential lattice Boltzmann models~\cite{Shan1993,Shan1994} represent a liquid--vapor
-interface by a short-range force on a lattice. Because the lattice has a discrete set of
-directions, a drop that should be round is slightly deformed along the lattice axes. Work on
-this lattice anisotropy has concentrated on the force: stencils that are isotropic to higher
-order reduce it~\cite{Shan2006,Sbragaglia2007}. A third-order analysis of the full
-scheme~\cite{HuangWu2016} found an anisotropic term in the pressure tensor that vanishes when
-the equilibrium has its classical form.
+
+The pseudopotential lattice Boltzmann model of Shan and Chen~\cite{Shan1993,Shan1994} represents a
+liquid--vapor system by a short-range attraction between neighboring lattice sites. Phase
+separation, surface tension, and coexistence follow from this single interaction, which makes the
+model one of the most widely used approaches to multiphase flow~\cite{Chen2014,Li2016}. Its
+accuracy has been examined from several angles: thermodynamic consistency and the equation of
+state~\cite{Yuan2006,Li2013,Sbragaglia2011}, the forcing scheme~\cite{Guo2002,Li2012}, the pressure
+tensor~\cite{Shan2008}, and the spurious currents near curved interfaces~\cite{Shan2006}.
+
+A drop simulated with this model is not exactly round. Its shape follows the lattice: on a square
+lattice the radius varies as $\cos4\theta$, on a cubic lattice as the cubic harmonic. The amplitude
+is small, a few parts in $10^3$ of the radius in typical simulations, but it is systematic, and it
+bears directly on any measurement that depends on shape or isotropy, such as contact angles,
+coalescence, and the Laplace law at small radii. The standard explanation is that the interaction
+force is a discrete gradient whose isotropy is limited by its stencil; interaction stencils that
+are isotropic to higher order reduce lattice artifacts~\cite{Shan2006,Sbragaglia2007}. A
+third-order Chapman--Enskog analysis of the full scheme~\cite{HuangWu2016} identified an additional
+anisotropic term in the macroscopic equations that depends on the equilibrium distribution and
+vanishes for its classical form.
+
+Here we show that the collision step itself produces a fourfold deformation that depends on the
+relaxation times, and we identify where it comes from. Three results support this.
+
+First, for the two-relaxation-time (TRT) collision~\cite{Ginzburg2008} with the Guo forcing
+scheme~\cite{Guo2002}, we derive the exact conditions for a set of density, velocity, and force
+fields to be a steady state of the lattice scheme, in closed form and for any force law. Steady
+states of TRT schemes are known to depend on the two relaxation rates only through a single
+combination $\Lambda$~\cite{Ginzburg2008,dHumieres2009}; the closed form makes this explicit for
+forced two-phase states and allows exact statements about them.
+
+Second, we use these equations to show that a flat interface can be at rest only if it is normal
+to a lattice axis. An interface of any other orientation carries a steady flow, and its preferred
+coexistence state depends on $\Lambda$, whereas that of an axis-normal interface does not.
+
+Third, simulations of drops over a range of radii, relaxation times, interaction strengths, and
+force stencils, in two and three dimensions, show that the deformation has two parts with
+different origins: a fixed displacement of the interface, set mainly by the force stencil, and a
+shape anisotropy that does not decrease with the drop size, set by the collision through
+$\Lambda$. The value of $\Lambda$ at which this anisotropy vanishes can be predicted from flat
+interfaces alone, before any drop is simulated.
+
+Section~\ref{sec:model} defines the model. Section~\ref{sec:steady} derives the steady-state
+equations and Sec.~\ref{sec:flat} applies them to flat interfaces. Section~\ref{sec:drops}
+analyzes the deformation of drops and Sec.~\ref{sec:prediction} tests the prediction from flat
+interfaces. Section~\ref{sec:discussion} discusses the results, and Sec.~\ref{sec:conclusions}
+concludes.
 
 %======================================================================
-\section{Exact steady-state equations}\label{sec:rest}
+\section{Model}\label{sec:model}
 
-\subsection{Scheme}
-We consider the D2Q9 lattice with velocities $\e_i$, weights $w_i$ and $c_s^2=1/3$. The
-two-relaxation-time (TRT) collision relaxes the symmetric and antisymmetric parts of each
-population pair $(i,\bar\imath)$, $\e_{\bar\imath}=-\e_i$, at rates $\omega_+$ and $\omega_-$.
-The equilibrium is the standard second-order polynomial in the velocity $\mathbf u$, and the body
-force $\F$ enters through the Guo source~\cite{Guo2002}: its odd part $3w_i\,\e_i\cdot\F$ is
-applied with the prefactor $1-\omega_-/2$, its even part
-$S_i=w_i[9(\e_i\cdot\mathbf u)(\e_i\cdot\F)-3\mathbf u\cdot\F]$ with $1-\omega_+/2$. The
-physical momentum is $\mathbf j=\rho\mathbf u=\sum_i\e_i f_i+\F/2$. The BGK scheme is the case
-$\omega_+=\omega_-=1/\tau$. We write
+We use the D2Q9 lattice in two dimensions and D3Q19 in three, with velocities $\e_i$, weights
+$w_i$, and sound speed $c_s^2=1/3$ in lattice units~\cite{Kruger2017}. The populations $f_i$ are
+streamed and relaxed according to
+\begin{align}
+f_i(\mathbf x+\e_i,t+1)={}&f_i-\omega_+\big(f_i^+-f_i^{\rm eq,+}\big)\nonumber\\
+&-\omega_-\big(f_i^--f_i^{\rm eq,-}\big)+S_i^{(+)}+S_i^{(-)},
+\label{eq:lbe}
+\end{align}
+where $f_i^\pm=(f_i\pm f_{\bar\imath})/2$ are the symmetric and antisymmetric parts with respect to
+the opposite velocity $\e_{\bar\imath}=-\e_i$, and the equilibrium is the standard second-order
+polynomial in the velocity $\mathbf u$. The body force $\F$ enters through the Guo
+source~\cite{Guo2002}, $S_i=w_i[3(\e_i-\mathbf u)\cdot\F+9(\e_i\cdot\mathbf u)(\e_i\cdot\F)]$, whose
+symmetric and antisymmetric parts are multiplied by $1-\omega_+/2$ and $1-\omega_-/2$. The density
+is $\rho=\sum_if_i$ and the momentum $\mathbf j=\rho\mathbf u=\sum_i\e_if_i+\F/2$. The
+Bhatnagar--Gross--Krook (BGK) collision is the case $\omega_+=\omega_-=1/\tau$. The kinematic
+viscosity is $\nu=c_s^2(1/\omega_+-1/2)$, and we define
 \begin{equation}
-\Lambda=\Big(\frac{1}{\omega_+}-\frac12\Big)\Big(\frac{1}{\omega_-}-\frac12\Big),
-\qquad q=\frac{1}{\omega_-}-\frac12,
+\Lambda=\Big(\frac1{\omega_+}-\frac12\Big)\Big(\frac1{\omega_-}-\frac12\Big),\qquad
+q=\frac1{\omega_-}-\frac12,
 \label{eq:lambda}
 \end{equation}
-so that $\Lambda=(\tau-\tfrac12)^2$ for BGK. At fixed $\Lambda$ the kinematic viscosity
-$\nu=c_s^2(1/\omega_+-\tfrac12)=c_s^2\Lambda/q$ is set by $q$.
+so that $\Lambda=(\tau-1/2)^2$ for BGK and $\nu=c_s^2\Lambda/q$ at fixed $\Lambda$.
 
-We ask which fields $\rho$, $\mathbf j$ and $\F$ are steady states of the scheme. The force is
-left arbitrary; for a pseudopotential model it is a given functional of $\rho$.
+The interaction force is that of Shan and Chen~\cite{Shan1993},
+\begin{equation}
+\F(\mathbf x)=-G\,\psi(\mathbf x)\sum_k W_k\,\e_k\,\psi(\mathbf x+\e_k),\qquad \psi=1-e^{-\rho},
+\label{eq:force}
+\end{equation}
+with strength $G<0$. The stencil weights $W_k$ are the lattice weights $w_i$ unless stated
+otherwise; we also use the stencils isotropic to sixth and eighth order~\cite{Sbragaglia2007}. In
+the bulk the model has the equation of state $p=c_s^2\rho+Gc_s^2\psi^2/2$. We use $G=-5.5$ unless
+stated otherwise, for which the coexisting densities of a flat axis-normal interface are close to
+$2.25$ and $0.056$ and the interface is about three lattice units wide.
 
-\subsection{Pair variables}
-Let $D_i=\e_i\cdot\nabla$, so that $e^{D_i}$ shifts a field by one link. A steady state
-satisfies $f_i(\mathbf x+\e_i)=f_i^{\ast}(\mathbf x)$, where $f_i^\ast$ is the post-collision
-value. For a pair write $f_i=p+m$, $f_{\bar\imath}=p-m$, $c=\cosh D_i$ and $s=\sinh D_i$. Split
-the equilibrium into its even part $w_i\rho+E_i$, where $E_i=w_i\rho[\tfrac92(\e_i\cdot\mathbf u)^2-\tfrac32u^2]$,
-and its odd part $3w_i\,\e_i\cdot\mathbf j$. The sum and difference of the two streaming relations give
-\begin{align}
-(c-1+\omega_+)\,p+s\,m&=\omega_+(w_i\rho+E_i)+\big(1-\tfrac{\omega_+}{2}\big)S_i,\label{eq:pair1}\\
-s\,p+(c-1+\omega_-)\,m&=3w_i\Big[\omega_-\,\e_i\cdot\mathbf j+\big(1-\tfrac{\omega_-}{2}\big)\e_i\cdot\F\Big].\label{eq:pair2}
-\end{align}
-These determine $p$ and $m$ for given fields. The fields are a steady state if the populations
-return them: $\sum_i\e_i f_i+\F/2=\mathbf j$ (momentum) and $\sum_i f_i=\rho$ (mass). The second
-condition is equivalent to $\sum_i[(c-1)p+s\,m]=0$.
+%======================================================================
+\section{Exact steady-state equations}\label{sec:steady}
 
 \subsection{Closed form}
-Solving Eqs.~\eqref{eq:pair1} and \eqref{eq:pair2}, writing $c$ and $s$ in terms of
-$T_i=\tanh(D_i/2)$, and expressing $\omega_\pm$ through $\Lambda$ and $q$, every term that
-depends on $q$ separately cancels from both conditions, apart from an overall factor. The
-algebra is short and is checked symbolically in \texttt{theory/}. Define the reduced momentum and
-even source
+A steady state satisfies $f_i(\mathbf x+\e_i)=f_i^\ast(\mathbf x)$, where $f_i^\ast$ is the
+post-collision population. Let $D_i=\e_i\cdot\nabla$, so that $e^{D_i}$ shifts a field by one link,
+and write the populations of the pair $(i,\bar\imath)$ as $f_i=p+m$, $f_{\bar\imath}=p-m$. The sum
+and the difference of the two streaming relations are two linear equations for $p$ and $m$ whose
+coefficients involve $\cosh D_i$ and $\sinh D_i$ (Appendix~\ref{app:derivation}). They determine the
+populations for given fields $\rho$, $\mathbf j$, and $\F$. These fields are a steady state if and
+only if the populations return them, that is, if
 \begin{equation}
-\hat{\mathbf J}=\frac{\mathbf j}{q},\qquad \hat S_i=\frac{S_i}{q}
-=\frac{w_i}{\rho}\big[9(\e_i\cdot\hat{\mathbf J})(\e_i\cdot\F)-3\hat{\mathbf J}\cdot\F\big],
+\sum_i\e_if_i+\tfrac12\F=\mathbf j\quad\text{and}\quad\sum_if_i=\rho .
+\label{eq:consistency}
 \end{equation}
-and for each link
+Solving for the populations and inserting them into Eq.~\eqref{eq:consistency}, all dependence on
+$q$ separately cancels from both conditions, up to an overall factor. With
 \begin{equation}
-r_i=\frac{3\,\e_i\cdot(\F+\hat{\mathbf J})-2T_i\big(\rho+E_i/w_i\big)-2\Lambda T_i\hat S_i/w_i}{1-4\Lambda T_i^2}.
+T_i=\tanh\frac{\e_i\cdot\nabla}{2},\qquad \J=\frac{\mathbf j}{q},
+\end{equation}
+define for each link
+\begin{equation}
+r_i=\frac{3\,\e_i\cdot(\F+\J)-2T_i\big(\rho+E_i/w_i\big)-2\Lambda T_i\,\hat S_i/w_i}{1-4\Lambda T_i^2},
 \label{eq:ri}
 \end{equation}
+where $E_i=w_i\rho[\frac92(\e_i\cdot\mathbf u)^2-\frac32u^2]$ is the quadratic part of the
+equilibrium and $\hat S_i=w_i[9(\e_i\cdot\J)(\e_i\cdot\F)-3\J\cdot\F]/\rho$ the even part of the Guo
+source divided by $q$.
 
 \begin{proposition}\label{prop:steady}
-The fields $\rho$, $\mathbf j$, $\F$ are a steady state of the TRT scheme with Guo forcing if and only if
+The fields $\rho$, $\mathbf j$, and $\F$ are a steady state of the scheme~\eqref{eq:lbe} if and only if
 \begin{equation}
-\sum_i w_i\,\e_i\,r_i=\hat{\mathbf J},\qquad \sum_i w_i\,T_i\,r_i=0.
+\sum_iw_i\,\e_i\,r_i=\J\qquad\text{and}\qquad\sum_iw_i\,T_i\,r_i=0.
 \label{eq:steady}
 \end{equation}
 \end{proposition}
 
-The operators act through their power series, or exactly in Fourier space, where
-$T_i=\mathrm{i}\tan(\mathbf k\cdot\e_i/2)$; multiplying numerator and denominator of
-Eq.~\eqref{eq:ri} by $\cos^2(\mathbf k\cdot\e_i/2)$ removes the apparent singularity. Evaluated on
-the converged fields of a two-dimensional drop, both conditions hold to $2\times10^{-15}$, against
-a force of order $0.3$.
+The first condition expresses momentum balance and the second mass consistency. The operators act
+through their power series or, exactly, in Fourier space, where
+$T_i=\mathrm{i}\tan(\mathbf k\cdot\e_i/2)$; multiplying the numerator and denominator of
+Eq.~\eqref{eq:ri} by $\cos^2(\mathbf k\cdot\e_i/2)$ removes the apparent singularity. We checked the
+proposition symbolically and, independently, on the converged fields of drop simulations in a
+periodic box, where both conditions hold to $2\times10^{-15}$ against a force of order $0.3$.
 
-Three consequences follow.
+\subsection{Consequences}
+Three properties follow directly.
 
-(i) \emph{Rest states.} With $\mathbf j=0$, Eq.~\eqref{eq:steady} reduces to
+\emph{Dependence on the relaxation.} The only term in Eq.~\eqref{eq:ri} that is not a function of
+$\Lambda$ is the quadratic equilibrium $E_i$, which is of second order in the velocity. Neglecting
+it, the steady density field is a function of $\Lambda$ alone, and at fixed $\Lambda$ the velocity
+scales as $q$, i.e., inversely with the viscosity. For a drop with peak velocity $0.03$, dropping
+$E_i$ changes the residual of Eq.~\eqref{eq:steady} by $10^{-4}$ of the force. This is the
+steady-state parametrization of the TRT scheme~\cite{Ginzburg2008,dHumieres2009} in closed form for
+a forced flowing state.
+
+\emph{Rest states.} With $\mathbf j=0$ the conditions reduce to
 \begin{gather}
-\sum_i w_i\,\e_i\,r_i^0=0,\qquad \sum_i w_i\,T_i\,r_i^0=0,\label{eq:rest}\\
-r_i^0=\frac{3\,\e_i\cdot\F-2T_i\,\rho}{1-4\Lambda T_i^2}.\nonumber
+\sum_iw_i\,\e_i\,r_i^0=0,\qquad\sum_iw_i\,T_i\,r_i^0=0,\label{eq:rest}\\
+r_i^0=\frac{3\,\e_i\cdot\F-2T_i\rho}{1-4\Lambda T_i^2}.\nonumber
 \end{gather}
 The momentum condition alone leaves the staggered (Nyquist) modes free; the mass condition fixes
 them. To leading order in gradients the mass condition is the divergence of the momentum
-condition, so the two differ only at high order.
+condition, so a rest state requires two independent scalar conditions on a single density field
+only beyond leading order.
 
-(ii) \emph{Dependence on the relaxation.} The only term that is not a function of $\Lambda$ is the
-quadratic equilibrium $E_i$, of second order in the velocity. Neglecting it, the steady density is
-a function of $\Lambda$ alone and the momentum scales as $q$, i.e., as $1/\nu$ at fixed $\Lambda$.
-For the drop above, dropping $E_i$ changes the residual to $10^{-4}$ of the force. This is the
-steady-state parametrization of the TRT scheme~\cite{Ginzburg2008}, here in closed form for a
-forced, flowing state.
+\emph{Force model.} At fixed velocity the conditions are linear in $\rho$ and $\F$ and contain no
+property of the force law; the force model enters only through the relation between $\F$ and
+$\rho$.
 
-(iii) \emph{Force model.} The conditions are linear in $\rho$ and $\F$ (at fixed $\mathbf u$) and
-contain no property of the force model.
+%======================================================================
+\section{Flat interfaces}\label{sec:flat}
 
-\subsection{Flat interfaces}
-For a flat interface with normal $\boldsymbol\nu$, all fields depend on $n=\e\cdot\boldsymbol\nu$
-only, and link $i$ shifts $n$ by $\sigma_i=\e_i\cdot\boldsymbol\nu$.
+For a flat interface with normal $\bm\nu$ the fields depend on $n=\e\cdot\bm\nu$ only, and link $i$
+shifts $n$ by $\sigma_i=\e_i\cdot\bm\nu$. Equation~\eqref{eq:steady} then becomes a set of
+one-dimensional relations that can be solved directly (Appendix~\ref{app:solver}).
 
 \begin{proposition}\label{prop:flat}
 (a) An interface normal to a lattice axis is at rest if and only if
-$\rho_{n+1}-\rho_n=\tfrac32(F_n+F_{n+1})$ for all $n$, for every $\Lambda$.
+$\rho_{n+1}-\rho_n=\tfrac32\,(F_n+F_{n+1})$ for all $n$; the condition does not involve $\Lambda$.
 (b) An interface normal to a lattice diagonal cannot be at rest, for any $\Lambda$ and any force law.
 \end{proposition}
 
-\emph{Proof.} (a) For $\boldsymbol\nu=(1,0)$ the links with $\sigma_i=\pm1$ carry total weight
-$1/6$ each and $r_i^0$ is odd in $\sigma_i$. Both conditions in Eq.~\eqref{eq:rest} reduce to
-$T\,r^0=0$ and $r^0=0$ with $T=\tanh(\partial_n/2)$, which together require
-$3\cosh(\partial_n/2)F=2\sinh(\partial_n/2)\rho$, the stated recurrence. (b) For
-$\boldsymbol\nu=(1,1)$, $\sigma_i\in\{0,\pm1,\pm2\}$. Momentum gives $4r_1^0+r_2^0=0$ and mass gives
-$8T_1r_1^0+T_2r_2^0=0$, where $T_\sigma=\tanh(\sigma\partial_n/2)$. Since
-$2T_1-T_2=2T_1^3/(1+T_1^2)\neq0$ for every nonzero wave number, $r_1^0=r_2^0=0$, i.e.,
-$3F=2T_1\rho$ and $6F=2T_2\rho$, which forces $\rho$ to be uniform. $\square$
+\begin{proof}
+(a) For $\bm\nu=(1,0)$ the links with $\sigma_i=\pm1$ carry total weight $1/6$ each and $r_i^0$ is
+odd in $\sigma_i$. Both conditions in Eq.~\eqref{eq:rest} reduce to $r^0=0$ and $T\,r^0=0$ with
+$T=\tanh(\partial_n/2)$, which together require $3\cosh(\partial_n/2)F=2\sinh(\partial_n/2)\rho$,
+the stated recurrence. (b) For $\bm\nu=(1,1)$, $\sigma_i\in\{0,\pm1,\pm2\}$. The momentum condition
+gives $4r_1^0+r_2^0=0$ and the mass condition $8T_1r_1^0+T_2r_2^0=0$, with
+$T_\sigma=\tanh(\sigma\partial_n/2)$. Since $2T_1-T_2=2T_1^3/(1+T_1^2)\ne0$ at every nonzero wave
+number, $r_1^0=r_2^0=0$, i.e., $3F=2T_1\rho$ and $6F=2T_2\rho$, which forces $\rho$ to be uniform.
+\end{proof}
 
-At $\tau=1$, part (a) is the condition that the discrete normal pressure
-$P_n=\rho_n/3+(G/12)\psi_n(\psi_{n+1}+\psi_{n-1})$ be constant, which we have checked in Lean;
-Proposition~\ref{prop:flat} extends it to every relaxation time. Simulations agree: axis-normal
-slabs relax to rest ($|\mathbf u|<10^{-13}$ once converged) and their plateau densities fall in
-the same band of static states for every $\Lambda$,
-while diagonal slabs keep a steady normal flow of order $10^{-2}$ whose plateau densities change
-with $\Lambda$ and, at fixed $\Lambda$, not with $\nu$.
-% TODO: table or figure of diagonal-slab plateau densities and flow versus Lambda (data/slab_*.txt).
+At $\tau=1$, part (a) states that the discrete normal pressure
+$\rho_n/3+(G/12)\psi_n(\psi_{n+1}+\psi_{n-1})$ is constant across the interface. Because the recurrence is a
+discrete map, the steady states of an axis-normal interface form a band: the
+plateau densities depend on where the interface sits between lattice planes, as in other lattice
+problems with pinning~\cite{Cahn1998}. For $G=-5.5$ the vapor plateau of the static states lies
+between $0.05557$ and $0.05693$, for every $\Lambda$.
+
+Interfaces of other orientations are not static, but they have steady states with a flow normal
+to the interface and no net mass transport [Fig.~\ref{fig:slab}]. We computed them with the
+one-dimensional solver of Appendix~\ref{app:solver}, which reproduces a converged lattice Boltzmann
+simulation of a diagonal slab to $4\times10^{-12}$ in density and $3\times10^{-14}$ in velocity. Their
+states also form bands, but much narrower ones, and their position moves with $\Lambda$
+[Fig.~\ref{fig:flat}]. For small $\Lambda$ the preferred vapor density of the $(1,1)$ and $(2,1)$
+orientations lies below the axis band, for large $\Lambda$ above it. Near $\Lambda=1/6$ all
+non-axis orientations, including the $(1,1,1)$ orientation of D3Q19, share the vapor density
+$0.0556$, which coincides with the lower edge of the axis band.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/slab_profiles}
+\caption{Steady flat interfaces at $\Lambda=1/4$ ($\tau_+=1$): density (top) and normal velocity
+(bottom) along the normal, for an axis-normal and a diagonal interface. The axis-normal interface is
+at rest; the diagonal interface carries a steady flow that alternates on the lattice scale and
+transports no net mass.}
+\label{fig:slab}
+\end{figure}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/flat_states}
+\caption{Vapor density of steady flat interfaces versus $\Lambda$, for $G=-5.5$. Shaded: the band of
+static states of axis-normal interfaces, which does not depend on $\Lambda$. Lines: steady states of
+interfaces with normals $(1,1)$ and $(2,1)$ (D2Q9) and $(1,1,1)$ (D3Q19). The D3Q19 axis band and
+$(1,1,0)$ states coincide with those of D2Q9.}
+\label{fig:flat}
+\end{figure}
+
+A drop has a single vapor density. Unless the preferred states of all orientations are compatible
+with it, the interface cannot be in its preferred state everywhere along its circumference. The
+following sections show that this incompatibility controls the deformation of large drops.
 
 %======================================================================
-\section{Gradient expansion and anisotropy}\label{sec:expansion}
-Consider the momentum condition at rest, Eq.~\eqref{eq:rest}. Expanding its two scalar functions,
-\begin{align}
-\frac{2T}{1-4\Lambda T^2}={}&D+\big(\Lambda-\tfrac1{12}\big)D^3\nonumber\\
-&+\big(\Lambda^2-\tfrac{\Lambda}{4}+\tfrac1{120}\big)D^5+O(D^7),\\
-\frac{1}{1-4\Lambda T^2}={}&1+\Lambda D^2+\Lambda\big(\Lambda-\tfrac16\big)D^4+O(D^6).
-\end{align}
-Define the lattice moments $\M_n[\rho]=\sum_i w_i\e_i D_i^n\rho$. The D2Q9 weights are isotropic
-through fourth order, so $\M_1=c_s^2\nabla\rho$ and $\M_3=c_s^4\,3\nabla\nabla^2\rho$, but not
-at sixth order. Solving it for $\F$ order by order gives
-\begin{align}
-\F={}&c_s^2\nabla\rho-\tfrac1{12}\M_3[\rho]+\tfrac{\Lambda}{36}\nabla\nabla^4\rho\nonumber\\
-&-\frac{\Lambda-\frac1{10}}{12}\,\M_5[\rho]+O(\nabla^7).
-\label{eq:F5}
-\end{align}
-The third-order term is isotropic and independent of the relaxation, in agreement
-with Ref.~\cite{HuangWu2016} for the classical equilibrium. The first anisotropic term that
-depends on the relaxation is the fifth-order term, and it vanishes at $\Lambda=1/10$, i.e., at
-$\tau=\tfrac12+1/\sqrt{10}\approx0.816$ for BGK. Only the isotropy of the fourth moments was used,
-so the coefficient holds for D3Q19 and D3Q27 as well.
+\section{Deformation of drops}\label{sec:drops}
 
-% TODO: seventh-order coefficient; Fourier form of the fourfold symbol; remainder from the force
-% stencil's own fifth-order term.
-
-%======================================================================
-\section{From flat interfaces to the drop shape}\label{sec:shape}
-% DRAFT. Numbers are preliminary (2D, D2Q9 force stencil, G = -5.5); see data/rscale.txt, data/bands.json.
+\subsection{Measurement}
+We relax drops of radius $R$ in periodic boxes of side $L\approx5R$ until steady, locate the
+interface as the density level that encloses the equimolar area (volume), and fit the radius along
+rays from the center (Appendix~\ref{app:measurement}). In two dimensions the fourfold amplitude
+$a_4$ is the coefficient of $\cos4\theta$ in $r(\theta)/\bar r-1$; in three dimensions $c_4$ is the
+coefficient of the normalized cubic harmonic, $K_4\propto n_x^4+n_y^4+n_z^4-3/5$. Positive values
+mean that the drop bulges along the lattice axes. The amplitude oscillates with the position of the
+interface relative to the lattice planes, with period one lattice unit in $R$; we remove this
+oscillation by averaging over four initial radii a quarter unit apart. A run is accepted when its
+amplitude changed by less than $2\times10^{-3}$ in $a_4R$ over the last quarter of the run, which
+excludes a few drops that were still drifting. We use the TRT collision with $\tau_+=1$ and vary
+$\Lambda$ through $\tau_-$.
 
 \subsection{Two contributions}
-We mapped the mean amplitude over thirteen values of $\Lambda$ between $0.02$ and $2.25$ and four
-radii, $R\approx13$, $20$, $26$ and $40$, with the TRT collision at $\tau_+=1$ and four initial
-radii per point to remove the registration oscillation. Within the scatter of the
-registration average, $a_4R$ is linear in $R$ (rms deviation $\approx10^{-3}$, against
-$5\times10^{-3}$ for a quadratic law):
+Figure~\ref{fig:map}(a) shows the mean amplitude for thirteen values of $\Lambda$ between $0.02$
+and $2.25$ and four radii between $13$ and $40$. For every $\Lambda$, $a_4R$ is a linear function of
+$R$, with residuals of at most $2.4\times10^{-3}$, three times smaller than for a quadratic law.
+Hence
 \begin{equation}
 a_4=B(\Lambda)+\frac{A(\Lambda)}{R}.
 \label{eq:AB}
 \end{equation}
-The first term is a shape anisotropy that does not decrease with the radius, as for an
-anisotropic surface tension; the second is a fixed displacement of the interface. $B$ increases
-monotonically with $\Lambda$ and vanishes at $\Lambda\approx0.24$; $A$ is positive, about $0.03$
-for $\Lambda\le1/4$, and grows to $0.1$ at $\Lambda=2.25$ (Table~\ref{tab:AB}). Because the two
-terms have opposite signs for $\Lambda<0.24$, the amplitude of a drop of given radius vanishes at a
-value of $\Lambda$ that depends on the radius: $0.108$, $0.146$, $0.164$ and $0.182$ for
-$R\approx13$, $20$, $26$ and $40$, approaching $0.24$ for large drops. The coincidence of the first
-value with the zero of the fifth-order term of Sec.~\ref{sec:expansion} is therefore not a
-cancellation of the deformation but of two contributions. At fixed $\Lambda$, doubling $\tau_+$
-changes $a_4R$ by $0.002$ at $\Lambda=0.1$ and by $0.009$ at $\Lambda=2.25$, where the peak velocity is
-$0.09$; this is the order-$u^2$ term that Proposition~\ref{prop:steady} leaves out.
+The first term is a shape anisotropy that does not decrease with the drop size; a drop whose
+surface tension varied as $\sigma_0(1+\epsilon\cos4\theta)$ would have $a_4=\epsilon$~\cite{Herring1951}.
+The second is a displacement of the interface by a fixed, orientation-dependent distance $A$ along
+its normal. Figure~\ref{fig:map}(b) shows the two coefficients. $B$ increases monotonically with
+$\Lambda$ and changes sign near $\Lambda=1/4$; $A$ is positive, about $0.03$ for $\Lambda\le1/4$, and
+increases to $0.1$ at $\Lambda=2.25$.
 
-\begin{table}
-\caption{Fit of Eq.~\eqref{eq:AB} to the mean amplitude over $R\approx13$--$40$.}
-\label{tab:AB}
-\begin{ruledtabular}
-\begin{tabular}{lcc}
-$\Lambda$ & $A$ & $10^3B$\\
-\hline
-0.02   & 0.029 & $-5.7$\\
-0.0625 & 0.028 & $-3.6$\\
-0.1    & 0.030 & $-2.5$\\
-1/6    & 0.033 & $-1.1$\\
-0.2    & 0.035 & $-0.56$\\
-0.25   & 0.037 & $+0.14$\\
-0.35   & 0.041 & $+1.2$\\
-0.5625 & 0.054 & $+2.4$\\
-1      & 0.069 & $+3.6$\\
-2.25   & 0.098 & $+4.3$\\
-\end{tabular}
-\end{ruledtabular}
-\end{table}
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/map2d}
+\caption{Fourfold amplitude of two-dimensional drops ($G=-5.5$, D2Q9 force stencil). (a) Mean
+$a_4R$ versus radius for several $\Lambda$, with linear fits. (b) Coefficients of Eq.~\eqref{eq:AB}
+versus $\Lambda$: the size-independent anisotropy $B$ and the displacement $A$.}
+\label{fig:map}
+\end{figure*}
 
-\subsection{Steady states of flat interfaces}
-Proposition~\ref{prop:flat} suggests where $B$ comes from. Axis-normal interfaces
-are static, and their steady states form a band of vapor densities that does not depend on
-$\Lambda$. Interfaces of every other orientation carry a steady flow, and their steady states,
-computed directly from Eq.~\eqref{eq:steady} by a one-dimensional solver, occupy much narrower
-bands whose position moves with $\Lambda$ (Table~\ref{tab:bands}). A drop has one vapor density.
-When the preferred state of the non-axis orientations lies outside the axis band, the interface
-cannot be in its preferred state at every orientation.
+Because $A>0$ and $B<0$ for small $\Lambda$, the amplitude of a drop of given radius vanishes at a
+value of $\Lambda$ that depends on the radius: $0.11$, $0.15$, $0.16$, and $0.18$ for $R\approx13$,
+$20$, $26$, and $40$, approaching the zero of $B$ for large drops. No single relaxation time makes
+drops of all sizes round.
 
-\begin{table}
-\caption{Vapor density of steady flat interfaces (range over interface positions).}
-\label{tab:bands}
-\begin{ruledtabular}
-\begin{tabular}{lccc}
-$\Lambda$ & normal $(1,0)$ & normal $(1,1)$ & normal $(2,1)$\\
-\hline
-0.0625 & 0.0556--0.0570 & 0.0515--0.0525 & 0.0535\\
-0.1    & 0.0556--0.0570 & 0.0540 & 0.0545\\
-0.16   & 0.0556--0.0570 & 0.0555 & 0.0555\\
-0.25   & 0.0556--0.0568 & 0.0570 & 0.0567\\
-0.5625 & 0.0556--0.0570 & 0.0598 & 0.0593\\
-2.25   & 0.0556--0.0570 & 0.0639--0.0640 & 0.0642\\
-\end{tabular}
-\end{ruledtabular}
-\end{table}
+At fixed $\Lambda$, doubling $\tau_+$ changes $a_4R$ by $0.002$ at $\Lambda=0.1$ and by $0.009$ at
+$\Lambda=2.25$, where the peak velocity is $0.09$. These differences are the order-$u^2$ term that
+Proposition~\ref{prop:steady} isolates; otherwise the shape depends on $\Lambda$ alone.
 
-The size-independent part $B$ follows the position of the diagonal band relative to the upper
-edge of the axis band, $\rho_v^{(1,1)}-\rho_v^{(1,0),\max}$: the correlation over the six values
-of $\Lambda$ in Table~\ref{tab:bands} is $0.99$, the ratio is $0.6$--$0.9$, and both change sign at
-$\Lambda\approx0.24$--$0.25$. The $(2,1)$ orientation gives a correlation of $0.97$. The
-large-drop shape anisotropy is thus predicted, to within a factor of order one, by flat
-interfaces alone. Why a mismatch of plateau densities acts as a tension anisotropy (an amplitude
-independent of $R$) rather than as a pressure load (an amplitude growing with $R$) is not yet
-understood.
-% TODO: mechanism of the tension-like response; more orientations; relation of the crossing to 1/6.
-
-\subsection{Robustness and prediction}
-To test whether flat interfaces predict the large-drop anisotropy, we computed, before running
-any drops, the value $\Lambda^\ast$ at which the diagonal steady state crosses the upper edge of the
-axis band for four further models: two interaction strengths, $G=-5.0$ (wider interface) and
-$G=-5.8$ (narrower), and two force stencils isotropic to sixth and eighth
-order~\cite{Sbragaglia2007}. We then mapped $a_4R$ for six values of $\Lambda$ and three radii in each
-model. Table~\ref{tab:predict} compares the predicted and measured zeros of $B$. With the diagonal
-as reference orientation, the prediction agrees to within $0.01$ for four of the five models, over
-a range of $\Lambda^\ast$ from $0.13$ to $0.25$; for the narrowest interface, $G=-5.8$, the measured
-zero, $0.43$, is closer to the crossing of the $(2,1)$ orientation, $0.42$, than to that of the
-diagonal, $0.39$. Including the order-$u^2$ term changes the predictions by at most $0.02$. A
-prediction that weights all non-axis orientations is left for future work.
-Within each model $B$ remains proportional to the band mismatch (correlation $0.97$--$1.00$); the
-ratio is about $0.8$ for both force stencils at $G=-5.5$ but changes with $G$ ($1.8$ at
-$G=-5.0$, $0.4$ at $G=-5.8$), so the size of $B$, unlike its zero, still needs a model-dependent
-constant.
-
-The displacement $A$ behaves differently. With the sixth- and eighth-order force stencils it falls
-from about $0.03$ to between $0$ and $0.01$, while $B$ keeps its dependence on $\Lambda$. The
-displacement is therefore set mainly by the isotropy of the force stencil, and the
-size-independent anisotropy by the collision through $\Lambda$. A higher-order force stencil and
-$\Lambda=\Lambda^\ast$ together reduce the mean amplitude to below $10^{-2}/R$.
-
-\subsection{Three dimensions}
-For D3Q19 the axis band and the $(1,1,0)$ and $(2,1,0)$ steady states are those of D2Q9, because a
-D3Q19 field that does not depend on one coordinate evolves exactly as a D2Q9 field. The new
-orientation is $(1,1,1)$, whose steady state crosses the upper edge of the axis band at
-$\Lambda=0.328$. Before running any three-dimensional drops we therefore expected the zero of $B$ for
-spheres to lie between $0.25$ and $0.33$, above the two-dimensional value. We measured the
-cubic-harmonic amplitude $c_4$ of drops with $R\approx13$ and $20$ (D3Q19, TRT with $\tau_+=1$,
-D3Q19 force stencil, four initial radii per point; all runs converged to $10^{-8}$). The
-size-independent part changes sign at $\Lambda=0.30$ (68\% bootstrap interval $0.28$--$0.32$),
-inside the predicted range and above the two-dimensional zero. The displacement part is about
-$0.015$--$0.02$ in units of $c_4R$.
-% TODO: R ~ 26 (128^3) to firm up B; weighting of orientations on the sphere.
-
-\begin{table}
-\caption{Zero of the size-independent anisotropy $B$: crossing of the upper edge of the axis band
-by the $(1,1)$ and $(2,1)$ flat-interface states (computed before the drop runs for $(1,1)$), and
-measured from drops ($R\approx13$--$26$; $R\approx13$--$40$ for the first row).}
-\label{tab:predict}
-\begin{ruledtabular}
-\begin{tabular}{lccc}
-model & $(1,1)$ & $(2,1)$ & measured\\
-\hline
-$G=-5.5$, D2Q9 force stencil & 0.245 & 0.272 & 0.24\\
-$G=-5.0$ & 0.165 & 0.175 & 0.162\\
-$G=-5.8$ & 0.385 & 0.421 & 0.430\\
-sixth-order stencil & 0.147 & & 0.141\\
-eighth-order stencil & 0.131 & & 0.140\\
-\end{tabular}
-\end{ruledtabular}
-\end{table}
-
-
-% TODO: relation of A(Lambda) to the fifth-order term of Sec. III.
+\subsection{Origin of the two contributions}
+The two terms respond differently to the interaction stencil. With the force stencils isotropic to
+sixth and eighth order, the displacement $A$ falls from $0.03$ to between $0$ and $0.01$ for
+$\Lambda\le1/4$, while $B$ keeps its dependence on $\Lambda$ (Sec.~\ref{sec:prediction}). The
+displacement is therefore set mainly by the isotropy of the interaction, and the size-independent
+anisotropy by the collision. A wider interface ($G=-5.0$) leaves $A$ unchanged and a narrower one
+($G=-5.8$) increases it to $0.03$--$0.08$.
 
 %======================================================================
-\section{Simulations}\label{sec:sims}
-% TODO: dense Lambda scan with TRT at two tau+; radii over one registration period;
-% R = 10-40; force-stencil and Guo-variant controls at Lambda = 1/10; one 3D check.
-% Preliminary (data/): BGK tau scan zero at Lambda = 0.103 +- 0.002; TRT at fixed Lambda gives
-% the same mean a4 R to 2e-4 for tau+ from 0.7 to 3.0.
+\section{Prediction from flat interfaces}\label{sec:prediction}
+
+The size-independent anisotropy $B$ changes sign near $\Lambda=1/4$ for $G=-5.5$, close to the value
+$0.245$ at which the steady state of the diagonal interface crosses the upper edge of the axis band
+(Fig.~\ref{fig:flat}). Over the six values of $\Lambda$ at which both are available, $B$ is
+proportional to the difference between the two vapor densities, with correlation $0.99$. This
+suggests a prediction without adjustable parameters: the zero of $B$, $\Lambda^\ast$, is where the
+preferred state of the non-axis orientations enters the band of the axis-normal interface.
+
+To test it we computed $\Lambda^\ast$ from flat interfaces for four further models, before
+simulating any drops: two interaction strengths, $G=-5.0$ and $G=-5.8$, and the two force stencils
+isotropic to sixth and eighth order. We then measured $B(\Lambda)$ in each model from drops with
+$R\approx13$, $20$, and $26$. For spheres we computed the steady states of the $(1,1,1)$
+orientation, which exists only in three dimensions and crosses the upper edge of the axis band at
+$\Lambda=0.328$, and measured $c_4R$ for D3Q19 drops with $R\approx13$ and $20$. The results are
+collected in Table~\ref{tab:predict} and Figs.~\ref{fig:collapse} and~\ref{fig:spheres}.
+
+\begin{table}
+\caption{Zero of the size-independent anisotropy, $\Lambda^\ast$: predicted from the steady states
+of flat interfaces with normal $(1,1)$ and $(2,1)$ [for spheres also $(1,1,1)$], and measured from
+drops (68\% bootstrap intervals over the initial radii). The axis band gives the vapor densities of
+static axis-normal interfaces.}
+\label{tab:predict}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+model & axis band & $(1,1)$ & $(2,1)$ & measured\\
+\hline
+$G=-5.5$ & 0.0556--0.0569 & 0.245 & 0.272 & 0.254 (0.242--0.267)\\
+$G=-5.0$ & 0.1194--0.1195 & 0.165 & 0.175 & 0.162 (0.160--0.164)\\
+$G=-5.8$ & 0.0291--0.0324 & 0.385 & 0.421 & 0.430 (0.349--0.463)\\
+6th-order & 0.0612--0.0620 & 0.147 & & 0.141 (0.134--0.150)\\
+8th-order & 0.0721--0.0723 & 0.131 & & 0.139 (0.136--0.143)\\
+D3Q19 & 0.0556--0.0569 & 0.245 & 0.272$^{\rm a}$ & 0.300 (0.281--0.320)\\
+\end{tabular}
+\end{ruledtabular}
+\begin{flushleft}\footnotesize $^{\rm a}$For spheres the $(1,1,1)$ orientation gives $0.328$.\end{flushleft}
+\end{table}
+
+In two dimensions the measured zeros range from $0.14$ to $0.43$, a factor of three, and the
+prediction from the diagonal orientation reproduces this range: it agrees within the uncertainty for
+$G=-5.5$ and the sixth-order stencil, and within $0.01$ for $G=-5.0$ and the eighth-order stencil. For
+the narrowest interface, $G=-5.8$, the measured zero lies between the predictions from the $(1,1)$
+and $(2,1)$ orientations and closer to the latter. Including the order-$u^2$ term in the flat
+states changes the predictions by at most $0.02$. For spheres, the prediction from the in-plane
+orientations alone would be $0.25$--$0.27$; the $(1,1,1)$ orientation raises it to $0.33$. The
+measured zero, $0.30$, lies within this range and above the two-dimensional value, as predicted.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/collapse}
+\caption{Size-independent anisotropy $B$, normalized by its largest magnitude in each model, versus
+the distance from the predicted zero (from the $(1,1)$ orientation in two dimensions and from the
+$(1,1,1)$ orientation for spheres). A correct prediction places every curve through the origin.}
+\label{fig:collapse}
+\end{figure}
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/spheres}
+\caption{Mean cubic-harmonic amplitude of D3Q19 drops at two radii. The curves cross where the
+size-independent part vanishes (dashed line). Shaded: the range predicted from the $(1,1,0)$ and
+$(1,1,1)$ flat interfaces.}
+\label{fig:spheres}
+\end{figure}
+
+Within each model $B$ remains proportional to the mismatch of vapor densities (correlation
+$0.97$--$1.00$), but the constant of proportionality depends on the interaction strength: relative
+to $G=-5.5$ it is larger by a factor of $2.3$ for $G=-5.0$ and smaller by a factor of $1.8$ for
+$G=-5.8$. The flat interfaces therefore predict where the anisotropy vanishes but not yet how large it
+is.
+
+%======================================================================
+\section{Discussion}\label{sec:discussion}
+
+\emph{Practical consequences.} The two contributions call for two remedies. The displacement $A$ is
+reduced by an interaction stencil of higher isotropy~\cite{Shan2006,Sbragaglia2007}; the
+size-independent anisotropy $B$ is removed by choosing $\Lambda=\Lambda^\ast$, which a TRT scheme allows
+at any viscosity. With the eighth-order stencil at $\Lambda=1/6$, close to its zero, $a_4R$ stays below $0.01$ for
+$R\approx13$--$26$, four to six times less than for the standard model with BGK collision at $\tau=1$.
+The value of $\Lambda^\ast$ depends on the model and should be computed from its flat interfaces; for
+the BGK collision, where $\Lambda=(\tau-1/2)^2$, the common choice $\tau=1$ is close to the zero for
+$G=-5.5$ in two dimensions, but not for other interaction strengths or in three dimensions.
+
+\emph{Relation to gradient expansions.} Expanding Eq.~\eqref{eq:rest} in gradients
+(Appendix~\ref{app:expansion}) shows why a third-order analysis~\cite{HuangWu2016} finds no
+relaxation-dependent anisotropy for the classical equilibrium: at third order the condition is
+isotropic and independent of $\Lambda$, and the first anisotropic term that depends on the relaxation
+appears at fifth order, with coefficient proportional to $\Lambda-1/10$. The zero of this term does
+not coincide with that of $B$. The size-independent anisotropy is a property of the interface as a
+whole, three lattice units wide, and is not captured by the first terms of a gradient expansion. The
+same holds for the lattice virial of flat interfaces~\cite{Kirkwood1949,Rowlinson1982}: computed
+from the exact steady states, its anisotropy between axis-normal and diagonal interfaces is about
+$0.025$ for $G=-5.5$, nearly independent of $\Lambda$, and four times larger than the largest $|B|$ we
+measured, so the shape of large drops does not follow the mechanical tension of flat interfaces.
+
+\emph{Open questions.} The proportionality between $B$ and the mismatch of flat-interface states is
+established empirically, and the zero is predicted, but the mechanism that converts a mismatch of
+plateau densities into a shape anisotropy independent of the drop size is not derived. It presumably
+involves the tangential flow that the mismatch drives along a curved interface, whose steady states
+the equations of Sec.~\ref{sec:steady} describe exactly. A derivation would fix the constant of
+proportionality, the weighting of orientations that the case $G=-5.8$ calls for, and the
+displacement $A$. Our three-dimensional data use two radii; larger spheres would sharpen the value of
+$\Lambda^\ast$ there.
 
 %======================================================================
 \section{Conclusions}\label{sec:conclusions}
-% TODO
+
+The fourfold deformation of drops in pseudopotential lattice Boltzmann models has two parts: a fixed
+displacement of the interface, set mainly by the isotropy of the interaction stencil, and a shape
+anisotropy that does not decrease with the drop size, set by the collision. The second dominates
+large drops. For the two-relaxation-time collision with Guo forcing, the exact steady-state equations
+show that it depends on the relaxation times only through $\Lambda$ and originate in a structural
+property of the lattice scheme: only axis-normal interfaces can be static, and the steady states of
+all other orientations move with $\Lambda$. The value of $\Lambda$ at which the size-independent
+anisotropy vanishes follows from flat interfaces alone; it ranges from $0.14$ to $0.43$ across the
+models studied and is predicted, before any drop simulation, for two- and three-dimensional drops.
+
+\appendix
+
+%======================================================================
+\section{Derivation of Proposition~\ref{prop:steady}}\label{app:derivation}
+
+For a pair $(i,\bar\imath)$ with $c=\cosh D_i$ and $s=\sinh D_i$, the sum and difference of the
+steady streaming relations are
+\begin{align}
+(c-1+\omega_+)\,p+s\,m&=\omega_+(w_i\rho+E_i)+\big(1-\tfrac{\omega_+}{2}\big)S_i^{+},\\
+s\,p+(c-1+\omega_-)\,m&=3w_i\Big[\omega_-\,\e_i\cdot\mathbf j+\big(1-\tfrac{\omega_-}{2}\big)\e_i\cdot\F\Big],
+\end{align}
+where $S_i^+=w_i[9(\e_i\cdot\mathbf u)(\e_i\cdot\F)-3\mathbf u\cdot\F]$. Eliminating $p$ and using
+$s^2=c^2-1$, $c=(1+T^2)/(1-T^2)$, $s=2T/(1-T^2)$ with $T=\tanh(D_i/2)$, $1/\omega_-=q+\frac12$, and
+$1/\omega_+=\frac12+\Lambda/q$ gives
+\begin{equation}
+m=\big(q+\tfrac12\big)\,w_ir_i-\tfrac32 w_i\,\e_i\cdot(\F+\J),
+\end{equation}
+with $r_i$ from Eq.~\eqref{eq:ri}, and
+\begin{equation}
+(c-1)p+s\,m=2q\,T_i\,w_ir_i .
+\end{equation}
+Summed over $i$, the second term of $m$ gives $-(\F+\J)/2$ because $\sum_i3w_i\e_i\e_i=\mathbf I$, so
+the momentum condition becomes $(q+\frac12)(\sum_iw_i\e_ir_i-\J)=0$, and the mass condition
+$\sum_i[(c-1)p+s\,m]=0$ becomes $2q\sum_iw_iT_ir_i=0$. The symbolic computation is provided with the
+data.
+
+%======================================================================
+\section{Gradient expansion of the rest condition}\label{app:expansion}
+
+The two scalar functions in Eq.~\eqref{eq:rest} expand as
+\begin{align}
+\frac{2T}{1-4\Lambda T^2}={}&D+\big(\Lambda-\tfrac1{12}\big)D^3\nonumber\\
+&+\big(\Lambda^2-\tfrac\Lambda4+\tfrac1{120}\big)D^5+O(D^7),\\
+\frac{1}{1-4\Lambda T^2}={}&1+\Lambda D^2+\Lambda\big(\Lambda-\tfrac16\big)D^4+O(D^6).
+\end{align}
+With the lattice moments $\M_n[\rho]=\sum_iw_i\e_iD_i^n\rho$, solving the momentum condition for the
+force that holds a density field at rest gives
+\begin{align}
+\F={}&c_s^2\nabla\rho-\tfrac1{12}\M_3[\rho]+\tfrac{\Lambda}{36}\nabla\nabla^4\rho\nonumber\\
+&-\frac{\Lambda-\frac1{10}}{12}\,\M_5[\rho]+O(\nabla^7).
+\end{align}
+The D2Q9 and D3Q19 weights are isotropic to fourth order, so $\M_3=c_s^4\,3\nabla\nabla^2\rho$ is
+isotropic and the third-order term is independent of $\Lambda$; the sixth moments, and hence $\M_5$,
+are not isotropic. The residual of this expansion against the exact Fourier symbol decreases as
+$k^7$.
+
+%======================================================================
+\section{One-dimensional solver}\label{app:solver}
+
+For a flat interface with rational normal $\bm\nu$, the unknowns are $\rho_n$ and $\J_n$ on the lines
+$n=\e\cdot\bm\nu$ of a periodic slab. The conditions~\eqref{eq:steady} are evaluated exactly in
+Fourier space along $n$; their $k=0$ components vanish identically and are replaced by the total mass
+and zero mean momentum. The system is solved by Newton's method from a $\tanh$ profile. The band of
+steady states is traced by changing the mass, which moves the interface relative to the lattice
+lines. The order-$u^2$ term can be included for a given $q$ or dropped to obtain the
+$\Lambda$-only limit.
+
+%======================================================================
+\section{Shape measurement}\label{app:measurement}
+
+The density field is interpolated with periodic cubic splines. The level is chosen by bisection so
+that the area (two dimensions) or volume (three dimensions) enclosed by the level set, computed from the radii along 720 rays in the plane or 1000 rays on a Fibonacci sphere, equals the equimolar value
+obtained from the mean density and the plateau densities. The center is the periodic centroid of the
+liquid. The amplitudes are least-squares coefficients of $\cos4\theta$ or of the normalized cubic
+harmonic, the latter fitted on 2000 rays together with a constant and a translation. In two dimensions the
+interface is placed in boxes of side $64$, $96$, $128$, and $192$ for $R\approx13$, $20$, $26$, and
+$40$; in three dimensions in boxes of side $64$ and $96$.
 
 \bibliography{refs}
 

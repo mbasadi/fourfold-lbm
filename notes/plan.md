@@ -209,3 +209,15 @@ all converged (|c4R change over last quarter| < 1e-8). `scripts/map3d_fit.py dat
 Zero of B: Lambda* = 0.30 (bootstrap 68% 0.28-0.32, 95% 0.26-0.35). Prediction recorded before the
 run: between 0.25 and 0.33 ((1,1,0) 0.245, (2,1,0) 0.272, (1,1,1) 0.328). Confirmed, and above the
 2D value 0.24 as predicted. Only two radii: an R ~ 26 (128^3) set would tighten B (~$15-20 spot).
+
+## Paper draft (2026-11-25)
+
+`manuscript/main.tex` rewritten as a full PRE paper (7 pages): introduction, model, exact steady
+equations (Prop. 1), flat interfaces (Prop. 2, bands), drop deformation (a4 = B + A/R), prediction of
+Lambda* from flat interfaces (five 2D models + D3Q19 spheres, Table I), discussion (recipe, gradient
+expansion, virial tension, open questions), conclusions, four appendices. Figures from
+`scripts/paper_figures.py` (data only); derived numbers in `data/paper_numbers.json`
+(Lambda* with 68% bootstrap intervals over initial radii, mean over radii per R).
+
+Open before submission: affiliation/acknowledgments/data availability; R ~ 26 spheres; decide whether
+to keep the fifth-order expansion in an appendix; mechanism of B.
