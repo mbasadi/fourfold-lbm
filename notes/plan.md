@@ -325,3 +325,11 @@ Scripts: `theory/fan1d.py` (kinetic relation), `theory/closure_predict.py` (pred
    (non-symmetric part of the lattice stress at non-symmetric orientations), or a bias of the map fits
    (box/R ~ 5). Big-box drops (box/R = 8, R 20, 30, 40, 8 Lambda; cloud, `cloud/bootstrap_bigbox.sh`)
    decide the second.
+6. **3D.** `theory/stokes_mode3d.py` (degree-4 Stokes flow outside a spherical layer): unlike 2D, the
+   tension anisotropy T4 and the vapor slip do not cancel,
+   a = -(10 T4 + 255 nu m_l + 258 nu m_v + 90 nu rho_v t_v)/(540 sigma),
+   so the 3D closure needs T4 and the slip from 3D flat states as well; not done.
+7. **Cloud runs in progress (launched 16:36 UTC).** 3D spheres R ~ 26 (spot c7a.16xlarge,
+   i-0738e60ccb92df523, s3 .../map3d26/, ~9 h); big-box 2D drops (on-demand c7a.8xlarge,
+   i-02cfd84384d6e0d12, s3 .../bigbox/out/, ~3 h). Both self-terminate. Analysis:
+   `scripts/bigbox_analyze.py DIR`, then merge map3d26 with map3d and refit.
