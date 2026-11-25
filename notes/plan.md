@@ -333,3 +333,37 @@ Scripts: `theory/fan1d.py` (kinetic relation), `theory/closure_predict.py` (pred
    i-0738e60ccb92df523, s3 .../map3d26/, ~9 h); big-box 2D drops (on-demand c7a.8xlarge,
    i-02cfd84384d6e0d12, s3 .../bigbox/out/, ~3 h). Both self-terminate. Analysis:
    `scripts/bigbox_analyze.py DIR`, then merge map3d26 with map3d and refit.
+
+## Mechanism of B, part 4: closure confirmed on big drops; the offset was an extrapolation artifact (2026-11-25, 14:00)
+
+1. **Big-box drops** (box/R = 8; R 20, 30, 40; 8 Lambda; `data/closure/bigbox_summary.json`,
+   `bigbox_vs_closure.json`). Steady to machine precision (half-time = final). Box size matters little
+   (linear-fit B within ~0.3e-3 of the box/R ~ 5 maps).
+2. **The identity B = -nu m4 / sigma holds.** The residual a4 + nu m(R)/sigma at each radius decays like
+   A'/R + C/R^2 with no constant (R*res tends to a constant): with a quadratic law in 1/R its limit is
+   -0.01 .. -0.16e-3 for Lambda 0.125-0.35. No static layer term: as argued, the LBM momentum flux and
+   the pairwise central Shan-Chen force give a symmetric stress, so Q = P = 0 for flat steady layers.
+3. **Refined flux prediction** (`theory/closure2.py`): 14 orientations, J(theta) interpolated and
+   projected exactly; the axis treated as offset-averaged (vicinal interfaces sample all lattice
+   offsets) with its kinetic coefficient from a least-squares solve (`kinetic_K_lsq`; hybr stalls on
+   banded orientations). K is the same at every axis offset to 1 % and continues the vicinal trend.
+4. **Comparison with a4 = B + A/R + C/R^2 on the big drops (G -5.5):**
+   Lambda   B (quad)   B predicted   m0 (quad)   m0 predicted
+   0.0625   -3.82e-3   -3.65e-3      +1.45e-3    +1.29e-3
+   0.125    -1.81e-3   -1.61e-3      +6.4e-4     +5.7e-4
+   0.1667   -0.79e-3   -0.64e-3      +2.6e-4     +2.3e-4
+   0.2      -0.09e-3   +0.01e-3      -1.0e-6     -2.3e-6
+   0.25     +0.80e-3   +0.81e-3      -3.2e-4     -2.9e-4
+   0.35     +2.15e-3   +2.04e-3      -8.2e-4     -7.2e-4
+   0.5625   +3.51e-3   +3.72e-3      -1.31e-3    -1.32e-3
+   (Lambda 1: extrapolation unstable.) With the linear law instead, every B is shifted by about
+   -0.7e-3: the "offset B_s" of part 3 is the curvature of a4(1/R) that a linear fit over small radii
+   absorbs. Consequence: the zero of B for large drops is about 0.20 (predicted 0.200), not 0.254.
+   The paper's Table I (linear fits, R 13-40) and the band-crossing heuristic need revisiting.
+5. **To confirm:** R 60 and 80 (box/R = 6) at Lambda 0.125, 0.1667, 0.25, 0.35 (`cloud/bootstrap_bigbox2.sh`),
+   waiting for spot capacity (quota increase case opened; the 3D R 26 run holds the quota until ~01:30 UTC).
+6. **3D** (`theory/closure3d.py`, D3Q19 flat states, 15 orientations, cubic invariants): predicted c4 from
+   the flux alone, -8.5, -1.05, +1.6, +3.9, +5.8, +10.3 (e-4) at Lambda 0.1-0.5, against the linear-fit
+   sphere values -9.4, -3.8, -1.7, +0.1, +1.6, +5.2: measured = 0.77 x predicted - 3.0e-4, the same
+   structure as the 2D linear fits; predicted zero 0.215. 3D outer flow: slip enters with coefficient
+   (1/6) nu rho_v s/sigma (~15 %), neglected; T4 with 20/1080. Awaiting R 26 to test the extrapolation.

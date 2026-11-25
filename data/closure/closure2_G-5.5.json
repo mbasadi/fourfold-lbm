@@ -61,5 +61,14 @@
   "B_flux": 0.0037183672637051343,
   "axis": "offset-averaged",
   "n_orient": 14
+ },
+ {
+  "Lambda": 1.0,
+  "rho_l0": 2.2533023310185856,
+  "axis_in_band": false,
+  "J4": -0.0009660828779378529,
+  "B_flux": 0.005458095355581089,
+  "axis": "offset-averaged",
+  "n_orient": 14
  }
 ]
