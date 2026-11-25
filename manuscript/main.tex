@@ -12,6 +12,9 @@
 exact steady states, two mechanisms, and a prediction from flat interfaces}
 
 \author{Mohammad Asadi}
+\email{asadi.mohammadbagher@gmail.com}
+\homepage{https://orcid.org/0000-0002-2167-0906}
+\affiliation{Independent Researcher, Montreal, QC, Canada}
 
 \date{\today}
 
@@ -425,6 +428,16 @@ all other orientations move with $\Lambda$. The value of $\Lambda$ at which the 
 anisotropy vanishes follows from flat interfaces alone; it ranges from $0.14$ to $0.43$ across the
 models studied and is predicted, before any drop simulation, for two- and three-dimensional drops.
 
+\begin{acknowledgments}
+The author used Claude (Anthropic), an AI assistant, in the derivations, the code, and the
+preparation of this article. All results, derivations, and text were reviewed and verified by the
+author.
+\end{acknowledgments}
+
+\section*{Data availability}
+The data that support the findings of this article are available from the author upon reasonable
+request.
+
 \appendix
 
 %======================================================================
@@ -454,22 +467,71 @@ data.
 %======================================================================
 \section{Gradient expansion of the rest condition}\label{app:expansion}
 
-The two scalar functions in Eq.~\eqref{eq:rest} expand as
+The rest condition~\eqref{eq:rest} is exact. Expanding it in gradients shows which terms depend on
+the relaxation and where lattice anisotropy first enters. Write the momentum condition as
+\begin{equation}
+\sum_iw_i\,\e_i\Big[3\,\e_i\cdot\F\;\mathcal G(D_i)-\mathcal R(D_i)\,\rho\Big]=0,
+\label{eq:restexp}
+\end{equation}
+with $\mathcal G(D)=1/(1-4\Lambda T^2)$, $\mathcal R(D)=2T/(1-4\Lambda T^2)$, and $T=\tanh(D/2)$. Their
+Taylor series are
 \begin{align}
-\frac{2T}{1-4\Lambda T^2}={}&D+\big(\Lambda-\tfrac1{12}\big)D^3\nonumber\\
+\mathcal R(D)={}&D+\big(\Lambda-\tfrac1{12}\big)D^3\nonumber\\
 &+\big(\Lambda^2-\tfrac\Lambda4+\tfrac1{120}\big)D^5+O(D^7),\\
-\frac{1}{1-4\Lambda T^2}={}&1+\Lambda D^2+\Lambda\big(\Lambda-\tfrac16\big)D^4+O(D^6).
+\mathcal G(D)={}&1+\Lambda D^2+\Lambda\big(\Lambda-\tfrac16\big)D^4+O(D^6).
 \end{align}
-With the lattice moments $\M_n[\rho]=\sum_iw_i\e_iD_i^n\rho$, solving the momentum condition for the
-force that holds a density field at rest gives
-\begin{align}
-\F={}&c_s^2\nabla\rho-\tfrac1{12}\M_3[\rho]+\tfrac{\Lambda}{36}\nabla\nabla^4\rho\nonumber\\
-&-\frac{\Lambda-\frac1{10}}{12}\,\M_5[\rho]+O(\nabla^7).
-\end{align}
-The D2Q9 and D3Q19 weights are isotropic to fourth order, so $\M_3=c_s^4\,3\nabla\nabla^2\rho$ is
-isotropic and the third-order term is independent of $\Lambda$; the sixth moments, and hence $\M_5$,
-are not isotropic. The residual of this expansion against the exact Fourier symbol decreases as
-$k^7$.
+Define the lattice moments $\M_n[\rho]=\sum_iw_i\e_iD_i^n\rho$ and expand the force that holds a
+density field at rest as $\F=\F_1+\F_3+\F_5+\dots$, where $\F_n$ contains $n$ derivatives. Since
+$\sum_i3w_i\e_i\e_i=\mathbf I$, each order of Eq.~\eqref{eq:restexp} can be solved for $\F_n$.
+
+\emph{First order.} $\F_1=\M_1[\rho]=c_s^2\nabla\rho$; hence $3\,\e_i\cdot\F_1=D_i\rho$.
+
+\emph{Third order.} The terms with three derivatives are
+$\F_3+\Lambda\M_3[\rho]-(\Lambda-\frac1{12})\M_3[\rho]=0$: the two contributions proportional to
+$\Lambda$, one from $\mathcal G$ acting on $\F_1$ and one from $\mathcal R$, cancel, and
+\begin{equation}
+\F_3=-\tfrac1{12}\M_3[\rho].
+\end{equation}
+The D2Q9 and D3Q19 weights are isotropic to fourth order, so $\M_3=3c_s^4\nabla\nabla^2\rho$.
+At third order the condition is therefore isotropic and independent of the relaxation, in
+agreement with the third-order analysis of Ref.~\cite{HuangWu2016} for the classical equilibrium.
+
+\emph{Fifth order.} The terms with five derivatives come from $\F_5$, from $\Lambda D^2$ acting on
+$3\,\e_i\cdot\F_3=-\frac1{12}D_i\nabla^2\rho$, from $\Lambda(\Lambda-\frac16)D^4$ acting on
+$3\,\e_i\cdot\F_1=D_i\rho$, and from the $D^5$ term of $\mathcal R$:
+\begin{equation}
+\F_5-\tfrac{\Lambda}{36}\nabla\nabla^4\rho+\Big[\Lambda\big(\Lambda-\tfrac16\big)-\Lambda^2+\tfrac\Lambda4-\tfrac1{120}\Big]\M_5[\rho]=0,
+\end{equation}
+so that
+\begin{equation}
+\F_5=\tfrac{\Lambda}{36}\nabla\nabla^4\rho-\frac{\Lambda-\frac1{10}}{12}\,\M_5[\rho].
+\label{eq:F5}
+\end{equation}
+The terms quadratic in $\Lambda$ cancel. The residual of $\F_1+\F_3+\F_5$ against the exact Fourier
+symbol of Eq.~\eqref{eq:restexp} decreases as $k^7$ for all $\Lambda$ we tested.
+
+\emph{Anisotropy.} For a density that varies along a unit vector $\mathbf n$ with wave number $k$,
+the component of $\M_5$ along $\mathbf n$ is proportional to $k^5S_6(\mathbf n)$, with
+$S_6(\mathbf n)=\sum_iw_i(\e_i\cdot\mathbf n)^6$. For D2Q9,
+\begin{equation}
+S_6=\tfrac5{12}-\tfrac1{12}\cos4\theta,
+\end{equation}
+which is $1/3$ along an axis and $1/2$ along a diagonal. For D3Q19,
+\begin{equation}
+S_6=\tfrac23-\tfrac13\big(n_x^4+n_y^4+n_z^4\big)-4\,n_x^2n_y^2n_z^2,
+\end{equation}
+which is $1/3$, $1/2$, and $11/27$ along $\langle100\rangle$, $\langle110\rangle$, and
+$\langle111\rangle$. The first anisotropic term that depends on the relaxation is therefore the
+fifth-order term of Eq.~\eqref{eq:F5}; its coefficient vanishes at $\Lambda=1/10$, i.e., at
+$\tau=1/2+1/\sqrt{10}\approx0.816$ for BGK. The isotropic term $\frac{\Lambda}{36}\nabla\nabla^4\rho$
+depends on the relaxation but not on the orientation.
+
+This expansion describes the rest condition for density fields that vary slowly on the lattice
+scale. A liquid--vapor interface is only about three lattice units wide, and the zero of the
+size-independent anisotropy of drops (Sec.~\ref{sec:prediction}) lies between $0.14$ and $0.43$
+depending on the model, not at $1/10$. The fifth-order term shows that the collision produces a
+relaxation-dependent anisotropy beyond third order, but the deformation of drops is set by the full
+operator, which the flat-interface steady states capture exactly.
 
 %======================================================================
 \section{One-dimensional solver}\label{app:solver}

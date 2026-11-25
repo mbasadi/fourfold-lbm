@@ -95,10 +95,10 @@ LAMBDAS3 = [0.1, 0.2, 0.25, 0.3, 0.35, 0.5]
 SIZES3 = {13: (64, 40000), 20: (96, 80000)}
 
 
-def jobs3d(quick=False):
+def jobs3d(quick=False, sizes=None, lams=None):
     out = []
-    sizes = {8: (32, 3000)} if quick else SIZES3
-    for lam in [0.25] if quick else LAMBDAS3:
+    sizes = {8: (32, 3000)} if quick else (sizes or SIZES3)
+    for lam in [0.25] if quick else (lams or LAMBDAS3):
         for rt, (box, steps) in sizes.items():
             for k in range(4):
                 out.append(
@@ -261,10 +261,18 @@ if __name__ == "__main__":
     )
     ap.add_argument("--three-d", action="store_true", help="D3Q19 sphere map")
     ap.add_argument("--threads", type=int, default=1, help="OpenMP threads per 3D job")
+    ap.add_argument(
+        "--r26",
+        action="store_true",
+        help="3D spheres at R ~ 26 (128^3), Lambda 0.2-0.35",
+    )
     ap.add_argument("--procs", type=int, default=os.cpu_count())
     a = ap.parse_args()
     if a.three_d:
-        js = jobs3d(a.quick)
+        if a.r26:
+            js = jobs3d(sizes={26: (128, 120000)}, lams=[0.2, 0.25, 0.3, 0.35])
+        else:
+            js = jobs3d(a.quick)
     elif a.map2:
         js = jobs2(
             a.variants.split(",") if a.variants else None,
