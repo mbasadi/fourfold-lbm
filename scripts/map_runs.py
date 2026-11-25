@@ -64,10 +64,12 @@ LAMBDAS2 = [0.0625, 0.1, 1 / 6, 0.25, 0.35, 1.0]
 SIZES2 = {13: (64, 50000), 20: (96, 100000), 26: (128, 160000)}
 
 
-def jobs2():
+def jobs2(variants=None, lams=None):
     out = []
     for name, v in VARIANTS.items():
-        for lam in LAMBDAS2:
+        if variants and name not in variants:
+            continue
+        for lam in lams or LAMBDAS2:
             for rt, (box, steps) in SIZES2.items():
                 for k in range(4):
                     out.append(
@@ -177,9 +179,19 @@ if __name__ == "__main__":
         action="store_true",
         help="robustness map (G and force-stencil variants)",
     )
+    ap.add_argument("--variants", help="comma-separated map2 variants (default: all)")
+    ap.add_argument(
+        "--lams", help="comma-separated Lambda values for map2 (default: LAMBDAS2)"
+    )
     ap.add_argument("--procs", type=int, default=os.cpu_count())
     a = ap.parse_args()
-    js = jobs2() if a.map2 else jobs(a.quick)
+    if a.map2:
+        js = jobs2(
+            a.variants.split(",") if a.variants else None,
+            [float(x) for x in a.lams.split(",")] if a.lams else None,
+        )
+    else:
+        js = jobs(a.quick)
     done = set()
     if Path(a.out).exists():
         with open(a.out) as f:
