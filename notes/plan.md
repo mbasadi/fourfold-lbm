@@ -367,3 +367,13 @@ Scripts: `theory/fan1d.py` (kinetic relation), `theory/closure_predict.py` (pred
    sphere values -9.4, -3.8, -1.7, +0.1, +1.6, +5.2: measured = 0.77 x predicted - 3.0e-4, the same
    structure as the 2D linear fits; predicted zero 0.215. 3D outer flow: slip enters with coefficient
    (1/6) nu rho_v s/sigma (~15 %), neglected; T4 with 20/1080. Awaiting R 26 to test the extrapolation.
+7. **Caveat found after part 4 (same afternoon).** The big-box runs use one initial radius per R, so
+   they carry the lattice-position oscillation of a4 (period one lattice unit in R) that the maps remove
+   by averaging four initial radii. At matched R the big-box and map a4R differ by up to 0.005, the
+   size of that oscillation. A quadratic fit through three such points amplifies it to ~1e-3 in B, so
+   the agreement of the quadratic B with the prediction is suggestive, not decisive. The offset-averaged
+   maps (box/R ~ 5, R 13-40) give nearly the same B with linear and quadratic laws. So the offset is
+   either a box/finite-size effect or a real static term; still open. Decisive run prepared:
+   `cloud/bigbox2_jobs.sh` (box/R = 8, R 20, 30, 40, 60, four initial radii each, Lambda 0.125, 0.1667,
+   0.25, 0.35; ~4 h on a c7a.16xlarge spot), to launch when spot capacity is free (3D R 26 run ends
+   ~01:30 UTC; quota increase to 192 vCPU requested, case 179563082400076).
