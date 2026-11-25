@@ -31,7 +31,13 @@ on the relaxation time?
 
 ## Open (see `notes/plan.md`)
 
-- Mechanism of the size-independent anisotropy B; what sets A.
+- Mechanism of the size-independent anisotropy B (correlation with the flat-interface mismatch is
+  established and predictive, not derived).
+
+**Predictions tested so far** (zero of B, from flat interfaces, recorded before the drop runs):
+2D, five models: within 0.01 for four (G -5.0, both higher-order stencils, G -5.5); G -5.8 0.43
+measured vs 0.385 (1,1) / 0.421 (2,1). 3D spheres: predicted 0.25-0.33, measured 0.30 (0.28-0.32).
+A is mostly a force-stencil effect (0.03 with the D2Q9 stencil, 0-0.01 with stencils 6, 8).
 - The small remainder `a4 R = -0.003` at `Lambda = 1/10`.
 - Dense TRT scans, force-stencil controls, one 3D check.
 
@@ -42,6 +48,7 @@ on the relaxation time?
 | `solver/sc2d.c` | 2D Shan-Chen D2Q9 solver, BGK or TRT (`TRT_LAMBDA=<value>` sets `tau-`) |
 | `analysis/` | Shape measurement (`an.py`) and its geometry helpers (`isotropy.py`, from the parent repo) |
 | `scripts/slabscan.py` | Axis and diagonal slabs versus relaxation |
+| `solver/sc3d.c`, `analysis/an3d.py`, `scripts/map3d_fit.py` | 3D (D3Q19) spheres and their fit |
 | `scripts/map_runs.py`, `map_fit.py`, `cloud/bootstrap.sh` | (Lambda, R) map on EC2 and its fit |
 | `scripts/scan.py` | Scan of `tau` (or `tau+` with `TRT_LAMBDA`) over several radii; fits mean and registration oscillation |
 | `theory/` | Symbolic and numerical derivations |

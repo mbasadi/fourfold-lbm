@@ -191,3 +191,21 @@ above the 2D value 0.24, if the flat-interface picture holds and (1,1,1) matters
 
 Run: 6 Lambda (0.1, 0.2, 0.25, 0.3, 0.35, 0.5) x R 13 (64^3), 20 (96^3) x 4 radii = 48 runs,
 ~220 core-hours, one spot c7a.16xlarge, 16 jobs x 4 threads.
+
+## 3D result (map3d, 2026-11-25)
+
+48 runs (6 Lambda x R 13, 20 x 4 radii), spot c7a.16xlarge us-east-1c, ~4.25 h (~$4), 0 errors,
+all converged (|c4R change over last quarter| < 1e-8). `scripts/map3d_fit.py data/map3d/map.jsonl`.
+
+| Lambda | mean c4R (R 13) | (R 20) | A | B |
+| --- | --- | --- | --- | --- |
+| 0.10 | +0.0017 | -0.0049 | 0.014 | -9.4e-4 |
+| 0.20 | +0.0111 | +0.0085 | 0.016 | -3.8e-4 |
+| 0.25 | +0.0146 | +0.0134 | 0.017 | -1.7e-4 |
+| 0.30 | +0.0176 | +0.0176 | 0.017 | +0.9e-5 |
+| 0.35 | +0.0201 | +0.0213 | 0.018 | +1.6e-4 |
+| 0.50 | +0.0262 | +0.0298 | 0.020 | +5.2e-4 |
+
+Zero of B: Lambda* = 0.30 (bootstrap 68% 0.28-0.32, 95% 0.26-0.35). Prediction recorded before the
+run: between 0.25 and 0.33 ((1,1,0) 0.245, (2,1,0) 0.272, (1,1,1) 0.328). Confirmed, and above the
+2D value 0.24 as predicted. Only two radii: an R ~ 26 (128^3) set would tighten B (~$15-20 spot).

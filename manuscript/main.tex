@@ -24,9 +24,10 @@ equations in closed form. They depend on the relaxation times only through the c
 $\Lambda$, and they imply that a flat interface can be at rest only when it is normal to a
 lattice axis. Interfaces of every other orientation carry a steady flow and prefer a
 coexistence state that moves with $\Lambda$. Simulations over a range of drop sizes show that
-the deformation has two parts: a fixed displacement of the interface and a size-independent
-shape anisotropy. The second dominates large drops, vanishes near $\Lambda=1/4$, and follows
-the mismatch between diagonal and axis-normal flat interfaces.
+the deformation has two parts: a fixed displacement of the interface, set mainly by the force
+stencil, and a size-independent shape anisotropy, set by the collision. The second dominates large
+drops, and the value of $\Lambda$ at which it vanishes is predicted by flat interfaces alone, in two
+dimensions for five models and in three dimensions for spheres.
 \end{abstract}
 
 \maketitle
@@ -295,6 +296,19 @@ from about $0.03$ to between $0$ and $0.01$, while $B$ keeps its dependence on $
 displacement is therefore set mainly by the isotropy of the force stencil, and the
 size-independent anisotropy by the collision through $\Lambda$. A higher-order force stencil and
 $\Lambda=\Lambda^\ast$ together reduce the mean amplitude to below $10^{-2}/R$.
+
+\subsection{Three dimensions}
+For D3Q19 the axis band and the $(1,1,0)$ and $(2,1,0)$ steady states are those of D2Q9, because a
+D3Q19 field that does not depend on one coordinate evolves exactly as a D2Q9 field. The new
+orientation is $(1,1,1)$, whose steady state crosses the upper edge of the axis band at
+$\Lambda=0.328$. Before running any three-dimensional drops we therefore expected the zero of $B$ for
+spheres to lie between $0.25$ and $0.33$, above the two-dimensional value. We measured the
+cubic-harmonic amplitude $c_4$ of drops with $R\approx13$ and $20$ (D3Q19, TRT with $\tau_+=1$,
+D3Q19 force stencil, four initial radii per point; all runs converged to $10^{-8}$). The
+size-independent part changes sign at $\Lambda=0.30$ (68\% bootstrap interval $0.28$--$0.32$),
+inside the predicted range and above the two-dimensional zero. The displacement part is about
+$0.015$--$0.02$ in units of $c_4R$.
+% TODO: R ~ 26 (128^3) to firm up B; weighting of orientations on the sphere.
 
 \begin{table}
 \caption{Zero of the size-independent anisotropy $B$: crossing of the upper edge of the axis band
