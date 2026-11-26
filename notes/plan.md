@@ -487,3 +487,11 @@ Agreement 10-20 %, Lambda dependence reproduced (`data/closure/A_layer_test.json
 came from linear fits that let delta absorb part of the 1/R term.
 **Stencils** (static, Lambda 1/4): (z_s)_4 = 0.016 (st8), 0.028 (st6), 0.046 (G-5.0), 0.066 (G-5.5), 0.078 (G-5.8);
 same order as A. Open: m1 (flux at O(1/R)) needs the curved inner problem.
+
+## 3D R ~ 26 spheres (2026-11-26)
+Spot c7a.16xlarge reclaimed by AWS at 17:37 UTC ("instance-terminated-no-capacity") after 2 of 4 rounds:
+Lambda 0.2 and 0.25 done (4 radii each), 0.3 and 0.35 not run. `data/map3d26/map.jsonl`.
+mean c4R (R 13/20/26): 0.2: +0.01113/+0.00849/+0.00628; 0.25: +0.01461/+0.01343/+0.01237.
+B (R13-20 -> R13-26): -3.79e-4 -> -3.76e-4; -1.69e-4 -> -1.74e-4; max residual of the 3-point line 2.4e-5.
+3D deformation linear in 1/R up to R 26; two-radius B good to ~5e-6; Lambda* = 0.30 unchanged.
+Paper: spheres paragraph, Table I note, measurement appendix updated.
