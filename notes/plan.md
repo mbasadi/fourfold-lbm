@@ -405,3 +405,30 @@ four initial radii each (64 runs).
 - So the closure accounts for the Lambda dependence and ~80 % of the magnitude; the remaining constant has
   a small static part and a flux deficit whose origin (a flux not captured by flat kinetics, e.g. from the
   curvature of the layer at O(1)) is still open.
+
+## Part 6 (2026-11-26): manuscript rewritten; flux deficit and displacement A, first analysis
+Manuscript: new title/abstract/intro, mechanism section with Table II (large drops), discussion and
+conclusions rewritten (commit 8dfa99c).
+
+**Flux deficit** (`theory/flux_profile.py`, `data/closure/flux_profile_0.25.json`). Angular profile of the
+radial mass flux 3 lattice units inside and outside the interface, offset-averaged, extrapolated
+pointwise in 1/R from R 40 and 60, Lambda 1/4: the size-independent flux follows the predicted profile
+J(theta) from 3 to 33 degrees; cos 4theta amplitude -2.5e-4 (liquid side), -2.3e-4 (vapor side) against
+-2.9e-4 predicted. The shortfall sits at the banded orientations: at the axis (-1.2e-4 vs -2.6e-4) and
+near the diagonal (+1.7..1.9e-4 vs +2.9..3.0e-4). The Stokes-fit extrapolation used before gives -1.7e-4,
+so the "deficit" is 0.4-1.2e-4 depending on the extrapolation. Interpretation: near orientations with a
+band of static states, terraces can stay pinned at offsets that reduce the mismatch; the angular window
+of a terrace shrinks as R^-1/2, so this is a slowly decaying finite-size effect that a 1/R fit retains.
+Adding an R^-1/2 term to the fits moves B by +-0.5e-3 around the prediction (4 radii cannot separate the
+terms). Decisive test: R ~ 120-240 at one Lambda (box 6R, ~10 h on 64 cores).
+
+**Displacement A** (big drops). Writing m = m4 + m1/R and a4 + nu m/sigma = delta + A_res/R:
+   Lambda  A       A_flux=-nu m1/sigma  A_res
+   0.125   0.0296  0.0452               -0.0156
+   0.1667  0.0325  0.0554               -0.0228
+   0.25    0.0311  0.0653               -0.0343
+   0.35    0.0373  0.0822               -0.0449
+Both parts depend on Lambda but cancel to a nearly Lambda-independent A ~ 0.03: the 1/R part of the
+circulation and the 1/R layer stresses compensate, leaving a static displacement set by the stencil.
+Candidate theory: an orientation-dependent Tolman length (distance between the equimolar surface and the
+surface of tension), A = delta_T4; needs the O(1/R) inner problem (curved layer), not done.
