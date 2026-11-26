@@ -385,3 +385,23 @@ Scripts: `theory/fan1d.py` (kinetic relation), `theory/closure_predict.py` (pred
 - Spot quota increase to 192 vCPU: case closed without a change (quota still 64).
 - bigbox2 (offset-averaged 2D drops, R 20-60, box 8R, Lambda 0.125-0.35) launched 03:17 UTC on spot
   c7a.16xlarge i-013992e798d124c37, results to s3 .../bigbox2/out/, ~4 h, self-terminates (limit 9 h).
+
+## Mechanism of B, part 5: offset-averaged big drops settle the offset (2026-11-26)
+`scripts/bigbox2_analyze.py`, `data/closure/bigbox2_summary.json`. G -5.5, box 8R, R 20, 30, 40, 60,
+four initial radii each (64 runs).
+- a4 is linear in 1/R to within 7e-5 up to R 60 (quadratic fits move B by +0.15..+0.3e-3 only), and the
+  large box moves B by +0.15..+0.25e-3 relative to the box-5R maps. So the offset is NOT an extrapolation or
+  box artifact:
+  Lambda  B lin    B quad   B predicted (flux)   m0 measured (lin/quad)   m0 predicted
+  0.125   -1.97e-3 -1.64e-3 -1.61e-3             +6.3/+5.9e-4             +5.7e-4
+  0.1667  -1.14e-3 -1.00e-3 -0.64e-3             +3.2/+3.4e-4             +2.3e-4
+  0.25    +0.23e-3 +0.53e-3 +0.81e-3             -1.7/-2.1e-4             -2.9e-4
+  0.35    +1.28e-3 +1.60e-3 +2.04e-3             -5.3/-6.2e-4             -7.2e-4
+- The offset (-0.3 .. -0.8e-3) has two parts of similar size:
+  (i) the identity B = -nu m4/sigma holds to within its residual a4 + nu m/sigma -> -0.2e-3 (linear) or
+      -0.05 .. -0.15e-3 (quadratic): a small static contribution, or higher-order layer terms;
+  (ii) the flat-interface flux prediction is shifted by about -1e-4 in m (in physical units, nearly the same
+      at every Lambda), i.e. +0.3e-3 in B.
+- So the closure accounts for the Lambda dependence and ~80 % of the magnitude; the remaining constant has
+  a small static part and a flux deficit whose origin (a flux not captured by flat kinetics, e.g. from the
+  curvature of the layer at O(1)) is still open.

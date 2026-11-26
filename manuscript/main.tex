@@ -458,15 +458,16 @@ against $0.14$ for the higher-order stencils. For spheres, the same construction
 orientations, with the three-dimensional outer flow (Appendix~\ref{app:outer}), gives
 $c_4=0.78\,c_{4,\rm flux}-3\times10^{-4}$ with a residual below $10^{-5}$.
 
-Two checks on larger drops ($L=8R$, $R=20$, $30$, $40$, $G=-5.5$) locate the intercept. First, the flux
-itself: its size-independent part, extrapolated in $1/R$, agrees with the prediction to within the
-spread between linear and quadratic extrapolation at every $\Lambda\le0.56$ (for instance
-$-2.9\times10^{-4}$ predicted against $-1.4$ to $-3.2\times10^{-4}$ at $\Lambda=1/4$). Second, the identity
-\eqref{eq:Bflux}: the combination $a_4+\nu m/\sigma$ computed from the same drops decays with the
-radius, with a limit between $-3\times10^{-4}$ and $-1\times10^{-4}$. The intercept is therefore of the
-size of the finite-size corrections of $a_4$ and of the flux; whether it is a static contribution or a
-curvature of $a_4$ in $1/R$ beyond the radii simulated cannot be decided from drops of radius at
-most $40$.
+Larger drops locate the intercept. For $G=-5.5$ we simulated drops of radius $20$, $30$, $40$, and $60$ in
+boxes of side $8R$, each averaged over four initial radii. Up to $R=60$ the deformation is linear in $1/R$
+to within $7\times10^{-5}$, and the larger box changes $B$ by at most $2.5\times10^{-4}$, so the intercept is
+not a finite-size artifact. It has two parts of similar size. The identity \eqref{eq:Bflux} holds on these
+drops to within $2\times10^{-4}$: the combination $a_4+\nu m/\sigma$, computed from the measured flux, tends
+to between $-2\times10^{-4}$ and $-0.5\times10^{-4}$, a small contribution beyond the flux. The flux itself is
+predicted to within about $10^{-4}$ (for instance $5.7\times10^{-4}$ against $5.9$--$6.3\times10^{-4}$ at
+$\Lambda=1/8$, and $-2.9\times10^{-4}$ against $-1.7$ to $-2.1\times10^{-4}$ at $\Lambda=1/4$), with a
+deficit that is nearly the same at every $\Lambda$ in physical units and amounts to $3\times10^{-4}$ in $B$.
+Its origin is not identified.
 
 \begin{figure*}
 \includegraphics[width=\textwidth]{figs/closure}
