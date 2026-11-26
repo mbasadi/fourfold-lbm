@@ -35,8 +35,10 @@ interface of a drop with a fourfold pattern. Matching the flow in the bulk phase
 layer shows that the anisotropy equals minus the kinematic viscosity times the size-independent
 fourfold mass flux, divided by the surface tension. The flux follows from a kinetic relation of flat
 interfaces and a common bulk state, without adjustable parameters. This construction reproduces the
-dependence of the anisotropy on $\Lambda$ in five two-dimensional models and for spheres, and about
-eighty percent of its magnitude, the rest being a model-dependent constant. A simpler criterion
+dependence of the anisotropy on $\Lambda$ in five two-dimensional models and for spheres; on large
+drops the measured flux agrees with the prediction to within six percent, and a small model-dependent
+offset remains from the interface layer. The fixed displacement scales with the tension anisotropy of
+flat interfaces. A simpler criterion
 from the steady states of flat interfaces predicts where the anisotropy vanishes.
 \end{abstract}
 
@@ -322,7 +324,21 @@ sixth and eighth order, the displacement $A$ falls from $0.03$ to between $0$ an
 $\Lambda\le1/4$, while $B$ keeps its dependence on $\Lambda$ (Sec.~\ref{sec:prediction}). The
 displacement is therefore set mainly by the isotropy of the interaction, and the size-independent
 anisotropy by the collision. A wider interface ($G=-5.0$) leaves $A$ unchanged and a narrower one
-($G=-5.8$) increases it to $0.03$--$0.08$.
+($G=-5.8$) increases it to $0.03$--$0.08$. Interpolating the force weights between the D2Q9 stencil and the
+sixth-order one, $(1-\alpha)W^{(2)}+\alpha W^{(6)}$, scales the sixth-moment anisotropy of the force by
+$1-\alpha$. At $\Lambda=1/4$ and $R=13$--$26$, $A$ is $0.043$, $0.026$, and $0.010$ for $\alpha=0$, $1/2$, and
+$1$: linear in the anisotropy, with a remainder from higher moments. Doubling the anisotropy of the
+D2Q9 stencil relative to $\alpha=1/2$ ($\alpha=-1/2$) gives $A=0.16$, so the dependence becomes
+superlinear beyond the standard stencil.
+
+Across models, $A$ follows the tension anisotropy of flat interfaces. The lattice virial of the exact
+steady states (Sec.~\ref{sec:discussion}) gives $\epsilon=(\sigma_{\rm axis}-\sigma_{\rm
+diag})/(\sigma_{\rm axis}+\sigma_{\rm diag})$ between $0.003$ (eighth-order stencil) and $0.035$
+($G=-5.8$); in six of the seven models above, $A=(1.4$--$2.4)\,\epsilon$ in lattice units. Both are static
+and nearly independent of $\Lambda$. The exception is the over-anisotropic stencil $\alpha=-1/2$, with
+$\epsilon=0.037$ and $A=0.16$. We also checked that $A$ is not an artifact of the shape measurement: on
+flat interfaces the iso-density contour used for the drops lies at a distance from the equimolar surface
+that varies with orientation by only $0.004$ in its $\cos4\theta$ part.
 
 %======================================================================
 \section{Zero of the anisotropy from flat interfaces}\label{sec:prediction}
@@ -558,7 +574,11 @@ locates the zero where $b$ is small.
 predicted, and what remains is the layer contribution $\delta$, between $-2.6\times10^{-4}$ and
 $0.1\times10^{-4}$ depending on the extrapolation, which shifts the zero by about $0.02$. It requires the
 inner problem at order $1/R$ and, like $b$, may grow as the interface narrows. (ii) The
-displacement $A$, which the $1/R$ part of the flux and of the layer stresses should account for. (iii) In
+displacement $A$. On large drops the $1/R$ parts of the flux and of the layer stresses both depend on
+$\Lambda$ but cancel to a nearly constant sum, and across models $A$ scales with the static tension
+anisotropy $\epsilon$. This suggests that the tension anisotropy, which cancels from the balance at
+order one, survives at order $1/R$ with a weight of the order of the layer width; confirming it requires
+the curved inner problem. (iii) In
 three dimensions the slip and the tension anisotropy enter the outer balance with small but nonzero
 weights, which we have not computed from flat interfaces.
 
@@ -579,8 +599,10 @@ order in the inverse radius, the size-independent anisotropy equals $-\nu m_4/\s
 the fourfold mass flux; the tension anisotropy and the slip cancel. The flux follows from a kinetic
 relation of flat interfaces carrying a through-flow and a common bulk state, with no adjustable
 parameter. This accounts for the dependence of the anisotropy on $\Lambda$ in five two-dimensional
-models and for spheres, and for about eighty percent of its magnitude; the remainder is a constant
-that grows as the interface narrows. The zero of the anisotropy, between $0.14$ and $0.43$ across the
+models and for spheres. On large drops the measured flux itself matches the prediction to within six
+percent; the remaining offset of the anisotropy, which moves its zero by about $0.02$, comes from the
+interface layer. The fixed displacement, in turn, scales with the static tension anisotropy of flat
+interfaces, which cancels from the balance at leading order but not at the next. The zero of the anisotropy, between $0.14$ and $0.43$ across the
 models, is estimated before any drop simulation from the entry of the diagonal steady state into the
 band of axis-normal states.
 
