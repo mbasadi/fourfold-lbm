@@ -61,6 +61,9 @@ VARIANTS = {
     "G-5.8": {"G": -5.8, "rhol": 2.449582, "rhov": 0.031463, "stencil": "0"},
     "stencil6": {**DEFAULT, "stencil": "6"},
     "stencil8": {**DEFAULT, "stencil": "8"},
+    # (1 - a) D2Q9 + a stencil6 force weights (solver env FORCE_MIX): sixth-moment anisotropy x (1 - a)
+    "mix0.5": {**DEFAULT, "mix": 0.5},
+    "mix-0.5": {**DEFAULT, "mix": -0.5},
 }
 LAMBDAS2 = [0.0625, 0.1, 1 / 6, 0.25, 0.35, 1.0]
 SIZES2 = {13: (64, 50000), 20: (96, 100000), 26: (128, 160000)}
@@ -237,6 +240,8 @@ def run(job):
             "TRT_LAMBDA": repr(job["lam"]),
             "FORCE_STENCIL": job.get("stencil", "0"),
         }
+        if "mix" in job:
+            env["FORCE_MIX"] = repr(job["mix"])
         try:
             subprocess.run(args, check=True, env=env, capture_output=True)
             res = dict(job, **measure(out, box))

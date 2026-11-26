@@ -485,19 +485,20 @@ with a residual below $10^{-5}$.
 
 \begin{table}
 \caption{Large drops ($G=-5.5$, $R=20$--$60$, boxes of side $8R$, four initial radii each). $B$ from
-$a_4=B+A/R$; $m_4$: size-independent fourfold flux, from linear and quadratic extrapolation in $1/R$;
-$\delta$: limit of $a_4+\nu m/\sigma$ (linear, quadratic). Predictions from flat interfaces. All values
-$\times10^{4}$.}
+$a_4=B+A/R$; $m_4$: size-independent fourfold flux, from the outer Stokes fit (linear and quadratic
+extrapolation in $1/R$) and from the mass flux through a circle three lattice units inside the interface
+(pointwise extrapolation from $R=40$ and $60$); $\delta$: limit of $a_4+\nu m/\sigma$ with the Stokes-fit
+flux (linear, quadratic). Predictions from flat interfaces. All values $\times10^{4}$.}
 \label{tab:large}
-\footnotesize
+\footnotesize\setlength{\tabcolsep}{2pt}
 \begin{ruledtabular}
-\begin{tabular}{lcccccc}
-$\Lambda$ & $B$ & $B_{\rm flux}$ & $m_4$ & $m_4^{\rm pred}$ & $\delta$ & $A\times10^{-2}$\\
+\begin{tabular}{lccccccc}
+$\Lambda$ & $B$ & $B_{\rm flux}$ & $m_4^{\rm Stokes}$ & $m_4^{\rm flux}$ & $m_4^{\rm pred}$ & $\delta$ & $A\times10^{-2}$\\
 \hline
-$1/8$ & $-19.7$ & $-16.1$ & $6.3$, $5.9$ & $5.7$ & $-1.9$, $0.1$ & $2.96$\\
-$1/6$ & $-11.4$ & $-6.4$ & $3.2$, $3.4$ & $2.3$ & $-2.3$, $-0.5$ & $3.25$\\
-$1/4$ & $2.3$ & $8.1$ & $-1.7$, $-2.1$ & $-2.9$ & $-2.6$, $-0.8$ & $3.11$\\
-$0.35$ & $12.8$ & $20.4$ & $-5.3$, $-6.2$ & $-7.2$ & $-2.3$, $-1.5$ & $3.73$\\
+$1/8$ & $-19.7$ & $-16.1$ & $6.3$, $5.9$ & $5.6$ & $5.7$ & $-1.9$, $0.1$ & $2.96$\\
+$1/6$ & $-11.4$ & $-6.4$ & $3.2$, $3.4$ & $2.8$ & $2.3$ & $-2.3$, $-0.5$ & $3.25$\\
+$1/4$ & $2.3$ & $8.1$ & $-1.7$, $-2.1$ & $-2.5$ & $-2.9$ & $-2.6$, $-0.8$ & $3.11$\\
+$0.35$ & $12.8$ & $20.4$ & $-5.3$, $-6.2$ & $-8.0$ & $-7.2$ & $-2.3$, $-1.5$ & $3.73$\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
@@ -508,9 +509,18 @@ deformation is linear in $1/R$ to within $7\times10^{-5}$, and the larger box ch
 $2.5\times10^{-4}$, so the intercept is not a finite-size artifact. It has two parts of similar size.
 First, the identity \eqref{eq:Bflux} holds on these drops to within $2\times10^{-4}$: the combination
 $a_4+\nu m/\sigma$, computed from the measured flux, tends to between $-2.6\times10^{-4}$ and
-$0.1\times10^{-4}$, a small contribution beyond the flux. Second, the flux itself is predicted to within
-about $10^{-4}$, with a deficit that is nearly the same at every $\Lambda$ in physical units and amounts
-to about $3\times10^{-4}$ in $B$.
+$0.1\times10^{-4}$, a small contribution beyond the flux. Second, the flux itself is predicted without a
+systematic deficit. Measured directly as the mass flux through a circle three lattice units inside the
+interface, whose mean vanishes to $4\times10^{-5}$ as mass conservation requires, and extrapolated pointwise
+in $1/R$, the size-independent flux follows the predicted angular profile $J(\theta)$, and its fourfold
+amplitude equals $1.06\,m_4^{\rm pred}+0.06\times10^{-4}$ (Table~\ref{tab:large}). It vanishes at
+$\Lambda=0.211$, against $0.203$ predicted. The outer Stokes fit gives fluxes $5$--$25\%$ smaller, and this
+spread, together with the difference between linear and quadratic extrapolation of $a_4$ (up to
+$3\times10^{-4}$), is the uncertainty of the intercept. The zero of $B$ itself lies at $0.221$--$0.236$: the
+shift from the zero of the flux is the contribution $\delta$ of the layer. Locally, the largest
+departures from the predicted profile, up to $4\times10^{-4}$ within a few degrees of the axis, change
+sign with $\Lambda$, as expected if the drop selects a lattice offset within the axis band rather than
+its average.
 
 %======================================================================
 \section{Discussion}\label{sec:discussion}
@@ -544,9 +554,10 @@ mismatch of flat steady states. The first locates the measured zero more closely
 $b$ is large ($G=-5.5$ and $-5.8$); the second gives the magnitude and the dependence on $\Lambda$, and
 locates the zero where $b$ is small.
 
-\emph{Open questions.} Three points remain open. (i) The intercept $b$: on large drops it splits into a
-small contribution beyond the flux, $|\delta|\lesssim2\times10^{-4}$, and a nearly constant deficit of the
-flat-interface flux, about $10^{-4}$ in physical units; both grow as the interface narrows. (ii) The
+\emph{Open questions.} Three points remain open. (i) The intercept $b$: on large drops the flux is
+predicted, and what remains is the layer contribution $\delta$, between $-2.6\times10^{-4}$ and
+$0.1\times10^{-4}$ depending on the extrapolation, which shifts the zero by about $0.02$. It requires the
+inner problem at order $1/R$ and, like $b$, may grow as the interface narrows. (ii) The
 displacement $A$, which the $1/R$ part of the flux and of the layer stresses should account for. (iii) In
 three dimensions the slip and the tension anisotropy enter the outer balance with small but nonzero
 weights, which we have not computed from flat interfaces.

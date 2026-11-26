@@ -15,6 +15,7 @@ int main(int argc,char**argv){
   double wf[9]; for(int i=0;i<9;i++){ double w6=(i>=1&&i<=4)?1./6:0.0; /* axis-only: sum w e e = 2*(1/6)=1/3 ok */ wf[i]=(1-lam)*wq[i]+lam*w6; }
   int nst=0; int sdx[40],sdy[40]; double sw[40]; { const char*st=getenv("FORCE_STENCIL"); int id=st?atoi(st):0;
     double w1,w2,w4=0,w5=0,w8=0; if(id==0){w1=1./3;w2=1./12;} else if(id==6){w1=4./15;w2=1./10;w4=1./120;} else {w1=4./21;w2=4./45;w4=1./60;w5=2./315;w8=1./5040;}
+    { const char*mx=getenv("FORCE_MIX"); if(mx){ double a=atof(mx); /* (1-a) D2Q9 + a stencil6: sixth-moment anisotropy scales as 1-a */ w1=(1-a)/3.+a*4./15; w2=(1-a)/12.+a/10.; w4=a/120.; w5=0; w8=0; } }
     for(int dy=-2;dy<=2;dy++)for(int dx=-2;dx<=2;dx++){ int q=dx*dx+dy*dy; double w=q==1?w1:q==2?w2:q==4?w4:q==5?w5:q==8?w8:0; if(w>0){sdx[nst]=dx;sdy[nst]=dy;sw[nst]=w/3.0;nst++;} }
     if(lam!=0){ for(int k=0;k<nst;k++){ int q=sdx[k]*sdx[k]+sdy[k]*sdy[k]; double w6=q==1?1./6:0; sw[k]=(1-lam)*sw[k]+lam*w6; } } }
   int N=L*L; double*f=malloc(sizeof(double)*9*N),*g=malloc(sizeof(double)*9*N);
