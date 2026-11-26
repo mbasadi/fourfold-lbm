@@ -36,9 +36,10 @@ layer shows that the anisotropy equals minus the kinematic viscosity times the s
 fourfold mass flux, divided by the surface tension. The flux follows from a kinetic relation of flat
 interfaces and a common bulk state, without adjustable parameters. This construction reproduces the
 dependence of the anisotropy on $\Lambda$ in five two-dimensional models and for spheres; on large
-drops the measured flux agrees with the prediction to within six percent, and a small model-dependent
-offset remains from the interface layer. The fixed displacement scales with the tension anisotropy of
-flat interfaces. A simpler criterion
+drops the measured flux agrees with the prediction to about $10^{-4}$. The exact balance of the
+interface layer shows that the tension anisotropy cancels at every order; the fixed displacement comes
+from the $1/R$ part of the flux and from the orientation dependence of the position of the surface of
+tension, which flat interfaces predict. A simpler criterion
 from the steady states of flat interfaces predicts where the anisotropy vanishes.
 \end{abstract}
 
@@ -90,8 +91,10 @@ interfaces alone, before any drop is simulated.
 Fourth, we explain the size-independent anisotropy. A large drop is not at rest: because its
 interface passes through orientations with different steady states, mass evaporates along some
 directions and condenses along others. Matching the resulting Stokes flow in the two phases to the
-interface layer gives the anisotropy in terms of the fourfold mass flux alone, and a kinetic relation
-of flat interfaces carrying a through-flow gives the flux.
+interface layer, exactly and at every order in the width of the layer, shows that the tension
+anisotropy cancels: the size-independent anisotropy is set by the fourfold mass flux alone, which a
+kinetic relation of flat interfaces carrying a through-flow gives, and the fixed displacement by the
+$1/R$ part of the flux and the position of the surface of tension.
 
 Section~\ref{sec:model} defines the model. Section~\ref{sec:steady} derives the steady-state
 equations and Sec.~\ref{sec:flat} applies them to flat interfaces. Section~\ref{sec:drops}
@@ -337,7 +340,10 @@ steady states (Sec.~\ref{sec:discussion}) gives $\epsilon=(\sigma_{\rm axis}-\si
 diag})/(\sigma_{\rm axis}+\sigma_{\rm diag})$ between $0.003$ (eighth-order stencil) and $0.035$
 ($G=-5.8$); in six of the seven models above, $A=(1.4$--$2.4)\,\epsilon$ in lattice units. Both are static
 and nearly independent of $\Lambda$. The exception is the over-anisotropic stencil $\alpha=-1/2$, with
-$\epsilon=0.037$ and $A=0.16$. We also checked that $A$ is not an artifact of the shape measurement: on
+$\epsilon=0.037$ and $A=0.16$. The tension anisotropy itself does not deform the drop
+(Sec.~\ref{sec:mechanism}); what carries the stencil dependence is the position of the surface of tension,
+whose fourfold part at $\Lambda=1/4$ is $0.016$, $0.028$, $0.046$, $0.066$, and $0.078$ lattice units for the
+eighth- and sixth-order stencils and $G=-5.0$, $-5.5$, and $-5.8$, in the same order as $A$. We also checked that $A$ is not an artifact of the shape measurement: on
 flat interfaces the iso-density contour used for the drops lies at a distance from the equimolar surface
 that varies with orientation by only $0.004$ in its $\cos4\theta$ part.
 
@@ -457,28 +463,47 @@ layer are, exactly,
 RJ_4&=-2\nu\big[4(m_l+m_v)+\rho_lt_l+\rho_vt_v\big],\\
 RK_4&=-2\nu\big[(m_l+m_v)+4(\rho_lt_l+\rho_vt_v)\big],
 \end{align}
-with the kinematic viscosity $\nu$ common to both phases (Appendix~\ref{app:outer}). Integrating the
-momentum equations across the layer, with the excess line stress $T=\sigma+T_4\cos4\theta$ and the
-excesses $P$ and $Q$ of the two off-diagonal stress components, gives
-$RJ_4=15\sigma a_4+T_4-4Q_4$ and $RK_4=4T_4-P_4-Q_4$. Eliminating the tangential velocities,
+with the kinematic viscosity $\nu$ common to both phases (Appendix~\ref{app:outer}).
+
+The balance across the layer can be written exactly. Weighting the radial and tangential momentum
+equations by $r$ and $r^2$, integrating along rays, and extending the bulk fields of the two phases to
+the circle $r=R$ (Appendix~\ref{app:outer}) gives, at every order in the width of the layer,
 \begin{equation}
-a_4=-\frac{\nu\,(m_l+m_v)}{2\sigma}+\frac{15Q_4-P_4}{60\sigma}.
+RJ_4=\tilde T_4-4\tilde Q_4,\qquad RK_4=4\tilde T_4-\tilde Q_4,\qquad \tilde Q=\frac{\partial_\theta\tilde M}{R},
+\label{eq:layer}
+\end{equation}
+where $\tilde T$ and $\tilde Q$ are the excesses of $\Sigma_{\theta\theta}$ and $\Sigma_{\theta r}$ over the bulk fields,
+integrated across the layer, and $\tilde M$ is the first moment of the excess of $\Sigma_{\theta\theta}$ about the
+circle. The last relation holds for a symmetric stress, which the lattice scheme has: every population
+and every Shan--Chen bond carries momentum $\propto\e_i\e_i$ along its link, and spreading these
+contributions along the links gives a symmetric stress whose divergence vanishes exactly in a steady
+state. The shape enters through $\tilde T$ and $\tilde M$. An interface displaced from the circle by
+$a_4R\cos4\theta$, with tension $\sigma+T_4\cos4\theta$ and its surface of tension at a distance $z_s(\theta)$
+from its equimolar surface, has $\tilde T_4=T_4-\sigma a_4$ and $\tilde M=\sigma a_4R\cos4\theta+Z(\theta)$ with
+$Z=\sigma z_s$. Eliminating the tangential velocities,
+\begin{equation}
+a_4=-\frac{\nu\,(m_l+m_v)}{2\sigma}-\frac{Z_4}{\sigma R}.
 \label{eq:a4flux}
 \end{equation}
-The tension anisotropy $T_4$ and the slip drop out. As a check, an equilibrium interface with tension
-$\sigma(\theta)$ has $P=0$ and $Q=-\sigma'$ (Herring's torque~\cite{Herring1951}) and no flow, and
-Eq.~\eqref{eq:a4flux} returns the Wulff result $a_4=T_4/\sigma$. In the lattice scheme the momentum
-flux is symmetric and the Shan--Chen force acts between pairs of nodes along the line joining them,
-so the stress can be taken symmetric, $Q=P$; and for a flat steady interface tangential momentum
-conservation makes the excess shear vanish, $P=0$. To leading order in $1/R$, and with $m_l=m_v$ at
-that order, only the flux remains:
+The tension anisotropy $T_4$ and the slip drop out, not only to leading order but exactly: a tension
+that varies along the interface drives a tangential flow whose stresses cancel its effect on the shape.
+What deforms the drop is the flux through the interface and the position of the surface of tension.
+For a non-symmetric stress the same elimination gives $a_4=-\nu(m_l+m_v)/(2\sigma)+Q_4/(4\sigma)$, with $Q$
+the excess of $\Sigma_{\theta r}$ in the frame of the interface; an equilibrium interface, with Herring's
+torque $Q=-\sigma'$~\cite{Herring1951} and no flow, then returns the Wulff result $a_4=T_4/\sigma$. As
+$R\to\infty$, with $m_l=m_v$ at that order, only the flux remains:
 \begin{equation}
 B=-\frac{\nu\,m_4}{\sigma}=-\frac{\Lambda\,\hat J_4}{3\sigma},
 \label{eq:Bflux}
 \end{equation}
 where $m_4$ is the size-independent part of the fourfold flux and $\hat J_4=m_4/q$; the last form
-is a function of $\Lambda$ alone, as Proposition~\ref{prop:steady} requires. The $1/R$ part of the flux
-contributes to $A$.
+is a function of $\Lambda$ alone, as Proposition~\ref{prop:steady} requires. The terms of order $1/R$ give
+the displacement,
+\begin{equation}
+A=-\frac{\nu\,m_1}{\sigma}-\frac{Z_4}{\sigma},
+\label{eq:Aexact}
+\end{equation}
+with $m_1$ the $1/R$ part of $m=(m_l+m_v)/2$.
 
 \subsection{The flux from flat interfaces}
 The flux follows from flat interfaces carrying a through-flow. We hold two interfaces of one
@@ -539,27 +564,40 @@ Larger drops locate the intercept (Table~\ref{tab:large}). For $G=-5.5$ we simul
 $20$, $30$, $40$, and $60$ in boxes of side $8R$, each averaged over four initial radii. Up to $R=60$ the
 deformation is linear in $1/R$ to within $7\times10^{-5}$, and the larger box changes $B$ by at most
 $2.5\times10^{-4}$, so the intercept is not a finite-size artifact. Two checks locate it.
-First, the identity \eqref{eq:Bflux} holds on these drops to within $2\times10^{-4}$: the combination
-$a_4+\nu m/\sigma$, computed from the measured flux, tends to between $-2.6\times10^{-4}$ and
-$0.1\times10^{-4}$, a small contribution beyond the flux. Second, the flux itself is predicted without a
+First, the identity \eqref{eq:Bflux} holds on these drops: the combination $a_4+\nu m/\sigma$, computed
+from the measured flux, extrapolates to between $-2.6\times10^{-4}$ and $0.1\times10^{-4}$, zero within
+the extrapolation, as Eq.~\eqref{eq:a4flux} requires. Second, the flux itself is predicted without a
 systematic deficit. Measured directly as the mass flux through a circle three lattice units inside the
 interface, whose mean vanishes to $4\times10^{-5}$ as mass conservation requires, and extrapolated pointwise
 in $1/R$, the size-independent flux follows the predicted angular profile $J(\theta)$, and its fourfold
 amplitude equals $1.06\,m_4^{\rm pred}+0.06\times10^{-4}$ (Table~\ref{tab:large}). It vanishes at
-$\Lambda=0.211$, against $0.203$ predicted. The outer Stokes fit gives fluxes $5$--$25\%$ smaller, and this
-spread, together with the difference between linear and quadratic extrapolation of $a_4$ (up to
-$3\times10^{-4}$), is the uncertainty of the intercept. The zero of $B$ itself lies at $0.221$--$0.236$: the
-shift from the zero of the flux is the contribution $\delta$ of the layer. Locally, the largest
+$\Lambda=0.211$, against $0.203$ predicted. The outer Stokes fit, which is the flux that enters Eq.~\eqref{eq:Bflux}, gives
+amplitudes $0.2$--$1.1\times10^{-4}$ above the prediction and vanishes at $0.218$--$0.221$; the zero of $B$
+lies at $0.221$--$0.236$. The flux construction is therefore accurate to about $10^{-4}$ in $m_4$, and
+this, together with the difference between linear and quadratic extrapolation of $a_4$ (up to
+$3\times10^{-4}$), is the uncertainty of the intercept. Locally, the largest
 departures from the predicted profile, up to $4\times10^{-4}$ within a few degrees of the axis, change
 sign with $\Lambda$, as expected if the drop selects a lattice offset within the axis band rather than
 its average.
 
-The displacement $A$ splits in the same way. Writing the measured flux as $m=m_4+m_1/R$ and
-$a_4+\nu m/\sigma=\delta+A_{\rm res}/R$, the flux part $A_{\rm flux}=-\nu m_1/\sigma$ is $0.045$, $0.055$,
-$0.065$, and $0.082$ for $\Lambda=1/8$, $1/6$, $1/4$, and $0.35$, and the layer part $A_{\rm res}$ is
-$-0.016$, $-0.023$, $-0.034$, and $-0.045$. Both depend on $\Lambda$, but their sum, $A=0.030$--$0.037$,
-nearly does not: the $1/R$ parts of the circulation and of the layer stresses compensate, leaving a
-static displacement (Sec.~\ref{sec:drops}).
+\subsection{The displacement}
+Equation~\eqref{eq:Aexact} splits the displacement into a flux part and a layer part. The layer part
+follows from flat interfaces: we compute the exact lattice stress of their steady states from the
+populations, which the fields determine through the pair relations of Appendix~\ref{app:derivation}, and
+take the first moment of $p_N-p_T$ about the equimolar surface (Appendix~\ref{app:measurement}). In these
+states the normal stress is constant to $10^{-15}$, as it must be. For $G=-5.5$ the surface of tension
+lies inside the equimolar surface, by $1.19$ lattice units for axis-normal interfaces and $1.33$ for
+diagonal ones, nearly independently of $\Lambda$; its fourfold part is $(z_s)_4=0.061$--$0.066$. On a drop
+each orientation also carries the flux $\hat J(\theta)$ of the closure, which moves the surface of tension
+by $dZ/d\hat J\approx-0.2$ to $-0.3$ (from flat interfaces with through-flux). Together they give
+$-Z_4/\sigma=-0.025$, $-0.032$, $-0.044$, and $-0.052$ for $\Lambda=1/8$, $1/6$, $1/4$, and $0.35$, with no
+adjustable parameter. On the drops, $R(a_4+\nu m/\sigma)$ at $R=60$ is $-0.025$, $-0.036$, $-0.048$, and
+$-0.058$, and its extrapolation with the $O(1)$ part set to zero is $-0.029$, $-0.039$, $-0.052$, and
+$-0.061$: the prediction agrees to $10$--$20\%$, the uncertainty of $\sigma$ and of the extrapolation, and
+reproduces the dependence on $\Lambda$, which comes from the through-flux. The flux part,
+$-\nu m_1/\sigma=0.045$, $0.055$, $0.065$, and $0.082$, would need the flux at order $1/R$, which flat
+interfaces do not give; its dependence on $\Lambda$ nearly cancels that of the layer part, leaving
+$A=0.030$--$0.037$.
 
 %======================================================================
 \section{Discussion}\label{sec:discussion}
@@ -584,8 +622,8 @@ expansion. Nor does the shape of large drops follow the mechanical tension of fl
 lattice virial~\cite{Kirkwood1949,Rowlinson1982} of the exact steady states differs between axis-normal
 and diagonal interfaces by about $0.025$ for $G=-5.5$, nearly independently of $\Lambda$, four times more
 than the largest $|B|$ we measured. Equation~\eqref{eq:a4flux} explains why: with a symmetric stress and
-a steady flow, the tension anisotropy cancels from the normal and tangential balances, and only the
-flux through the interface deforms the drop.
+a steady flow, the tension anisotropy cancels exactly from the normal and tangential balances, and only
+the flux through the interface and, at order $1/R$, the position of the surface of tension deform the drop.
 
 \emph{Two estimates of the zero.} The criterion of Sec.~\ref{sec:prediction}, the entry of the diagonal
 state into the axis band, and the flux construction of Sec.~\ref{sec:mechanism} rest on the same
@@ -593,18 +631,14 @@ mismatch of flat steady states. The first locates the measured zero more closely
 $b$ of the small-drop maps is large ($G=-5.5$ and $-5.8$); the second gives the magnitude and the
 dependence on $\Lambda$, and locates the zero where $b$ is small. For $G=-5.5$ the two bracket the
 large-drop value: the flux construction gives $0.203$, the band criterion $0.245$, and large drops
-$0.221$--$0.236$, the shift from the zero of the flux ($0.211$ measured) being the layer term $\delta$.
+$0.221$--$0.236$; the measured flux vanishes at $0.211$--$0.221$ depending on how it is measured.
 
-\emph{Open questions.} Three points remain open. (i) The intercept $b$: on large drops the flux is
-predicted, and what remains is the layer contribution $\delta$, between $-2.6\times10^{-4}$ and
-$0.1\times10^{-4}$ depending on the extrapolation, which shifts the zero by about $0.02$. It requires the
-inner problem at order $1/R$ and, like $b$, may grow as the interface narrows. (ii) The
-displacement $A$. On large drops the $1/R$ parts of the flux and of the layer stresses both depend on
-$\Lambda$ but cancel to a nearly constant sum, and across models $A$ scales with the static tension
-anisotropy $\epsilon$. This suggests that the tension anisotropy, which cancels from the balance at
-order one, survives at order $1/R$ with a weight of the order of the layer width; confirming it requires
-the curved inner problem. (iii) In
-three dimensions the slip and the tension anisotropy enter the outer balance with small but nonzero
+\emph{Open questions.} Three points remain open. (i) The flux construction is accurate to about
+$10^{-4}$ in $m_4$, which moves the predicted zero by about $0.02$; the two measurements of the flux on
+drops differ by as much, and larger drops would separate the two. (ii) The flux at order $1/R$, which sets
+the flux part of the displacement $A$ and requires the inner problem of a curved interface; the layer
+part is predicted. (iii) In
+three dimensions the slip and the tension anisotropy enter the leading-order outer balance with small but nonzero
 weights, which we have not computed from flat interfaces.
 
 %======================================================================
@@ -624,10 +658,11 @@ order in the inverse radius, the size-independent anisotropy equals $-\nu m_4/\s
 the fourfold mass flux; the tension anisotropy and the slip cancel. The flux follows from a kinetic
 relation of flat interfaces carrying a through-flow and a common bulk state, with no adjustable
 parameter. This accounts for the dependence of the anisotropy on $\Lambda$ in five two-dimensional
-models and for spheres. On large drops the measured flux itself matches the prediction to within six
-percent; the remaining offset of the anisotropy, which moves its zero by about $0.02$, comes from the
-interface layer. The fixed displacement, in turn, scales with the static tension anisotropy of flat
-interfaces, which cancels from the balance at leading order but not at the next. The zero of the anisotropy, between $0.14$ and $0.43$ across the
+models and for spheres. On large drops the measured flux matches the prediction to about $10^{-4}$, which
+places the zero within $0.02$. The exact balance of the layer also shows that the tension anisotropy
+cancels at every order in the layer width; at order $1/R$ the drop is deformed by the $1/R$ part of the
+flux and by the orientation dependence of the position of the surface of tension, which flat interfaces
+predict and which the interaction stencil sets. The zero of the anisotropy, between $0.14$ and $0.43$ across the
 models, is estimated before any drop simulation from the entry of the diagonal steady state into the
 band of axis-normal states.
 
@@ -759,17 +794,35 @@ $\Sigma_{r\theta}=\mu[r\partial_r(u_\theta/r)+r^{-1}\partial_\theta u_r]$ then g
 Sec.~\ref{sec:mechanism}. With no slip and equal fluxes they reduce to $a_4=-\nu m/\sigma$.
 
 \emph{Layer.} Write the steady momentum balance $\partial_i\Sigma_{ij}=0$ in polar coordinates without
-assuming symmetry,
+assuming symmetry, $E_r=\partial_r\Sigma_{rr}+r^{-1}\partial_\theta\Sigma_{\theta r}+r^{-1}(\Sigma_{rr}-\Sigma_{\theta\theta})=0$ and
+$E_\theta=\partial_r\Sigma_{r\theta}+r^{-1}\partial_\theta\Sigma_{\theta\theta}+r^{-1}(\Sigma_{r\theta}+\Sigma_{\theta r})=0$. The weighted
+forms are exact divergences in $r$:
 \begin{align}
-\partial_r\Sigma_{rr}+r^{-1}\partial_\theta\Sigma_{\theta r}+r^{-1}(\Sigma_{rr}-\Sigma_{\theta\theta})&=0,\\
-\partial_r\Sigma_{r\theta}+r^{-1}\partial_\theta\Sigma_{\theta\theta}+r^{-1}(\Sigma_{r\theta}+\Sigma_{\theta r})&=0,
+rE_r&=\partial_r(r\Sigma_{rr})+\partial_\theta\Sigma_{\theta r}-\Sigma_{\theta\theta},\\
+rE_\theta&=\partial_r(r\Sigma_{r\theta})+\partial_\theta\Sigma_{\theta\theta}+\Sigma_{\theta r},\\
+r^2E_\theta&=\partial_r(r^2\Sigma_{r\theta})+r\,\partial_\theta\Sigma_{\theta\theta}+r(\Sigma_{\theta r}-\Sigma_{r\theta}).
 \end{align}
-subtract the bulk fields extended to $r=R$, and integrate across the layer. With the excesses
-$T=e(\Sigma_{\theta\theta})$, $P=e(\Sigma_{r\theta})$, $Q=e(\Sigma_{\theta r})$ and the curvature
-$R^{-1}(1+15a_4\cos4\theta)$ of the deformed interface, the $\cos4\theta$ and $\sin4\theta$ parts give
-$RJ_4=15\sigma a_4+T_4-4Q_4$ and $RK_4=4T_4-P_4-Q_4$, from which Eq.~\eqref{eq:a4flux} follows.
+Subtract the bulk fields of the two phases, extended to the fixed circle $r=R$, and integrate along a
+ray across the layer. The terms $\partial_r(\cdot)$ leave the jumps of the bulk stresses at $r=R$, and the
+rest leaves the excesses $\tilde T=\int\delta\Sigma_{\theta\theta}\,dr$, $\tilde Q=\int\delta\Sigma_{\theta r}\,dr$, and
+$\tilde M=\int(r-R)\,\delta\Sigma_{\theta\theta}\,dr$:
+\begin{gather}
+R[\Sigma_{rr}]=\tilde T-\partial_\theta\tilde Q,\qquad R[\Sigma_{r\theta}]=-\partial_\theta\tilde T-\tilde Q,\\
+R^2[\Sigma_{r\theta}]=-\partial_\theta(R\tilde T+\tilde M)\quad(\Sigma\ \text{symmetric}),
+\end{gather}
+with no approximation on the width of the layer. Comparing the last two gives $\tilde Q=\partial_\theta\tilde
+M/R$. For an interface displaced from the circle by $d(\theta)$, the bulk pressures are exchanged between $R$
+and $R+d$, which adds $-(p_l-p_v)d=-\sigma d/R$ to $\tilde T$, and the excess of the layer itself adds
+$\sigma(d+z_s)$ to $\tilde M$. With the jumps of the outer flow, the $\cos4\theta$ and $\sin4\theta$ parts give
+Eq.~\eqref{eq:a4flux}; the elimination is checked symbolically with the data. The only approximations
+are linearity in the deformation and the Stokes form of the outer flow.
 
-\emph{Spheres.} The same calculation for a degree-4 Stokes flow outside a spherical layer (the radial
+\emph{Stress of the lattice scheme.} In a steady state each post-collision population $f_i^\ast(\mathbf x)$
+carries momentum $\e_if_i^\ast$ from $\mathbf x$ to $\mathbf x+\e_i$, and each bond carries
+$\frac G2W_k\psi(\mathbf x)\psi(\mathbf x+\e_k)\e_k\e_k$ along $\e_k$. Spread uniformly along the links, the
+first has divergence $\F$ and the second $-\F$, so their sum is a symmetric stress with zero divergence.
+
+\emph{Spheres.} The same calculation at leading order in $1/R$, for a degree-4 Stokes flow outside a spherical layer (the radial
 structure is the same for every harmonic of degree four, hence for the cubic harmonic) gives, for
 $\rho_v\ll\rho_l$, equal fluxes, and $P=Q=0$,
 \begin{equation}
@@ -818,6 +871,16 @@ Sec.~\ref{sec:drops} is computed by rebuilding the steady slab of each of fourte
 two-dimensional lattice field, locating the density level along the normal with the same cubic splines
 from $24$ starting points, and comparing with the equimolar position; it is averaged over two
 (eight for the axis and the diagonal) lattice offsets.
+
+The surface of tension of a flat steady state is computed from its populations, obtained from the fields by
+solving the pair relations of Appendix~\ref{app:derivation} in Fourier space; they reproduce the density and
+momentum to $10^{-15}$. The link-spread stress is averaged over one lattice period along the normal, which
+removes the lattice-scale structure of the bulk without changing the moments of the interface excess (the
+result is the same for one and two periods). The bulk stress of each phase, including the convective stress
+$\rho u_t^2$ of the tangential flow that a periodic slab carries in its vapor, is extended to the equimolar
+surface and subtracted. The moment is then independent of the slab length (48 to 96 lattice units) and of
+the window to $10^{-6}$. The response to a through-flux uses the slabs of Appendix~\ref{app:kinetic} at
+$\hat J=\pm2\times10^{-4}$.
 
 \bibliography{refs}
 

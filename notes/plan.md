@@ -463,3 +463,27 @@ A ~ (1.4-2.4) eps lattice units in six of seven models; both static and nearly L
 Interpretation: the tension anisotropy cancels from the O(1) balance (B) but not at O(1/R): a residue
 ~ eps x (layer width) per unit curvature. Exception: the over-anisotropic stencil (mix -0.5). A
 quantitative test needs the curved inner problem.
+
+## Part 7 (2026-11-26): exact layer balance; the displacement A explained (layer part)
+**Exact identity** (`theory/layer_exact.py`, sympy-checked). Weighting E_r by r and E_theta by r, r^2, integrating
+along rays with the bulk fields extended to a fixed circle R: R[S_rr] = T~ - d_t Q~, R[S_rt] = -d_t T~ - Q~,
+R^2[S_rt] = -d_t(R T~ + M~) (symmetric) => Q~ = d_t M~/R, no thin-layer approximation. With the outer Stokes jumps:
+    a4 = -nu (m_l + m_v)/(2 sigma) - Z4/(sigma R),   Z = sigma z_s (surface of tension rel. to equimolar surface).
+T4 and slip cancel EXACTLY at every order in the layer width (correction to part 6 interpretation: the tension
+anisotropy does not survive at 1/R). B = -nu m4/sigma exactly (delta = 0); A = -nu m1/sigma - Z4/sigma.
+The earlier thin-layer K equation (4T4 - P4 - Q4) dropped a -P term; harmless at O(1) since P = 0 on flat steady layers.
+**Lattice stress**: populations e_i f*_i and bonds (G/2) W psi psi e e spread along links: symmetric, div-free exactly.
+`theory/layer_moment.py` reconstructs populations of flat steady states (pair relations, Fourier), checks mass/momentum
+(1e-15) and P_nn constant (1e-15), averages over one lattice period, subtracts bulk incl. rho u_t^2 of the slab's vapor
+Couette flow (without it the moment drifts with slab size), z_e from exact cell edges. Converged to 1e-6 (n 48-96).
+G -5.5: z_s - z_e = -1.19 (axis) .. -1.33 (diagonal) lu; (z_s)_4 = 0.061-0.066; static -Z4/sigma = -0.033..-0.041.
+**Through-flux** (`theory/flux_moment.py`): dM/dJ ~ -0.2..-0.3; with J(theta) of the closure:
+   Lambda  -Z4/sigma pred   R*res(R60)  fit (delta=0)
+   0.125   -0.025           -0.025      -0.029
+   0.1667  -0.032           -0.036      -0.039
+   0.25    -0.044           -0.048      -0.052
+   0.35    -0.052           -0.058      -0.061      (sigma 0.059; 0.0635 virial gives 7 % less)
+Agreement 10-20 %, Lambda dependence reproduced (`data/closure/A_layer_test.json`). The old "A_res" (-0.016..-0.045)
+came from linear fits that let delta absorb part of the 1/R term.
+**Stencils** (static, Lambda 1/4): (z_s)_4 = 0.016 (st8), 0.028 (st6), 0.046 (G-5.0), 0.066 (G-5.5), 0.078 (G-5.8);
+same order as A. Open: m1 (flux at O(1/R)) needs the curved inner problem.
