@@ -432,3 +432,34 @@ Both parts depend on Lambda but cancel to a nearly Lambda-independent A ~ 0.03: 
 circulation and the 1/R layer stresses compensate, leaving a static displacement set by the stencil.
 Candidate theory: an orientation-dependent Tolman length (distance between the equimolar surface and the
 surface of tension), A = delta_T4; needs the O(1/R) inner problem (curved layer), not done.
+
+### Part 6, continued: flux deficit resolved; A tied to the static tension anisotropy
+**Flux** (`scripts/flux_profile_summary.py` -> `data/closure/flux_profile_summary.json`). The mass flux through
+the circle 3 lu inside the interface (mean conserved to 4e-5; the vapor-side circle only to 1-2.5e-4),
+extrapolated pointwise from R 40/60, at all four Lambda: m4 = 1.058 m4_pred + 0.06e-4. No deficit. Zeros of
+the flux: 0.211 measured, 0.203 predicted. The outer Stokes fit gives 5-25 % less (0.908 pred + 1.1e-4),
+which made the earlier "deficit". Zero of B: 0.221 (quad) - 0.236 (lin): the remaining shift is the layer
+term delta (-2.6..+0.1e-4). The earlier "localized at band orientations" reading does not survive other
+Lambda: local residuals near the axis change sign with Lambda (+1.4, +4.5, +2.3, -3.2e-4), consistent with
+offset selection inside the axis band.
+
+**A, contour definition** (`theory/contour_offset.py`): the iso-contour at the measurement level (1.191 from
+flat slabs, 1.188 in the drops) is displaced from the equimolar surface by a nearly orientation-independent
+distance; cos4 part -0.004. Not the source of A.
+
+**A, stencil mixing** (solver env FORCE_MIX = a: (1-a) D2Q9 + a stencil6; `data/mix/map.jsonl`; Lambda 1/4,
+R 13/20/26 x 4 radii, 2 local cores, ~2 h):
+   a     6th-moment aniso  A       B
+   -0.5  1.5               0.160   -7.6e-4
+    0    1                 0.043   -1.5e-4   (map1, same radii; big drops give 0.031)
+    0.5  0.5               0.026   +5.6e-4
+    1    0                 0.010   +1.39e-3  (map2 stencil6)
+Linear in the anisotropy between stencil6 and D2Q9 (0.033 per unit + 0.01); superlinear beyond.
+
+**A vs virial tension anisotropy** (`theory/tension_stencil.py`, `data/closure/A_vs_tension.json`), eps =
+(sigma_axis - sigma_diag)/sum at Lambda 1/4: G-5.0 0.012 (A 0.028), G-5.5 0.023 (0.043), G-5.8 0.035
+(0.047), stencil6 0.007 (0.010), stencil8 0.003 (0.006), mix0.5 0.014 (0.026), mix-0.5 0.037 (0.160).
+A ~ (1.4-2.4) eps lattice units in six of seven models; both static and nearly Lambda-independent.
+Interpretation: the tension anisotropy cancels from the O(1) balance (B) but not at O(1/R): a residue
+~ eps x (layer width) per unit curvature. Exception: the over-anisotropic stencil (mix -0.5). A
+quantitative test needs the curved inner problem.

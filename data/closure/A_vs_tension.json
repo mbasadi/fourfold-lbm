@@ -1,0 +1,55 @@
+{
+ "Lambda": 0.25,
+ "note": "A, B: a4R = A + B R over R 13-26 (map1 for G-5.5, map2, data/mix); eps: virial tension anisotropy of flat steady states, theory/tension_stencil.py",
+ "rows": [
+  {
+   "model": "G-5.0",
+   "eps": 0.0118,
+   "A": 0.0276,
+   "B": 0.00163,
+   "A_over_eps": 2.3389830508474576
+  },
+  {
+   "model": "G-5.5",
+   "eps": 0.0233,
+   "A": 0.0425,
+   "B": -0.000153,
+   "A_over_eps": 1.8240343347639485
+  },
+  {
+   "model": "G-5.8",
+   "eps": 0.0346,
+   "A": 0.047,
+   "B": -0.00156,
+   "A_over_eps": 1.3583815028901736
+  },
+  {
+   "model": "stencil6",
+   "eps": 0.0067,
+   "A": 0.0097,
+   "B": 0.00139,
+   "A_over_eps": 1.4477611940298507
+  },
+  {
+   "model": "stencil8",
+   "eps": 0.0034,
+   "A": 0.0064,
+   "B": 0.000787,
+   "A_over_eps": 1.8823529411764708
+  },
+  {
+   "model": "mix0.5",
+   "eps": 0.014,
+   "A": 0.0264,
+   "B": 0.000558,
+   "A_over_eps": 1.8857142857142857
+  },
+  {
+   "model": "mix-0.5",
+   "eps": 0.0366,
+   "A": 0.1605,
+   "B": -0.000762,
+   "A_over_eps": 4.385245901639344
+  }
+ ]
+}
