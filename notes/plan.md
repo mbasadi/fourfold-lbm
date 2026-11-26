@@ -377,3 +377,11 @@ Scripts: `theory/fan1d.py` (kinetic relation), `theory/closure_predict.py` (pred
    `cloud/bigbox2_jobs.sh` (box/R = 8, R 20, 30, 40, 60, four initial radii each, Lambda 0.125, 0.1667,
    0.25, 0.35; ~4 h on a c7a.16xlarge spot), to launch when spot capacity is free (3D R 26 run ends
    ~01:30 UTC; quota increase to 192 vCPU requested, case 179563082400076).
+
+## Cloud status (2026-11-25, 22:30 local)
+- The 3D R 26 spot instance stopped reporting at 18:48 UTC, 2 h into a 9 h run, and is gone (spot
+  interruption, most likely); no sphere finished, so no data. Relaunch after bigbox2 with
+  `--threads 16 --procs 4` (each sphere ~1.5 h, results saved as each finishes).
+- Spot quota increase to 192 vCPU: case closed without a change (quota still 64).
+- bigbox2 (offset-averaged 2D drops, R 20-60, box 8R, Lambda 0.125-0.35) launched 03:17 UTC on spot
+  c7a.16xlarge i-013992e798d124c37, results to s3 .../bigbox2/out/, ~4 h, self-terminates (limit 9 h).

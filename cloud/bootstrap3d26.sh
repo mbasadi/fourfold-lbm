@@ -13,7 +13,7 @@ aws s3 cp "s3://$BUCKET/$PREFIX/code.tar.gz" . && tar xzf code.tar.gz
 make solver/sc3d
 aws s3 cp "s3://$BUCKET/$PREFIX/map.jsonl" map.jsonl || true
 ( while true; do aws s3 cp map.jsonl "s3://$BUCKET/$PREFIX/map.jsonl" --only-show-errors; aws s3 cp /var/log/fourfold.log "s3://$BUCKET/$PREFIX/log.txt" --only-show-errors; sleep 120; done ) &
-python3 scripts/map_runs.py map.jsonl --three-d --r26 --threads 4 --procs $(( $(nproc) / 4 ))
+python3 scripts/map_runs.py map.jsonl --three-d --r26 --threads 16 --procs $(( $(nproc) / 16 ))
 aws s3 cp map.jsonl "s3://$BUCKET/$PREFIX/map.jsonl"
 aws s3 cp /var/log/fourfold.log "s3://$BUCKET/$PREFIX/log.txt"
 aws s3 cp /dev/null "s3://$BUCKET/$PREFIX/DONE"
