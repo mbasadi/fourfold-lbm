@@ -35,6 +35,8 @@ class Curved:
     # ---------- O(1) family ----------
     def member(self, theta, rho_target=None, Jn0=0.0):
         fs = cflat.CFanSlab(theta, L=self.L, h=self.h, lam=self.lam, q=self.q, stencil=self.stencil)
+        U = self.Ufun(theta) if getattr(self, "Ufun", None) else 0.0
+        fs.Jt = U * 0.5 * (fs.rho_l + fs.rho_v) / self.q  # uniform tangential translation U
         r_s, J_s, e = fs.solve_static()
         c1 = fs.right_interface(r_s)
         fs.pin = (c1, r_s[c1])
@@ -232,6 +234,14 @@ class Curved:
             for comp in range(2):
                 c[n + comp * n:2 * n + comp * n] = 0.5 * fs.nh[comp] * (wl + wv)
             rows.append(c); rhs.append(0.0)
+        # imposed tangential shear on the liquid side: slope of u_t1 = q (t.J1)/rho_l in the liquid bulk
+        if getattr(self, "shear_slope_l", None) is not None:
+            c = np.zeros(M.shape[1])
+            ws = self.extrap_weights(-1, which=1)
+            rl = self.plateau_l(fs, self.r0)
+            for comp in range(2):
+                c[n + comp * n:2 * n + comp * n] = fs.th[comp] * ws * self.q / rl
+            rows.append(c); rhs.append(self.shear_slope_l)
         Mfull = np.vstack([M, np.array(rows)])
         b = np.concatenate([-C, rhs])
         sol, *_ = np.linalg.lstsq(Mfull, b, rcond=None)
@@ -240,13 +250,13 @@ class Curved:
         self.r1, self.J1, self.amps, self.lin_resid = r1, J1, sol[3 * n:], resid
         return self.measure()
 
-    def extrap_weights(self, side, d0=10.0, d1=18.0):
+    def extrap_weights(self, side, d0=10.0, d1=18.0, which=0):
         z = self.fs.z
         dz = ((z - self.z0) + self.L / 2) % self.L - self.L / 2
         sel = (side * dz > d0) & (side * dz < d1)
         X = np.c_[np.ones(sel.sum()), dz[sel]]
         w = np.zeros(len(z))
-        w[sel] = np.linalg.pinv(X)[0]
+        w[sel] = np.linalg.pinv(X)[which]
         return w
 
     def extrap(self, f, side, d0=10.0, d1=18.0):
@@ -269,7 +279,12 @@ class Curved:
         zz = ((fs.z - self.z0) + self.L / 2) % self.L - self.L / 2
         rvap = self.r0[np.argmin(np.abs(zz - 14))]
         cv2 = dpdrho(rvap)
-        return dict(theta=self.theta, d_rho_l=dl, d_rho_v=dv, slope_l=sl, slope_v=sv, dJn_l=jl, dJn_v=jv,
+        jt = fs.th @ J1
+        utl_s = self.extrap(jt, -1)[1] * self.q / self.plateau_l(fs, self.r0)
+        zz = ((fs.z - self.z0) + self.L / 2) % self.L - self.L / 2
+        rv0 = self.r0[np.argmin(np.abs(zz - 14))]
+        utv_s = self.extrap(jt, +1)[1] * self.q / rv0
+        return dict(theta=self.theta, ut_slope_l=utl_s, ut_slope_v=utv_s, rho_v0=rv0, d_rho_l=dl, d_rho_v=dv, slope_l=sl, slope_v=sv, dJn_l=jl, dJn_v=jv,
                     dJn_slope_l=gl, dJn_slope_v=gv, laplace=cl2 * dl - cv2 * dv, dp_v=cv2 * dv,
                     lin_resid=self.lin_resid, family_err=self.family_err, amps=self.amps.tolist())
 

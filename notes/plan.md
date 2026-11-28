@@ -546,3 +546,26 @@ zero-flux constraint gives Gamma(theta) = d rho_l / d kappa. Checks:
      layer) is absent from the inner problem;
  (b) band regions (axis/diagonal terraces), not representable by the continuous family (43 deg point fails);
  (c) definition of m1 (outer Stokes-fit flux) vs the inner extrapolation.
+
+## Part 10 (2026-11-28): order-one tangential flow in the inner problem -- ruled out as the source of m1
+`theory/outer_tangential.py` -> `data/closure/outer_tangential.json` (sin 4theta amplitudes at r = R, R -> inf):
+   Lambda  u_t,l    u_t,v    R tau_l   R tau_v
+   0.125   -0.0012  -0.0162  -0.0034   +0.0010
+   0.1667  -0.0016  -0.0180  -0.0046   +0.0012
+   0.25    -0.0020  -0.0196  -0.0061   +0.0015
+   0.35    -0.0024  -0.0189  -0.0074   +0.0015
+O(1) slip ~ -0.016: the intrinsic zero-shear slip of flat interfaces (slab slip -> drop value as the slab grows).
+Inner problem (`theory/curved.py`, new options: imposed liquid-side shear, family with tangential velocity U(theta)):
+ - shear at O(1/R): dGamma/dtau ~ 0.08 -> < 5e-4 in Gamma; vapour shear predicted from the Marangoni balance
+   matches the drop at 13 deg (+0.00122 vs +0.00116);
+ - translation U = +-0.01: dGamma 4e-4;
+ - dU/dtheta = 0.04: Gamma -0.174, EOS Laplace -0.029 = the liquid viscous normal stress 2 mu_l U' (0.030):
+   the zero-flux state follows the vapour pressure, not the liquid's viscous pressure (confirms the step-1
+   driving D ~ dp_v). The drop's vapour pressure anisotropy R p_v4 = 0.0011-0.0017 is the vapour viscous
+   normal stress of the slip flow (2 mu_v 0.072 = 0.0013).
+With the vapour-pressure form, m1 = q [K (p_v1 - pi(theta))]_4 / c_l^2, pi = zero-flux vapour pressure of the
+curved inner problem (anisotropy ~ +0.003): m1 ~ +0.006 at Lambda 1/4 vs -0.023 measured. Not reproduced.
+Remaining: the terraced band regions (axis, diagonal), which the smooth family cannot represent and which the
+cos 4theta projection weights most; the unexplained 7 % isotropic Laplace gap (0.059 drops vs 0.0636 virial)
+points the same way. Decisive diagnostic: on the drops, the local kinetic relation J1(theta) vs
+K (p_v1(theta) - pi(theta)) / c_l^2 angle by angle (R 40/60), to see whether the mismatch is confined to the bands.

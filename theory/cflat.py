@@ -82,7 +82,7 @@ class CFanSlab(CFlat):
         self.A = x[-1]
         y = x[:-1]
         res = Flat.residual(self, y, mass)
-        target = self.Jn * self.nh
+        target = self.Jn * self.nh + getattr(self, "Jt", 0.0) * self.th
         res[n:] -= np.repeat(target, n)
         k, val = self.pin
         return np.concatenate([res, [y[k] - val]])
