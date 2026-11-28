@@ -1,0 +1,156 @@
+"""Flat steady interfaces at an arbitrary (real) orientation: continuous-shift form of theory/flat1d.py.
+
+For an irrational normal n = (cos t, sin t) the lattice values phi = n.x are dense, and a continuous
+steady profile F(phi) satisfies the exact steady equations (manuscript Prop. 1) with the link shifts
+phi -> phi + n.e_i, now real numbers. We represent F on a uniform periodic grid (spacing h, length L) and
+apply the shifts spectrally (exact for band-limited profiles). For a rational normal (a, b) with large
+|(a, b)| this reproduces theory/flat1d.py; near the axis and the diagonal the continuous profile is one
+member of the offset family (no terrace pinning).
+
+Classes: CFlat (static slab), CFanSlab (two interfaces, imposed through-flux Jn, fans of amplitude A).
+"""
+import numpy as np
+from scipy.optimize import least_squares, root
+
+from flat1d import E, G, RHO_L, RHO_V, W, Flat, force_stencil, psi
+
+
+class CFlat(Flat):
+    def __init__(self, theta, L=64.0, h=0.25, lam=0.25, q=None, g=G, rho_l=RHO_L, rho_v=RHO_V, stencil="0"):
+        self.g, self.rho_l, self.rho_v = g, rho_l, rho_v
+        self.theta = theta
+        self.nh = np.array([np.cos(theta), np.sin(theta)])
+        self.th = np.array([-np.sin(theta), np.cos(theta)])
+        self.nu = self.nh  # used by some helpers as the normal
+        self.E, self.W = E, W
+        self.stencil = force_stencil(stencil)
+        self.d = 2
+        self.L, self.h = L, h
+        self.n = int(round(L / h))
+        self.lam, self.q = lam, q
+        self.kk = 2 * np.pi * np.fft.fftfreq(self.n, d=h)
+        self.cs = self.E @ self.nh  # physical shift of each link along the normal
+        ph = np.outer(self.cs, self.kk) / 2
+        self.c, self.s = np.cos(ph), np.sin(ph)
+        self.den = self.c**2 + 4 * lam * self.s**2
+        self.st_shift = [np.exp(1j * self.kk * (e @ self.nh)) for e, _ in self.stencil]
+        self.z = np.arange(self.n) * h
+
+    def shift(self, f, mult):
+        return np.fft.ifft(np.fft.fft(f) * mult).real
+
+    def force(self, r):
+        p = psi(r)
+        P = np.fft.fft(p)
+        acc = np.zeros((2, self.n))
+        for (e, w), m in zip(self.stencil, self.st_shift):
+            acc += w * e[:, None] * np.fft.ifft(P * m).real[None, :]
+        return -self.g * p * acc
+
+    def residual(self, x, mass):
+        # Flat.residual with sums over the grid; mass is h * sum(rho) -> use sums consistently
+        return Flat.residual(self, x, mass)
+
+    def initial(self, shift=0.0, frac=0.5, width=2.853):
+        x = self.z - self.L / 2 + shift
+        d = np.abs(x) - frac * self.L / 2
+        return 0.5 * (self.rho_l + self.rho_v) - 0.5 * (self.rho_l - self.rho_v) * np.tanh(2 * d / width)
+
+
+class CFanSlab(CFlat):
+    """Two interfaces (right one: liquid on the low side, outward normal +n), imposed through-flux Jn
+    along +n (evaporation at the right interface), fans A (phi_l - phi_v) n in the bulk centres."""
+
+    def __init__(self, theta, fan_width=3.0, **kw):
+        super().__init__(theta, **kw)
+
+        def bump(c):
+            d = (self.z - c + self.L / 2) % self.L - self.L / 2
+            gg = np.exp(-0.5 * (d / fan_width) ** 2)
+            return gg / gg.sum()
+
+        self.phi = bump(self.L / 2) - bump(0.0)
+        self.A = 0.0
+        self.Jn = 0.0
+        self.pin = None
+
+    def force(self, r):
+        return super().force(r) + self.A * self.phi[None, :] * self.nh[:, None]
+
+    def residual_full(self, x, mass):
+        n = self.n
+        self.A = x[-1]
+        y = x[:-1]
+        res = Flat.residual(self, y, mass)
+        target = self.Jn * self.nh
+        res[n:] -= np.repeat(target, n)
+        k, val = self.pin
+        return np.concatenate([res, [y[k] - val]])
+
+    def solve_static(self, r0=None, mass=None):
+        r0 = self.initial() if r0 is None else r0
+        mass = r0.sum() if mass is None else mass
+        self.A = 0.0
+        sol = root(self.residual, np.concatenate([r0, np.zeros(2 * self.n)]), args=(mass,), method="hybr",
+                   options={"xtol": 1e-14, "maxfev": 400000})
+        x = sol.x
+        return x[: self.n], x[self.n:].reshape(2, self.n), np.abs(self.residual(x, mass)).max()
+
+    def solve_flux(self, r0, J0, A0, mass, Jn, lsq=False):
+        self.Jn = Jn
+        x0 = np.concatenate([r0, J0.ravel(), [A0]])
+        if lsq:
+            sol = least_squares(lambda x: self.residual_full(x, mass), x0, xtol=1e-15, ftol=1e-15, gtol=1e-15,
+                                max_nfev=400)
+        else:
+            sol = root(self.residual_full, x0, args=(mass,), method="hybr", options={"xtol": 1e-14, "maxfev": 400000})
+        x = sol.x
+        err = np.abs(self.residual_full(x, mass)).max()
+        self.A = x[-1]
+        return x[: self.n], x[self.n:-1].reshape(2, self.n), x[-1], err
+
+    def right_interface(self, r):
+        mid = 0.5 * (r.max() + r.min())
+        i = np.where((r[:-1] > mid) & (r[1:] <= mid))[0]
+        return int(i[0])
+
+    def plateau(self, r, J, z0, side, depth=(10.0, 16.0)):
+        sel = np.zeros(self.n, bool)
+        for d in np.arange(depth[0], depth[1], self.h):
+            sel[int(round(((z0 + side * d) % self.L) / self.h)) % self.n] = True
+        rr = r[sel]
+        u = J[:, sel] / rr[None, :]
+        return rr.mean(), (self.nh @ u).mean(), (self.th @ u).mean()
+
+
+def kinetic(theta, lam, Jn=2e-4, q=None, L=96.0, h=0.25, stencil="0"):
+    """rho* and K of orientation theta (continuous form), as in fan1d.kinetic."""
+    fs = CFanSlab(theta, L=L, h=h, lam=lam, q=q, stencil=stencil)
+    r_s, J_s, e_s = fs.solve_static()
+    c1 = fs.right_interface(r_s)
+    fs.pin = (c1, r_s[c1])
+    mass = r_s.sum()
+    out = {}
+    for sgn in (+1, -1):
+        r, J, A, err = fs.solve_flux(r_s, J_s, 0.0, mass, sgn * Jn)
+        z1 = fs.right_interface(r) * fs.h
+        zl = (z1 - fs.L / 2) % fs.L  # left interface ~ half a period away
+        out[sgn] = (fs.plateau(r, J, z1, -1)[0], err)
+    rl1p, rl1m = out[1][0], out[-1][0]
+    return dict(theta=theta, rho_static=fs.plateau(r_s, J_s, c1 * fs.h, -1)[0], rho_star=0.5 * (rl1p + rl1m),
+                K=2 * Jn / (rl1p - rl1m), err=max(out[1][1], out[-1][1], e_s))
+
+
+if __name__ == "__main__":
+    import json
+    import sys
+    from pathlib import Path
+
+    lam = float(sys.argv[1]) if len(sys.argv) > 1 else 0.25
+    ref = [json.loads(x) for x in open(Path(__file__).resolve().parents[1] / "data/closure/orient_G-5.5.jsonl")]
+    for nrm in [(10, 1), (6, 1), (4, 1), (3, 1), (2, 1), (3, 2), (5, 4)]:
+        th = float(np.arctan2(nrm[1], nrm[0]))
+        o = kinetic(th, lam)
+        rr = [x for x in ref if x["normal"] == list(nrm) and abs(x["Lambda"] - lam) < 1e-3]
+        rs = f"rational rho* {rr[0]['rho_star']:.7f} K {rr[0]['K']:+.4f}" if rr else ""
+        print(f"{nrm} theta {np.degrees(th):5.2f}: continuous rho* {o['rho_star']:.7f} K {o['K']:+.4f} err {o['err']:.0e} | {rs}", flush=True)

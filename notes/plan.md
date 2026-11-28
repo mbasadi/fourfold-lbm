@@ -514,3 +514,35 @@ D = [dp_v - eps (dp_l - dp_v)]/c_l^2 (flat limit D = d rho_l; zero at local coex
 Consequence: A = -(nu/sigma) m1 - Z4/sigma with m1 ~ -qK Gamma_4 + small feedback; near-Lambda-independence
 of A <=> the Lambda-dependence of Gamma_4 (curved layer) cancels that of Z4 (through-flux shift of the surface of
 tension). Both are inner-layer properties; Gamma(theta; Lambda) is step 2 (curved inner problem).
+
+## Part 9 (2026-11-28): step 2 -- first-order curved inner problem
+**Continuous-orientation flat states** (`theory/cflat.py`): exact steady equations with real-valued link shifts on a
+spectral grid. Validated against exact lattice states: rho* to 1e-6, K to 0.15 % ((10,1)...(5,4), Lambda 1/4).
+Pitfalls fixed: plateau must be read >= 10 lu from the interface (tail reaches ~8 lu); exactly rational angles
+reduce the continuous problem to decoupled cosets (offset family) -> use irrational angles.
+**Curved inner problem** (`theory/curved.py`): along each link line phi = phi0 + j c + j^2 kappa (t.e)^2/2,
+theta = theta0 + j kappa (t.e); each operator f(D) -> f g + kappa[-(t.e)^2/2 f'' (ik) g - i (t.e) f' d_theta g];
+force stencil expanded the same way. Linear problem in a windowed slab with extra force/mass amplitudes;
+zero-flux constraint gives Gamma(theta) = d rho_l / d kappa. Checks:
+ - brute-force residual of a genuinely curved lattice field (R = 200, 800; Lambda 1/4, where the operators
+   reach one neighbour) equals kappa*C to ~1 % (R 200) and ~0.3 % (R 800): the expansion is exact
+   (`theory/bf_check.py`); brute-force Shan-Chen force agrees with dF likewise;
+ - converged in slab length and window (0.6 %).
+**Results** (`theory/curved_scan.py`, `scripts/curved_summary.py`, `data/closure/curved_*.json`):
+ - isotropic response: drop liquid shift rho_l1 = 0.489-0.495 (Lambda 1/4), 0.478-0.495 (0.35) vs measured
+   0.471, 0.469 -> the non-thermodynamic curvature response (vapour +0.22..0.30 sigma/R vs thermodynamic 0.025)
+   is reproduced to ~4 %;
+ - fourfold: Gamma4 is small (+-0.01), m1 predicted +0.000 .. +0.004 (incl. step-1 feedback) vs measured
+   -0.023, -0.029: NOT reproduced.
+ - local Laplace jump of the inner problem = sigma_b(theta) + dQ_b/dtheta, where Q_b is the integrated bond
+   shear of non-symmetric flat interfaces (~ -0.0009 sin 4theta, derivative +-0.0028): verified numerically.
+   So for a smoothly curved lattice interface the local pressure jump is not the virial tension; my earlier
+   assumption that the kinetic shear cancels this at O(1/R) was wrong (the exact expansion shows it does not).
+   Drops: mean Laplace 0.059 vs virial mean 0.0636 (7 %) also unexplained.
+**Missing physics, candidates for m1** (largest first):
+ (a) the O(1) outer tangential (Marangoni-type) flow of the drop: tangential velocities ~1e-2 (vs normal 3e-4),
+     driven by the tension gradient and set by the outer Stokes solution; in the slab this flow is replaced by
+     fans/Couette, so its action on the layer at O(1/R) (curvature x tangential transport, shear across the
+     layer) is absent from the inner problem;
+ (b) band regions (axis/diagonal terraces), not representable by the continuous family (43 deg point fails);
+ (c) definition of m1 (outer Stokes-fit flux) vs the inner extrapolation.
