@@ -495,3 +495,22 @@ mean c4R (R 13/20/26): 0.2: +0.01113/+0.00849/+0.00628; 0.25: +0.01461/+0.01343/
 B (R13-20 -> R13-26): -3.79e-4 -> -3.76e-4; -1.69e-4 -> -1.74e-4; max residual of the 3-point line 2.4e-5.
 3D deformation linear in 1/R up to R 26; two-radius B good to ~5e-6; Lambda* = 0.30 unchanged.
 Paper: spheres paragraph, Table I note, measurement appendix updated.
+
+## Part 8 (2026-11-28): step 1 of the 1/R flux -- outer feedback is small; the curvature response dominates
+`theory/feedback.py` -> `data/closure/feedback.json`. Order-1/R kinetic relation: driving
+D = [dp_v - eps (dp_l - dp_v)]/c_l^2 (flat limit D = d rho_l; zero at local coexistence), flux J = K (D - rho* - Gamma kappa).
+(1) Outer feedback: measured fourfold bulk pressures at r = R (harmonic fits, 4 radii x 4 offsets):
+    R p_v4 = 1.1-1.7e-3 (same sign at all Lambda, i.e. mostly static, not driven by m4), R p_l4 = 4-12e-3.
+    m1 from the feedback = -0.005, -0.0047, -0.004, -0.003 (eps thermo; Shan-Chen alike) vs measured
+    m1 = -0.016, -0.0196, -0.0231, -0.029: 15-30 %, and the opposite trend in Lambda. With the curvature
+    form of the eps term or eps = 0.27 the feedback changes but stays small and does not follow m1.
+(2) Isotropic curvature response measured on the drops: d rho_v/d(1/R) = 0.068 -> dp_v = 0.27 sigma/R
+    (thermodynamic Gibbs-Thomson 0.025, Shan-Chen 4e-4); liquid gives 1.27 = 1 + 0.27 (Laplace consistent).
+    So the curved lattice interface shifts its coexistence by Gamma_0 = (0.27 - eps) sigma / c_l^2 ~ 0.09 per unit
+    curvature: a non-thermodynamic property of the curved layer.
+(3) qK = -0.513, -0.518, -0.526, -0.535 (Lambda-independent): a static Gamma_4 would give a Lambda-independent m1.
+    Needed (after removing the feedback): Gamma_4 = (m1 - m1_fb)/(-qK)... = -0.021, -0.029, -0.037, -0.050,
+    i.e. a curvature response that is anisotropic (Gamma_4/Gamma_0 ~ -0.2..-0.55) and depends on Lambda.
+Consequence: A = -(nu/sigma) m1 - Z4/sigma with m1 ~ -qK Gamma_4 + small feedback; near-Lambda-independence
+of A <=> the Lambda-dependence of Gamma_4 (curved layer) cancels that of Z4 (through-flux shift of the surface of
+tension). Both are inner-layer properties; Gamma(theta; Lambda) is step 2 (curved inner problem).
