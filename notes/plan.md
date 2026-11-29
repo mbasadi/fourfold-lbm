@@ -569,3 +569,21 @@ Remaining: the terraced band regions (axis, diagonal), which the smooth family c
 cos 4theta projection weights most; the unexplained 7 % isotropic Laplace gap (0.059 drops vs 0.0636 virial)
 points the same way. Decisive diagnostic: on the drops, the local kinetic relation J1(theta) vs
 K (p_v1(theta) - pi(theta)) / c_l^2 angle by angle (R 40/60), to see whether the mismatch is confined to the bands.
+
+## Part 11 (2026-11-28): angle-resolved diagnostic on the drops (`theory/drop_local.py`, `data/closure/drop_local.json`,
+`data/closure/stokes_sides.json`)
+Per angle (folded, 4 offsets), outer flux and vapour pressure extrapolated linearly from rings 5-12 lu to r = R; 1/R
+parts from R 40/60 (R 30/40 as a check).
+1. The 1/R flux is a smooth cos 4theta profile over ALL angles (Lambda 1/4: -0.065 at the axis, 0 near 21 deg,
+   +0.048 at the diagonal): not localized at the bands -> terraces are not the explanation.
+2. Vapour-side 1/R flux (rings): +0.005, +0.005, +0.006 (Lambda 1/8, 1/4, 0.35), stable between R pairs, equal to the
+   kinetic prediction of the curved inner problem (+0.003..+0.006). The liquid side carries -0.07..-0.12.
+3. Stokes fits split differently: m1_l = -0.017, -0.016, -0.016 (Lambda-independent), m1_v = -0.015, -0.031, -0.042;
+   averages -0.016..-0.029 vs ring averages -0.033..-0.059. The split and the average depend on how the bulk fields are
+   continued through the 5-15 lu next to the interface (slip flow ~1e-2, surface current). m1 is not a local
+   interface property; the split of A into flux and layer parts depends on that convention; A itself is invariant.
+4. In the inner problem's own convention (linear extrapolation from 10-18 lu, zero-average-flux Gamma, Z with the same
+   bulk extension): flux part ~0, layer part -0.044 -> A ~ -0.04 vs +0.031 measured. The gap (+0.07 in A) is the
+   near-interface structure of the O(1) tangential (slip) flow, which the periodic slab replaces by a Couette flow.
+Next: an inner problem whose O(1) state carries the drop's tangential flow (zero-shear slip state, bulk velocities
+uniform on each side), matched to the outer Stokes solution, predicting A directly rather than m1.
