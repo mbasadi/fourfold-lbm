@@ -730,3 +730,22 @@ i.e. a static (flux-independent) missing term. Shape curvature (15 a4) goes the 
 possible robustly: the Stokes/harmonic fits are mode-4 only and ring extrapolations are biased.
 Vapour form with harmonic p_v (-0.009..-0.012) differs from the liquid form by the inner/drop mismatch in the mode-4
 normal-stress jump (c_l^2 Gamma4 - pi4 = 0.0060 inner vs R(P4_l - P4_v) = 0.0069 drop, Lambda 1/4).
+
+## Part 20 (2026-11-29): liquid-pressure feedback; the "static offset" of part 19 was a fitting artefact
+1. Stokes liquid: R P4_l(R) = -10 mu_l (U + V) (U = m_l/rho_l, V = u_t,l at r = R); checked against the harmonic
+   pressure fits to 1-3 % at all R and Lambda (O(1) V alone gives R P4_l -> 0.0046, 0.0059, 0.0076, 0.0090).
+2. The drive therefore contains the flux: feedback coefficient alpha = q[K cos4]_4 (-10 nu/c_l^2) = 5.37, 5.42, 5.51,
+   5.59 lu (Lambda 1/8..0.35); m amplified by 1/(1 - alpha/R): 1.38 at R 20, 1.10 at R 60. Linear 1/R fits over
+   R 20-60 mix orders.
+3. Per-R comparison with B fixed to the closure m0 (scripts/fixedB_compare.py, measured drive R P4_l(R)): a4 R
+   reproduced to <= 0.012 (Lambda 1/4: <= 0.005); the same linear fit applied to the prediction gives A = 0.018, 0.018,
+   0.021, 0.030 vs 0.027, 0.032, 0.029, 0.035 measured. The -0.0105 "offset" of part 19 compared an asymptotic
+   prediction with a 20-60 fit (and absorbed m0 differences of 0.7-2e-4 between drops and closure).
+4. Self-consistent prediction (scripts/feedback_predict.py; inputs: inner m0, K, Gamma, dJ_l, Z4 and the O(1) liquid
+   velocity; variant with V = V0 + V1/R from the drops): a4 R errors -0.014 (Lambda 1/8, roughly constant), -0.014..-0.004,
+   -0.007..+0.005, 0..+0.016 (Lambda 0.35, B-like). Asymptotic A = -0.0085, -0.0076, -0.0042, +0.0036.
+5. Drops with B fixed to closure: a4R - B R = 0.022/0.016/0.013/0.009 (1/8), 0.022/0.015/0.011/0.000 (1/6),
+   0.019/0.010/0.006/-0.005 (1/4), 0.021/0.012/0.002/-0.008 (0.35) at R 20/30/40/60: falling toward ~0.
+   Prediction for big drops (R 120-240): a4R - BR within ~0.006 of zero (-0.006..-0.007, -0.006, -0.002..-0.003,
+   +0.005..+0.006). This is the test for the deferred AWS big-drop runs.
+Manuscript open question (ii) updated accordingly (the "static offset" sentence removed).

@@ -44,7 +44,7 @@ for lam in sys.argv[2:]:
     th = np.array([x["theta"] for x in C2])
     K, Gm, pi = ext(th, np.array([x["K"] for x in C2])), ext(th, np.array([x["Gamma"] for x in C2])), ext(th, np.array([x["dp_v"] for x in C2]))
     cl2 = dpdrho(2.2477)
-    res = dict(Lambda=float(lam), R=R.tolist(), RP4_l=RP4l.tolist(), RP4_v=RP4v.tolist(), fit_err_l=col("err_l").tolist(), fit_err_v=col("err_v").tolist())
+    res = dict(Lambda=float(lam), R=R.tolist(), RP4_l=RP4l.tolist(), RP4_v=RP4v.tolist(), m_l=col("m_l").tolist(), m_v=col("m_v").tolist(), fit_err_l=col("err_l").tolist(), fit_err_v=col("err_v").tolist())
     for tag, Pl, Pv in (("inf", fl[1], fv[1]), ("R60", RP4l[-1], RP4v[-1])):
         fL = K * (Pl * np.cos(4 * g) / cl2 - Gm); fL -= avg(fL) / avg(K) * K
         fV = K * (Pv * np.cos(4 * g) - pi) / cl2; fV -= avg(fV) / avg(K) * K
