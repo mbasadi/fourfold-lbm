@@ -709,3 +709,24 @@ prediction from the inner problem's liquid-side data and vapour stresses.
 Conclusion: tangential sector (slip, shear, translation, vapour inertia) ruled out as the source of the missing m1.
 Remaining candidates are in the normal sector: the curvature response Gamma (rho_l shift at the interface) and the
 kinetic/pressure weighting (which bulk pressure drives J at O(1/R): liquid -0.15 tau_l vs vapour -0.84 tau_v).
+
+## Part 19 (2026-11-29): normal sector -- outer liquid pressure was missing; Lambda-dependence of A now predicted
+`theory/gamma_check.py`: mode-4 pressure of each bulk fitted with its harmonic form (r^4 liquid, fit err ~1 %;
+r^-4 vapour, 4-12 %), extrapolated to r = R (no ring extrapolation); R P4_l -> 0.0035, 0.0053, 0.0079, 0.0099
+(Lambda 1/8, 1/6, 1/4, 0.35), i.e. a liquid-density drive R P4_l/c_l^2 = 0.022, 0.033, 0.049, 0.062 at O(1/R),
+from the outer liquid Stokes flow. The inner problem's liquid far field is uniform (rho_l1 constant), so this drive
+was absent; the old "vapour form" used ring-extrapolated p_v1 (biased, part 18).
+Liquid form m1 = q[K(rho_l1 + R P4_l cos4t/c_l^2 - Gamma)]_4: -0.0053, -0.0083, -0.0133, -0.0187
+(R 60 pressure: -0.0078, -0.0106, -0.0154, -0.0212). Drops (Stokes average): -0.0160, -0.0196, -0.0231, -0.0290.
+Difference: -0.0107, -0.0113, -0.0098, -0.0103 -> Lambda-independent offset -0.0105 +- 0.0006 (R 60: -0.0082 +- 0.0006).
+Side split (surface current) agrees: m_v - m_l inner -0.0024, -0.0080, -0.0166, -0.0226 vs drops +0.0016, -0.0048, -0.0150, -0.0252.
+Inner normal-flux slope matches the outer liquid d(rho u_r)/dr (0.0189 vs 0.0189 at R 60, Lambda 1/4).
+Equivalently: drop-inferred Gamma_4 = drive - m1/(qK) = -0.010, -0.005, +0.005, +0.008 vs inner +0.011, +0.017, +0.024,
++0.026: same Lambda trend, offset ~0.02 (qK = -0.515..-0.539 is Lambda-independent).
+A = -nu m1/sigma - Z4/sigma: flux part +0.015, +0.024, +0.038, +0.053; layer part -0.025, -0.033, -0.044, -0.053;
+predicted A = -0.010, -0.010, -0.006, +0.000 (spread 0.010) vs measured 0.030, 0.033, 0.031, 0.037 (spread 0.007).
+=> A's near-Lambda-independence is explained (flux and layer parts cancel); a constant offset ~0.04 in A remains,
+i.e. a static (flux-independent) missing term. Shape curvature (15 a4) goes the wrong way. Angle-resolved version not
+possible robustly: the Stokes/harmonic fits are mode-4 only and ring extrapolations are biased.
+Vapour form with harmonic p_v (-0.009..-0.012) differs from the liquid form by the inner/drop mismatch in the mode-4
+normal-stress jump (c_l^2 Gamma4 - pi4 = 0.0060 inner vs R(P4_l - P4_v) = 0.0069 drop, Lambda 1/4).
