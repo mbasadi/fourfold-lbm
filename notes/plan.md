@@ -626,3 +626,18 @@ stress for continuous-orientation states; (2) the remaining half of m1; (3) the 
    A = -nu m1/sigma - Z4/sigma in one convention: -0.000, -0.004, -0.012, -0.015 vs measured +0.030, +0.033,
    +0.031, +0.037. The whole gap is the missing ~half of m1: needed m1 = -0.019, -0.023, -0.027, -0.032 (predicted
    -0.009 .. -0.013), the missing part -0.010 .. -0.019 growing with Lambda.
+
+## Part 14 (2026-11-28): step 1 checks of the inner problem against the drops
+(a) Target A (bigbox2 a4R, offset spread 0.005-0.01): linear R20-60 0.027/0.032/0.029/0.035, R30-60 0.023/0.030/0.026/0.030,
+    quadratic in 1/R 0.007/0.026/0.014/0.009, R20-40 0.035/0.036/0.037/0.041 -> A ~ 0.01-0.04; gap to the prediction
+    (0.00 .. -0.015) 0.015-0.05: real at every Lambda, size uncertain by ~2.
+(b) Momentum consistency: drop pressure jump at r = R (rings, x R): mean 0.061, cos4 +0.0033/+0.0041/+0.0055/+0.0060;
+    inner (local curvature (1 + 15 B cos4theta)/R): 0.0634-0.0638, cos4 +0.0015/+0.0034/+0.0063/+0.0085. Agree to ~0.002.
+(c) Two-sided matching: m1 from the liquid-side pressure -0.0086/-0.0090/-0.0094/-0.0091, from the vapour side
+    -0.0088/-0.0102/-0.0113/-0.0132: the "half of m1" is robust to the pressure weighting.
+(d) O(1) slip (`theory/slip_check.py`, `data/closure/slip_check_*.json`): inner (zero-shear flat states) vs drop
+    (sin 4theta, R -> inf; the drop's vapour u_t is linear in 1/R from R 20 to 60, so the extrapolation is firm):
+    Lambda 1/4: inner -0.0095/-0.0195/-0.0214/-0.0170/-0.0091 at 5/13/21/29/37 deg (mode-4 ~ -0.0216) vs drop
+    -0.0176 sin 4theta; Lambda 0.35: inner mode-4 ~ -0.0235 vs -0.0165. Excess up to 2x near the axis (5 deg), agreement
+    at 29-37 deg. Only O(1) mismatch found; it sits on the axis side, where the drop's interface is terraced and an
+    axis interface has no intrinsic slip by symmetry -> points to the band regions (step 2).

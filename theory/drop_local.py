@@ -88,6 +88,7 @@ if __name__ == "__main__":
         m1 = (m40 - m60) / (1 / R4 - 1 / R6)
         m0 = (R6 * m60 - R4 * m40) / (R6 - R4)
         pv1 = ext1("p_v")
+        pl1 = ext1("p_l")
         S = json.load(open(ROOT / f"data/closure/curved_{L_}.json"))
         rows = [x for x in S["rows"] if abs(x["laplace_static"] / 0.0635 - 1) < 0.08]
         th = np.array([x["theta"] for x in rows])
@@ -102,7 +103,8 @@ if __name__ == "__main__":
         pred_s = demean(q * K * (demean(pv1) - pi_s) / cl2)
         pred_pv_only = demean(q * K * demean(pv1) / cl2)
         r = dict(Lambda=L_, theta_deg=np.degrees(FT).tolist(), m1=demean(m1).tolist(), m0=m0.tolist(),
-                 m0_pred=(q * Jhat).tolist(), pv1=demean(pv1).tolist(), pi_flux=pi_f.tolist(), K=K.tolist(),
+                 m0_pred=(q * Jhat).tolist(), pv1=demean(pv1).tolist(), pl1=demean(pl1).tolist(), pv1_raw=pv1.tolist(), pl1_raw=pl1.tolist(),
+                 m1_raw=m1.tolist(), pi_flux=pi_f.tolist(), K=K.tolist(),
                  m1_pred_flux=pred_f.tolist(), m1_pred_static=pred_s.tolist(), m1_pred_pv_only=pred_pv_only.tolist(),
                  m1_amp4=amp4(m1), m1_pred_amp4=amp4(pred_f), m0_amp4=amp4(m0), m_l_minus_m_v_R=(ext1("m_l") - ext1("m_v")).tolist())
         res.append(r)
