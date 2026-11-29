@@ -66,6 +66,59 @@ class Curved:
         sel = (fs.z > z1 - 16) & (fs.z < z1 - 10)
         return r[sel].mean()
 
+    def member2(self, theta, rho_target=None, Jn0=0.0, Ul=0.0):
+        """Zero-shear member: liquid velocity next to interface 1 = Ul (tangential), liquid plateau = rho_target
+        (or through-flux Jn0). Targets reached by linear interpolation in (Jn, Jt)."""
+        fs = cflat.CFanSlab2(theta, L=self.L, h=self.h, lam=self.lam, q=self.q, stencil=self.stencil)
+        r_s, J_s, e = fs.solve_static()
+        c1 = fs.right_interface(r_s)
+        fs.pin = (c1, r_s[c1])
+        fs.ws = fs.slope_weights(c1 * fs.h)
+        mass = r_s.sum()
+
+        def obs(r, J):
+            z1 = self.ze1(fs, r)
+            sel = (fs.z > z1 - 16) & (fs.z < z1 - 10)
+            return r[sel].mean(), (fs.th @ (self.q * J[:, sel] / r[sel])).mean()
+
+        base = fs.solve2(r_s, J_s, 0.0, 0.0, mass, Jn0 if rho_target is None else 0.0, 0.0)
+        o0 = obs(base[0], base[1])
+        if rho_target is None:
+            pts = {"t": fs.solve2(base[0], base[1], base[2], base[3], mass, Jn0, 1e-2)}
+            ot = obs(pts["t"][0], pts["t"][1])
+            Jt = 1e-2 * (Ul - o0[1]) / (ot[1] - o0[1])
+            r, J, A, B, err = fs.solve2(base[0], base[1], base[2], base[3], mass, Jn0, Jt)
+        else:
+            sn = fs.solve2(base[0], base[1], base[2], base[3], mass, 1e-3, 0.0)
+            st = fs.solve2(base[0], base[1], base[2], base[3], mass, 0.0, 1e-2)
+            on, ot = obs(sn[0], sn[1]), obs(st[0], st[1])
+            Mx = np.array([[(on[0] - o0[0]) / 1e-3, (ot[0] - o0[0]) / 1e-2], [(on[1] - o0[1]) / 1e-3, (ot[1] - o0[1]) / 1e-2]])
+            Jn, Jt = np.linalg.solve(Mx, [rho_target - o0[0], Ul - o0[1]])
+            r, J, A, B, err = fs.solve2(base[0], base[1], base[2], base[3], mass, Jn, Jt)
+        return fs, r, J, err
+
+    def family2(self, Jn0, Ufun):
+        """Zero-shear family carrying the drop's liquid tangential velocity Ufun(theta)."""
+        th0 = self.theta
+        fs0, r0, J0, e0 = self.member2(th0, Jn0=Jn0, Ul=Ufun(th0))
+        rl0 = self.plateau_l(fs0, r0)
+        z0 = self.ze1(fs0, r0)
+        out = {}
+        for sgn in (+1, -1):
+            fs, r, J, e = self.member2(th0 + sgn * self.dth, rho_target=rl0, Ul=Ufun(th0 + sgn * self.dth))
+            d = z0 - self.ze1(fs, r)
+            m = np.exp(1j * fs.kk * (-d))
+            sh = lambda f: np.fft.ifft(np.fft.fft(f) * m).real  # noqa: E731
+            F = fs.force(r)
+            out[sgn] = dict(r=sh(r), J=np.array([sh(J[0]), sh(J[1])]), F=np.array([sh(F[0]), sh(F[1])]), err=e)
+        self.fs, self.r0, self.J0, self.z0 = fs0, r0, J0, z0
+        self.F0 = fs0.force(r0)
+        self.dr = (out[1]["r"] - out[-1]["r"]) / (2 * self.dth)
+        self.dJ = (out[1]["J"] - out[-1]["J"]) / (2 * self.dth)
+        self.dF = (out[1]["F"] - out[-1]["F"]) / (2 * self.dth)
+        self.family_err = max(e0, out[1]["err"], out[-1]["err"])
+        return self
+
     def family(self, Jn0):
         th0 = self.theta
         fs0, r0, J0, e0 = self.member(th0, Jn0=Jn0)

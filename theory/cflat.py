@@ -154,3 +154,42 @@ if __name__ == "__main__":
         rr = [x for x in ref if x["normal"] == list(nrm) and abs(x["Lambda"] - lam) < 1e-3]
         rs = f"rational rho* {rr[0]['rho_star']:.7f} K {rr[0]['K']:+.4f}" if rr else ""
         print(f"{nrm} theta {np.degrees(th):5.2f}: continuous rho* {o['rho_star']:.7f} K {o['K']:+.4f} err {o['err']:.0e} | {rs}", flush=True)
+
+
+class CFanSlab2(CFanSlab):
+    """CFanSlab with a second, tangential fan pair B (phi_l - phi_v) t, chosen so that the tangential stress
+    vanishes in the half slab holding interface 1 (zero vapour u_t slope 10-18 lu outside it). The intrinsic
+    slip then appears as uniform velocities on each side of interface 1, as on a drop."""
+
+    def __init__(self, theta, **kw):
+        super().__init__(theta, **kw)
+        self.B = 0.0
+        self.Jt = 0.0
+
+    def force(self, r):
+        return super().force(r) + self.B * self.phi[None, :] * self.th[:, None]
+
+    def slope_weights(self, z1, d0=10.0, d1=18.0):
+        dz = ((self.z - z1) + self.L / 2) % self.L - self.L / 2
+        sel = (dz > d0) & (dz < d1)
+        X = np.c_[np.ones(sel.sum()), dz[sel]]
+        w = np.zeros(self.n)
+        w[sel] = np.linalg.pinv(X)[1]
+        return w
+
+    def residual2(self, x, mass):
+        n = self.n
+        self.B = x[-1]
+        y = x[:-1]
+        res = self.residual_full(y, mass)
+        J = y[n:3 * n].reshape(2, n)
+        return np.concatenate([res, [self.ws @ (self.th @ J)]])
+
+    def solve2(self, r0, J0, A0, B0, mass, Jn, Jt):
+        self.Jn, self.Jt = Jn, Jt
+        x0 = np.concatenate([r0, J0.ravel(), [A0, B0]])
+        sol = root(self.residual2, x0, args=(mass,), method="hybr", options={"xtol": 1e-14, "maxfev": 400000})
+        x = sol.x
+        err = np.abs(self.residual2(x, mass)).max()
+        self.A, self.B = x[-2], x[-1]
+        return x[: self.n], x[self.n:3 * self.n].reshape(2, self.n), x[-2], x[-1], err

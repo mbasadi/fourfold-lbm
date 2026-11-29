@@ -587,3 +587,24 @@ parts from R 40/60 (R 30/40 as a check).
    near-interface structure of the O(1) tangential (slip) flow, which the periodic slab replaces by a Couette flow.
 Next: an inner problem whose O(1) state carries the drop's tangential flow (zero-shear slip state, bulk velocities
 uniform on each side), matched to the outer Stokes solution, predicting A directly rather than m1.
+
+## Part 12 (2026-11-28): inner problem with the drop's tangential state
+`theory/cflat.py` CFanSlab2: second (tangential) fan pair chosen so the tangential stress vanishes in the half slab
+holding interface 1 -> uniform velocities on each side (intrinsic slip, no Couette); `theory/curved.py` member2 /
+family2: members carry the drop's liquid velocity U_l(theta) = u_t,l sin 4theta and the drop's 1/R liquid shear;
+`theory/curved_scan2.py` -> `data/closure/curved2_*.json`; `scripts/curved2_summary.py`.
+Check at 13 deg: liquid u_t = -0.0016 (= drop), vapour -0.0206, uniform; surface-current split of the 1/R flux
+(dJ_l - dJ_v = 0.037 per kappa, reduced) of the order of the drop's m_l - m_v.
+The liquid density Gamma now carries the liquid viscous normal stress of the U_l(theta) flow, to which the
+interface does not respond (part 10), so the liquid-density form is invalid; vapour-pressure form
+m1 = q [K (p_v1 - pi)]_4 / c_l^2 (p_v1 from the drops, pi = zero-flux vapour pressure of this inner problem):
+   Lambda  m1 pred  Stokes m1   (slab inner problem gave ~ +0.003..+0.006)
+   0.125   -0.0088  -0.0160
+   0.1667  -0.0058  -0.0196
+   0.25    -0.0113  -0.0231
+   0.35    -0.0132  -0.0291
+Right sign, 30-55 % of the magnitude, roughly the right trend (1/6 off-trend). With the old layer moment
+(slab convention) A = +0.000, -0.016, -0.012, -0.015 vs +0.030..+0.037: not yet predicted.
+Open: (1) layer moment Z in the same (zero-shear, drop-tangential) convention -- needs the population-based
+stress for continuous-orientation states; (2) the remaining half of m1; (3) the vapour-pressure form of the
+1/R kinetic relation is supported by the U' test (part 10) but not derived.
