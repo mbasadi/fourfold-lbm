@@ -749,3 +749,12 @@ normal-stress jump (c_l^2 Gamma4 - pi4 = 0.0060 inner vs R(P4_l - P4_v) = 0.0069
    Prediction for big drops (R 120-240): a4R - BR within ~0.006 of zero (-0.006..-0.007, -0.006, -0.002..-0.003,
    +0.005..+0.006). This is the test for the deferred AWS big-drop runs.
 Manuscript open question (ii) updated accordingly (the "static offset" sentence removed).
+
+## Part 21 (2026-11-29): manuscript brought up to date (15 pp.)
+Sec. VII: new subsections "The flux at order 1/R" (curved inner problem, eq. curvop; drop's order-one state; isotropic
+non-thermodynamic response; local Laplace sigma_b + dQ_b; tangential sector ruled out; outer liquid pressure eq. pliq;
+kinetic relation eq. m1; feedback eq. m1fb; Table III) and "Convergence in 1/R" (eq. mR; three finite-R comparisons;
+A ~ 0.03 effective, A_inf -0.008..+0.004; big-drop prediction; fitted B lowered by 3.5-3.9e-4 -> zero 0.20 -> 0.22).
+Appendix D: liquid pressure and liquid-only identity. New Appendix F: curved inner problem (continuous orientations,
+zero-shear family, first-order expansion, matching, checks, pressure weighting, layer moment). Abstract, intro,
+Sec. IV, Table II caption, discussion, open question (ii), conclusions updated.
