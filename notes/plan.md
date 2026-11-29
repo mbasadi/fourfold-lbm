@@ -670,3 +670,20 @@ Leads: (i) the O(1/R) slip -- either the drop's layer slips more than the inner 
 vapour data are biased by inertia; test by solving the outer vapour flow with inertia (Oseen, mode coupling with the
 O(1) slip flow) and re-extracting t_v; (ii) whether the O(1/R) slip feeds the flux (inner with an imposed vapour
 velocity jump).
+
+## Part 17 (2026-11-29): the large 1/R vapour slip is a Stokes-fit artifact; liquid-side discrepancy remains
+`theory/slip_rings.py`: tangential velocities on rings 3-8 and 5-12 lu from the interface, sin 4theta amplitude,
+linear extrapolation to r = R (no Stokes model), R 20-60, 4 offsets:
+   Lambda 1/4: slip = -0.024 - 0.14/R (3-8), -0.027 + 0.11/R (5-12); Stokes fits -0.018 - 0.74/R
+   Lambda 0.35: slip = -0.021 - 0.26/R (3-8), -0.029 + 0.03/R (5-12); Stokes fits -0.017 - 0.97/R
+The vapour slip is ~ -0.025..-0.029 at every R; the large 1/R part (and the low O(1) value) come from fitting a
+non-Stokes vapour (inertia, part 16) with Stokes shapes. Inner O(1) slip (-0.022..-0.024) = 85-100 % of the rings.
+Consequences: Stokes-based vapour quantities (t_v, m_v, hence the Stokes "average m1" target -0.016..-0.029) are
+unreliable; the liquid side (inertia negligible) is reliable: measured m1_l = -0.017, -0.016, -0.016 (Lambda 1/8,
+1/4, 0.35). Inner prediction of the liquid side (average + surface split): -0.008/-0.003/-0.002 (vapour form),
+-0.007/-0.001/+0.002 (liquid form): a real discrepancy of 0.009-0.018, growing with Lambda.
+Also: the A identity A = -nu m1/sigma - Z4/sigma used the two-phase Stokes outer relations; with a non-Stokes vapour
+it should be rewritten with the liquid's Stokes stresses and the vapour's actual stresses:
+   a4 = [4R(S_rr,v - S_rr,l) - R(S_rt,v - S_rt,l)]_4/(60 sigma) - Z4/(sigma R)  (fixed-circle layer conditions).
+Next: rederive A with liquid-only Stokes + direct vapour stresses, re-test it on the drops, and recompute the
+prediction from the inner problem's liquid-side data and vapour stresses.
