@@ -687,3 +687,25 @@ it should be rewritten with the liquid's Stokes stresses and the vapour's actual
    a4 = [4R(S_rr,v - S_rr,l) - R(S_rt,v - S_rt,l)]_4/(60 sigma) - Z4/(sigma R)  (fixed-circle layer conditions).
 Next: rederive A with liquid-only Stokes + direct vapour stresses, re-test it on the drops, and recompute the
 prediction from the inner problem's liquid-side data and vapour stresses.
+
+## Part 18 (2026-11-29): part 17 corrected -- vapour Stokes fits are reliable; tangential sector ruled out
+1. Liquid-only identity (`theory/liquid_identity.py`, sympy): Stokes liquid + fixed-circle layer conditions give
+   a4 = (4 N_v - S_v)/(60 sigma) - nu m_l/(2 sigma) - Z4/(sigma R), N_v = R Sigma_rr,v (cos4), S_v = R Sigma_rt,v (sin4);
+   T4 cancels again.
+2. `theory/vapour_direct.py`: full vapour momentum flux (EOS p, viscous, -rho u u) on rings. Outside 6 lu it agrees with
+   the Stokes-fit stresses to ~3e-5 (R 20 and 60, Lambda 1/4); Stokes fits reproduce u_r and u_t from 4 to 30 lu to
+   0.5 %. Inside ~5 lu the interface tail dominates (EOS pressure off by 20 % at 5 lu even in the liquid), so ring
+   extrapolations to r = R are window-dependent (identity values scatter by ~1e-3 in a4) -- not usable.
+   The Stokes-both identity reproduces a4 at every R (0.00156/0.00117/0.00104/0.00086 vs 0.00180/0.00120/0.00100/0.00078).
+3. So part 17 was wrong: the large 1/R vapour slip is NOT a fit artifact; the linear ring extrapolations of part 17 were
+   biased by the curvature of the outer field (scale R/4; e.g. R du_t/dr in the vapour = 0.131 + 4.2/R, Lambda 1/4).
+4. Inner problem with outer matching on both sides (`curved.py`: options ut_l_target, shear_slope_v):
+   Lambda 1/4, theta 21 deg, liquid u_t1 matched to the drop (-0.004): vapour slip u_t1,v = -0.29 (inner shear 0.092),
+   -0.44 (imposed drop shear 0.131), -0.70 (0.20 = R 60 value), -1.22 (0.34 = R 20 value) -> drop: -0.74 (1/R fit).
+   The vapour 1/R slip is a slip length (~3.4-3.6 lu) times the vapour shear. Gamma, dJ_l, dJ_v change by < 1e-4
+   under all of these (translation mode: Gamma 0.5089 -> 0.5078).
+5. Quadratic 1/R fits of the side fluxes: average m1 = -0.013, -0.021, -0.023 (Lambda 1/8, 1/4, 0.35) vs linear
+   -0.016, -0.023, -0.029; liquid side stable (-0.013..-0.018). Gap to the inner prediction (-0.009..-0.013) remains.
+Conclusion: tangential sector (slip, shear, translation, vapour inertia) ruled out as the source of the missing m1.
+Remaining candidates are in the normal sector: the curvature response Gamma (rho_l shift at the interface) and the
+kinetic/pressure weighting (which bulk pressure drives J at O(1/R): liquid -0.15 tau_l vs vapour -0.84 tau_v).

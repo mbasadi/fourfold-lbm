@@ -276,8 +276,18 @@ class Curved:
         # constraints: fixed mass, zero mean momentum change, pin the interface (equimolar) position
         rows, rhs = [], []
         c = np.zeros(M.shape[1]); c[:n] = 1; rows.append(c); rhs.append(0.0)
-        for comp in range(2):
-            c = np.zeros(M.shape[1]); c[n + comp * n:2 * n + comp * n] = 1; rows.append(c); rhs.append(0.0)
+        if getattr(self, "ut_l_target", None) is None:
+            for comp in range(2):
+                c = np.zeros(M.shape[1]); c[n + comp * n:2 * n + comp * n] = 1; rows.append(c); rhs.append(0.0)
+        else:  # zero mean normal momentum; liquid tangential velocity at the interface (extrapolated) imposed
+            c = np.zeros(M.shape[1])
+            for comp in range(2):
+                c[n + comp * n:2 * n + comp * n] = fs.nh[comp]
+            rows.append(c); rhs.append(0.0)
+            c = np.zeros(M.shape[1]); w0 = self.extrap_weights(-1, which=0); rl_ = self.plateau_l(fs, self.r0)
+            for comp in range(2):
+                c[n + comp * n:2 * n + comp * n] = fs.th[comp] * w0 * self.q / rl_
+            rows.append(c); rhs.append(self.ut_l_target)
         # equimolar position fixed: sum of r1 over the half slab containing interface 1 = 0
         c = np.zeros(M.shape[1]); i0 = int(self.L / 2 / self.h); c[i0:n] = 1; rows.append(c); rhs.append(0.0)
         # zero mean flux through interface 1 (average of the liquid- and vapour-side extrapolations)
@@ -295,6 +305,15 @@ class Curved:
             for comp in range(2):
                 c[n + comp * n:2 * n + comp * n] = fs.th[comp] * ws * self.q / rl
             rows.append(c); rhs.append(self.shear_slope_l)
+        # imposed tangential shear on the vapour side (outer matching): slope of u_t1 = q (t.J1)/rho_v
+        if getattr(self, "shear_slope_v", None) is not None:
+            c = np.zeros(M.shape[1])
+            ws = self.extrap_weights(+1, which=1)
+            zz = ((fs.z - self.z0) + self.L / 2) % self.L - self.L / 2
+            rv_ = self.r0[np.argmin(np.abs(zz - 14))]
+            for comp in range(2):
+                c[n + comp * n:2 * n + comp * n] = fs.th[comp] * ws * self.q / rv_
+            rows.append(c); rhs.append(self.shear_slope_v)
         Mfull = np.vstack([M, np.array(rows)])
         b = np.concatenate([-C, rhs])
         sol, *_ = np.linalg.lstsq(Mfull, b, rcond=None)
