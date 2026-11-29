@@ -608,3 +608,21 @@ Right sign, 30-55 % of the magnitude, roughly the right trend (1/6 off-trend). W
 Open: (1) layer moment Z in the same (zero-shear, drop-tangential) convention -- needs the population-based
 stress for continuous-orientation states; (2) the remaining half of m1; (3) the vapour-pressure form of the
 1/R kinetic relation is supported by the U' test (part 10) but not derived.
+
+## Part 13 (2026-11-28): checks of the drop-tangential inner problem; consistent layer moment
+1a Convergence (`theory/check_conv2.py`): Gamma, pi, Laplace, dJ change < 0.1 % with L 128->160, window 22->28,
+   dtheta 2e-3->5e-3 (Lambda 1/6 at 17 deg, 1/4 at 13 deg). The Lambda = 1/6 outlier was a missing input (no
+   drop vapour-pressure profile for 1/6 in drop_local.json); fixed: m1 = -0.0088, -0.0102, -0.0113, -0.0132
+   vs Stokes -0.0160, -0.0196, -0.0231, -0.0291 (ratio 0.55, 0.52, 0.49, 0.45).
+1b Pressure weighting (`theory/check_weight.py`): bulk mass sources reaching the interface (viscous normal stress on
+   one side only, tau = 0.00067): liquid side -> zero-flux vapour EOS pressure -0.15 tau_l; vapour side -> -0.84 tau_v
+   (sources stopping 3 lu short give different numbers). Not a universal law: the vapour-pressure form is a consistent
+   matching only with the drop's near-interface flows inside the inner problem (family2 has them); residual
+   uncertainty in m1 from the vapour viscous stress (~0.0013) about +-0.004.
+2 Layer moment of continuous-orientation states (`theory/cmoment.py`: populations with real shifts, link-spread
+   stress by box convolution): sigma and M agree with the lattice-orientation values to 0.1 % ((2,1): M -0.08099 vs
+   -0.08089). `theory/cmoment_scan.py` -> `data/closure/cmoment_*.json`: drop-like states (zero shear, U_l, J):
+   A_layer = -0.025, -0.033, -0.044, -0.053 (earlier -0.025, -0.032, -0.044, -0.052): the layer part is robust.
+   A = -nu m1/sigma - Z4/sigma in one convention: -0.000, -0.004, -0.012, -0.015 vs measured +0.030, +0.033,
+   +0.031, +0.037. The whole gap is the missing ~half of m1: needed m1 = -0.019, -0.023, -0.027, -0.032 (predicted
+   -0.009 .. -0.013), the missing part -0.010 .. -0.019 growing with Lambda.

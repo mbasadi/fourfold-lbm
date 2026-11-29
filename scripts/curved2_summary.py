@@ -42,6 +42,15 @@ for f in sorted(glob.glob(str(ROOT / "data/closure/curved2_0.*.json"))):
     fpv = Kg * (pv - pig); fpv = fpv - np.trapezoid(fpv, g) / np.trapezoid(Kg, g) * Kg
     m1_pv = q * 2 * np.trapezoid(fpv * np.cos(4 * g), g) / (np.pi / 4) / cl2
     A_pred = -NU * m1_pv / SIG - Z[L4] / SIG
+    cm = ROOT / f"data/closure/cmoment_{lam}.json"
+    if cm.exists():
+        CM = json.load(open(cm))["rows"]
+        thm = np.array([x["theta"] for x in CM])
+        Z4c = amp4(thm, np.array([x["M"] for x in CM]))
+        Z4s = amp4(thm, np.array([x["M_static"] for x in CM]))
+        A_pred = -NU * m1_pv / SIG - Z4c / SIG
+        print(f"   layer moment (continuous states): drop-like Z4 {Z4c:+.5f} (A_layer {-Z4c / SIG:+.4f}), static Z4 {Z4s:+.5f}, "
+              f"earlier lattice-orientation value {Z[L4]:+.5f}")
     b = big.get(L4); A_meas = b["A_lin"] if b and "A_lin" in b else None
     r = dict(Lambda=lam, m1_vapour_form=m1_pv, rho_l1=rl1, m1=m1, m1_l=m1_l, m1_v=m1_v, A_flux=-NU * m1 / SIG, A_layer=-Z[L4] / SIG, A_pred=A_pred,
              stokes_m1_l=st[L4]["m1_l"] if L4 in st else None, stokes_m1_v=st[L4]["m1_v"] if L4 in st else None, A_meas=A_meas)
