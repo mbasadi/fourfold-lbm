@@ -812,3 +812,9 @@ Sec. VII F: order-one liquid velocity as a Marangoni flow of flowing-state tensi
 Table III; Sec. VII G: fourth comparison (fit with the predicted structure: m4 on the closure to 0.1-0.8e-4, m1_Gamma
 82-95 %, zero 0.199 vs 0.201); A_inf ranges; Appendix D: order-one tangential flow conditions; discussion (zero of B
 explained by slow convergence), open questions (i)-(ii) rewritten; conclusions. Bubbles kept in the notes only.
+
+## Part 25 (2026-11-29): bubble set on AWS
+Launched 19:35 UTC: spot c7a.16xlarge us-east-1b (~$0.86/h), i-0d553e0e553ca2b42, `cloud/bootstrap_bubbles.sh` +
+`cloud/bubbles_jobs.sh` (same set as bigbox2: Lambda 0.125/0.1667/0.25/0.35, R 20/30/40/60, box 8R, four initial radii,
+densities swapped). Results to s3://torus-lbm-778812951108-use1/fourfold-lbm/bubbles/out/, DONE marker; resumable
+(pulls finished outputs first); self-terminates, hard limit 9 h. Expected ~4 h, ~$4.
