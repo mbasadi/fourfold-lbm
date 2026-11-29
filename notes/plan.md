@@ -806,3 +806,9 @@ form, bubble family): -0.0024/+0.0029 (1/4) and -0.016/-0.026 (1/8) vs measured 
 Two radii this small (alpha_b/R ~ 0.2) cannot separate m4 from m1 (two-point m4 slopes -1.8e-4 and -1.2e-3 vs +-3..6e-4).
 Open: the near-interface liquid flow enters Gamma strongly and the exterior case is not reproduced; needs larger bubbles
 (R 40-60) or the inner problem with the bubble's outer gradients imposed (normal-flux slope, shear).
+
+## Part 24 (2026-11-29): items 1 and 4 added to the manuscript
+Sec. VII F: order-one liquid velocity as a Marangoni flow of flowing-state tension (V0 83-90 %), A_inf^closed column in
+Table III; Sec. VII G: fourth comparison (fit with the predicted structure: m4 on the closure to 0.1-0.8e-4, m1_Gamma
+82-95 %, zero 0.199 vs 0.201); A_inf ranges; Appendix D: order-one tangential flow conditions; discussion (zero of B
+explained by slow convergence), open questions (i)-(ii) rewritten; conclusions. Bubbles kept in the notes only.
