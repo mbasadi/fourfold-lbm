@@ -758,3 +758,51 @@ A ~ 0.03 effective, A_inf -0.008..+0.004; big-drop prediction; fitted B lowered 
 Appendix D: liquid pressure and liquid-only identity. New Appendix F: curved inner problem (continuous orientations,
 zero-shear family, first-order expansion, matching, checks, pressure weighting, layer moment). Abstract, intro,
 Sec. IV, Table II caption, discussion, open question (ii), conclusions updated.
+
+## Part 22 (2026-11-29): items 1 and 4 of the plan (no AWS)
+**Item 1, structured re-fit** (`scripts/structured_fit.py`, `data/closure/structured_fit.json`). With alpha computed,
+z = m - alpha m_l/R - alpha rho_l V(R)/R = m4 + m1_Gamma/R (two free parameters, like the plain linear fit; residuals
+similar, 0.8-1.6e-5 vs 0.6-2.4e-5, so the data alone cannot discriminate). Fitted parameters vs independent predictions:
+   Lambda  m4 fit (closure)        m1_Gamma fit (inner)    | plain linear m4
+   1/8     4.85e-4 (5.60e-4)       +0.0055 (+0.0058)       | 6.31e-4
+   1/6     1.87e-4 (2.12e-4)       +0.0073 (+0.0089)       | 3.23e-4
+   1/4    -2.96e-4 (-3.07e-4)      +0.0118 (+0.0126)       | -1.75e-4
+   0.35   -6.59e-4 (-7.42e-4)      +0.0133 (+0.0143)       | -5.36e-4
+m4 within 0.1-0.8e-4 of the closure (plain linear fit 0.7-2.1e-4 off); zero of m4 0.199 (closure 0.201; linear fit 0.218).
+B structured -13.7/-5.3/+8.4/+18.6e-4 vs closure -15.8/-6.0/+8.7/+20.9e-4. A_inf from the structured fit (drop V0):
+-0.006, -0.003, -0.002, +0.005.
+**Item 4, order-one liquid velocity** (`theory/o1_outer.py`, `data/closure/o1_outer.json`, slip_check_0.1667 added).
+Outer Stokes in both phases with only flat-state inputs: u_r = m4/rho (closure), u_t,v - u_t,l = s4 (zero-shear slip),
+R[S_rt] = 4 T4 (T4 = cos4 amplitude of the tension of drop-like flowing states, cmoment sigma):
+   Lambda  T4 (drop-implied)    V_l pred (drop)       V_v pred (drop)      R S_l, R S_v pred (drop)
+   1/8     0.00097 (0.00110)    -0.00101 (-0.00122)   -0.0167 (-0.0162)    -0.0028 (-0.0034), +0.0011 (+0.0010)
+   1/6     0.00132 (0.00144)    -0.00132 (-0.00156)   -0.0195 (-0.0180)    -0.0039 (-0.0046), +0.0014 (+0.0012)
+   1/4     0.00181 (0.00190)    -0.00177 (-0.00202)   -0.0229 (-0.0196)    -0.0054 (-0.0061), +0.0018 (+0.0015)
+   0.35    0.00221 (0.00222)    -0.00215 (-0.00240)   -0.0251 (-0.0189)    -0.0067 (-0.0074), +0.0022 (+0.0015)
+The order-one tangential flow is a Marangoni flow of the flowing-state tension anisotropy (static T4 gives the wrong
+Lambda trend). Liquid velocity predicted to 83-90 %. Fully closed A_inf (`scripts/closed_A.py`): -0.016, -0.016, -0.013,
+-0.005 (with drop V0: -0.008, -0.008, -0.004, +0.004); sensitivity dA/dV0 = alpha rho_l nu/sigma ~ 35.
+
+## Part 23 (2026-11-29): item 2, bubbles (local runs, no AWS)
+Theory (`theory/bubble_identity.py`): a4 = -nu m/sigma - Z4/(sigma R) holds for any interior/exterior pair (tangential
+velocities cancel); exterior Stokes pressure R p4 = 6 mu (U - V) (interior -10 mu (U + V)); exterior R S_rr = -2 mu (4U + V).
+Lattice inversion maps the flat state of normal n to -n with u -> -u: for bubbles m4_b = -m4_d (B flips), slip flips,
+Z flips (layer term +0.025..+0.053). Inner problem: exact inversion check passes (`/tmp/bubinner.py`: identical outputs),
+but the bubble's family must carry its own liquid velocity; Gamma_4 then changes sign: -0.048 (Lambda 1/4, V_b -0.0021)
+vs +0.024 for the drop family (`theory/curved_scan_bubble.py`, `data/closure/curved_bubble_*.json`). The divergence of
+the liquid tangential flow enters Gamma through the viscous normal stress (~ -9 per unit U4 in the Gamma part of m1);
+for drops it nearly cancels against the outer-pressure drive (net dm1/dV ~ +3), for bubbles likewise (~ +2).
+Runs (`solver/sc2d` with swapped densities; boxes 160/210; R0 20/30, two initial radii 0.5 apart; Lambda 1/4, 1/8;
+converged by 1e5 steps; `scripts/bubble_summary.py`, `data/closure/bubble_summary.json`):
+   Lambda  R     a4R      R m      slip     R p4,l (6mu(U-V))   a4R + nu R m/sigma (pred layer)
+   1/4     17.6  +0.0172  +0.0109  +0.017   +0.0055 (1 %)       +0.048 (+0.044)
+   1/4     28.6  +0.0207  +0.0089  +0.020   +0.0060             +0.046
+   1/8     17.4  +0.0425  -0.0012  +0.013   +0.0038             +0.039 (+0.025)
+   1/8     28.4  +0.0707  -0.0147  +0.017   +0.0030             +0.029
+Confirmed: identity with the sign-flipped layer term (Lambda 1/4 to 5-9 %, 1/8 converging), exterior pressure law,
+slip reversal (drops -0.018). a4R slope between the radii: bubbles +2.6e-3 (1/8), +3e-4 (1/4) vs drops -2.2e-3, ~0: the
+size-independent part flips at Lambda 1/8; at 1/4 both are near zero. Not confirmed: the 1/R flux. Predicted R m (pressure
+form, bubble family): -0.0024/+0.0029 (1/4) and -0.016/-0.026 (1/8) vs measured +0.011/+0.009 and -0.001/-0.015.
+Two radii this small (alpha_b/R ~ 0.2) cannot separate m4 from m1 (two-point m4 slopes -1.8e-4 and -1.2e-3 vs +-3..6e-4).
+Open: the near-interface liquid flow enters Gamma strongly and the exterior case is not reproduced; needs larger bubbles
+(R 40-60) or the inner problem with the bubble's outer gradients imposed (normal-flux slope, shear).
