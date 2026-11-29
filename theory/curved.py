@@ -334,10 +334,12 @@ class Curved:
         cv2 = dpdrho(rvap)
         jt = fs.th @ J1
         utl_s = self.extrap(jt, -1)[1] * self.q / self.plateau_l(fs, self.r0)
+        self.ut1_l0 = self.extrap(jt, -1)[0] * self.q / self.plateau_l(fs, self.r0)
         zz = ((fs.z - self.z0) + self.L / 2) % self.L - self.L / 2
         rv0 = self.r0[np.argmin(np.abs(zz - 14))]
         utv_s = self.extrap(jt, +1)[1] * self.q / rv0
-        return dict(theta=self.theta, ut_slope_l=utl_s, ut_slope_v=utv_s, rho_v0=rv0, d_rho_l=dl, d_rho_v=dv, slope_l=sl, slope_v=sv, dJn_l=jl, dJn_v=jv,
+        self.ut1_v0 = self.extrap(jt, +1)[0] * self.q / rv0
+        return dict(theta=self.theta, ut1_l0=self.ut1_l0, ut1_v0=self.ut1_v0, ut_slope_l=utl_s, ut_slope_v=utv_s, rho_v0=rv0, d_rho_l=dl, d_rho_v=dv, slope_l=sl, slope_v=sv, dJn_l=jl, dJn_v=jv,
                     dJn_slope_l=gl, dJn_slope_v=gv, laplace=cl2 * dl - cv2 * dv, dp_v=cv2 * dv,
                     lin_resid=self.lin_resid, family_err=self.family_err, amps=self.amps.tolist())
 

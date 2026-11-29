@@ -653,3 +653,20 @@ inner: slip at every scanned angle (`theory/slip_check.py`), side-flux predictio
 With the target A itself uncertain (0.01-0.04, part 14), the gap may be 0.007-0.05: the decisive next measurement is
 A (and m1) from larger drops (R 120-240) at Lambda 1/4 and 0.35; and the stencil-6 large drops (step 3) to test
 whether the missing piece scales with the lattice anisotropy. Both need AWS.
+
+## Part 16 (2026-11-28): theory side -- what the missing half of m1 tracks, and three tests
+Missing m1 (needed - predicted) = -0.010/-0.013/-0.016/-0.019 tracks the drop's O(1) liquid tangential velocity
+(ratio 8.3/8.1/8.0/7.9) and the drop's 1/R vapour slip, u_t,v 1/R part = -0.34/-0.50/-0.74/-0.98 (~2.8 Lambda).
+T1 (`theory/scan_U.py`, `data/closure/curved2U_0.25_*.json`): inner m1 vs U_l scale 0/1/2 = -0.0107/-0.0113/-0.0119:
+   dm1/dU4 ~ 0.3, not 8 -> the inner problem does not contain a U_l -> flux mechanism; correlation not reproduced.
+T2 (O(1/R) tangential state, `curved.py` now reports ut1_l0, ut1_v0): inner O(kappa) slip at 21 deg -0.34 (Lambda 1/4),
+   -0.12 (0.35) vs drop 1/R slip -0.74, -0.97: too small and opposite trend. Clearest O(1/R) mismatch of the inner state.
+T3 vapour inertia (`theory/inertia_check.py`, Lambda 1/4, annuli 5-15 lu): liquid inertia negligible (1e-8 vs 1e-5);
+   vapour fourfold inertia ~6e-8, R-independent, vs viscous/pressure forces 1.6e-6 (R 20), 1e-7..5e-7 (R 40-60):
+   10-45 % at large R (Re_v = U_v R / nu ~ 0.12 R). The Stokes description of the vapour (used for t_v, m_v fits and
+   in the A identity) is approximate at R >= 40; effect on a4 likely a few % of B, but vapour-side extrapolations
+   (t_v, its 1/R part, m_v) can be biased in a way that grows with R.
+Leads: (i) the O(1/R) slip -- either the drop's layer slips more than the inner layer at O(1/R), or the drop's
+vapour data are biased by inertia; test by solving the outer vapour flow with inertia (Oseen, mode coupling with the
+O(1) slip flow) and re-extracting t_v; (ii) whether the O(1/R) slip feeds the flux (inner with an imposed vapour
+velocity jump).
