@@ -641,3 +641,15 @@ stress for continuous-orientation states; (2) the remaining half of m1; (3) the 
     -0.0176 sin 4theta; Lambda 0.35: inner mode-4 ~ -0.0235 vs -0.0165. Excess up to 2x near the axis (5 deg), agreement
     at 29-37 deg. Only O(1) mismatch found; it sits on the axis side, where the drop's interface is terraced and an
     axis interface has no intrinsic slip by symmetry -> points to the band regions (step 2).
+
+## Part 15 (2026-11-28): step 2 -- angle-by-angle comparison (`scripts/angle_compare.py`, `data/closure/angle_compare.json`)
+Drops (rings, 4 offsets, R 40/60): O(1) tangential velocities per angle (odd fold), side fluxes per angle;
+inner: slip at every scanned angle (`theory/slip_check.py`), side-flux predictions q[K(p_v1 - pi)/c_l^2 + dJ_side].
+ - O(1) slip, angle-resolved: inner = 85-100 % of the drop at all angles (agreement at 2-5 deg and 29-41 deg, inner
+   ~15 % smaller at 9-25 deg). The step-1 "axis-side excess" was an artifact of comparing with a pure sin 4theta fit.
+ - 1/R flux: predicted and measured disagree at 12-33 deg as much as near the bands (average and vapour side).
+ - drop side split is method-dependent (rings vs Stokes even differ in the sign of m_l - m_v): only A is a target.
+=> The missing half of m1 is not confined to the band regions; terraces disfavoured; the missing piece is generic.
+With the target A itself uncertain (0.01-0.04, part 14), the gap may be 0.007-0.05: the decisive next measurement is
+A (and m1) from larger drops (R 120-240) at Lambda 1/4 and 0.35; and the stencil-6 large drops (step 3) to test
+whether the missing piece scales with the lattice anisotropy. Both need AWS.

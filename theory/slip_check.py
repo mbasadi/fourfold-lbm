@@ -7,8 +7,8 @@ S = json.load(open(f"../data/closure/curved_{lam}.json"))
 ot = {round(o["Lambda"], 4): o for o in json.load(open("../data/closure/outer_tangential.json"))}[round(lam, 4)]
 U4 = ot["ut_l_inf"]; slip4 = ot["ut_v_inf"] - ot["ut_l_inf"]
 out = []
-for deg in (5, 13, 21, 29, 37):
-    x = min(S["rows"], key=lambda r: abs(np.degrees(r["theta"]) - deg)); th = x["theta"]
+for x in [r for r in S["rows"] if np.degrees(r["theta"]) < 42]:
+    th = x["theta"]
     cv = curved.Curved(th, lam, q=q)
     fs, r, J, err = cv.member2(th, Jn0=x["Jhat"], Ul=U4 * np.sin(4 * th))
     z1 = cv.ze1(fs, r); u = q * J / r; ut = fs.th @ u; un = fs.nh @ (q * J)

@@ -46,7 +46,7 @@ def drop(path, L):
     p = rho / 3 + G * (1 - np.exp(-rho)) ** 2 / 6
     out = {}
     for side, ds in (("v", np.arange(5.0, 12.01, 1.0)), ("l", -np.arange(5.0, 12.01, 1.0))):
-        J, P = [], []
+        J, P, U = [], [], []
         for d in ds:
             r = R + d
             yy, xx = c[0] + r * np.sin(TH), c[1] + r * np.cos(TH)
@@ -54,10 +54,17 @@ def drop(path, L):
             jy = map_coordinates(rho * uy, [yy, xx], order=3, mode="grid-wrap")
             J.append(fold(jx * np.cos(TH) + jy * np.sin(TH)))
             P.append(fold(map_coordinates(p, [yy, xx], order=3, mode="grid-wrap")))
-        J, P = np.array(J), np.array(P)
+            vx = map_coordinates(ux, [yy, xx], order=3, mode="grid-wrap")
+            vy = map_coordinates(uy, [yy, xx], order=3, mode="grid-wrap")
+            ut_ = -vx * np.sin(TH) + vy * np.cos(TH)
+            # fold the odd (sin 4theta-like) tangential velocity: sign flips under theta -> -theta and pi/2 - theta
+            t = np.mod(TH, np.pi / 2); sgn = np.where(t > np.pi / 4, -1.0, 1.0)
+            U.append(fold(ut_ * sgn))
+        J, P, U = np.array(J), np.array(P), np.array(U)
         X = np.c_[np.ones(len(ds)), ds]
         out["m_" + side] = np.linalg.lstsq(X, J, rcond=None)[0][0]
         out["p_" + side] = np.linalg.lstsq(X, P, rcond=None)[0][0]
+        out["u_" + side] = np.linalg.lstsq(X, U, rcond=None)[0][0]
     out["R"] = R
     return out
 
@@ -104,7 +111,8 @@ if __name__ == "__main__":
         pred_pv_only = demean(q * K * demean(pv1) / cl2)
         r = dict(Lambda=L_, theta_deg=np.degrees(FT).tolist(), m1=demean(m1).tolist(), m0=m0.tolist(),
                  m0_pred=(q * Jhat).tolist(), pv1=demean(pv1).tolist(), pl1=demean(pl1).tolist(), pv1_raw=pv1.tolist(), pl1_raw=pl1.tolist(),
-                 m1_raw=m1.tolist(), pi_flux=pi_f.tolist(), K=K.tolist(),
+                 m1_raw=m1.tolist(), ml1=ext1("m_l").tolist(), mv1=ext1("m_v").tolist(),
+                 ul0=ext0("u_l").tolist(), uv0=ext0("u_v").tolist(), pi_flux=pi_f.tolist(), K=K.tolist(),
                  m1_pred_flux=pred_f.tolist(), m1_pred_static=pred_s.tolist(), m1_pred_pv_only=pred_pv_only.tolist(),
                  m1_amp4=amp4(m1), m1_pred_amp4=amp4(pred_f), m0_amp4=amp4(m0), m_l_minus_m_v_R=(ext1("m_l") - ext1("m_v")).tolist())
         res.append(r)
