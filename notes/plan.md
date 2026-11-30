@@ -951,3 +951,29 @@ Bubbles (1/4) with V(R): vapour residual <= 6e-4 (R^-2 term gone), liquid b 0.45
 enters at R^-2 with a large coefficient; consistent account = second-order inner problem with that flow (open (i)).
 Paper: Sec VII D sigma_inf + slopes, Table II/III/IV rescaled, VII E layer numbers with sigma(R), VII F V0 paragraph,
 VII G A values, VII H remaining residual rewritten, open questions now (i) second-order inner problem, (ii) 3D.
+
+## Part 32 (2026-11-30): second-order inner problem (Lambda 1/4, drops) -- built, partly converged, not yet usable
+**Second-order source** (`theory/curved2nd.py`): along a link line phi = phi0 + jc + kappa j^2p^2/2 - kappa^2 (j^2p^2/2)(phi0+jc),
+theta = theta0 + kappa jp - kappa^2 jp(phi0+jc); O(kappa^2) part of g: -(j^2p^2/2)[phi g_phi] - jp[phi g_theta] + (j^4p^4/8)g_phiphi
++ (j^3p^3/2)g_phitheta + (j^2p^2/2)g_thetatheta; j^m -> (-i d/dx)^m f. Same for the force stencil (j = 1). C2[P0] = op2 + op1 on F1
++ flat op on F2. Check against the residual of a lattice field bent onto a circle (centre placed so the node lies on the ray;
+Richardson R 200/400; Lambda 1/4): agreement ~1 % at 9.07 and 27.3 deg. Pitfalls: the members' own (rotated) stencil force
+must be used; phi must be tapered (interface 2 sits at phi = +-L/2, else Gibbs).
+**Full problem** (`theory/inner2.py`): members at theta0 + k h (k = -2..2), first-order solves at theta0, theta0 +- h with the drop's
+first-order state imposed (flux J1(theta) = K(rho_l1 + D0 cos4theta - Gamma(V0)), liquid V1, liquid and vapour shears of the O(1)
+Marangoni flow), then L P2 = -(C2 + C1'P1 + 1/2 N''[P1,P1]) with zero second-order flux. Lessons:
+ - member targets (liquid plateau, liquid u_t) must be met to round-off (Newton, `member2_exact`); one linear step leaves 1e-6,
+   amplified by 1/h^2 (Gamma2 changed 2x with h before, < 0.2 % after);
+ - first-order vapour shear must be imposed (otherwise the vapour tangential field is ill-conditioned in theta);
+ - equimolar pin at second order replaced by a local pin (no translation mode near the interface);
+ - second-order bulk fields are polynomials up to cubic in phi (outer Taylor terms: e.g. normal flux ~ 0.09 phi^2 per kappa^2 from
+   the theta-variation of the first-order tangential flow), much larger than the intercepts. Slab 128 / window 22 / linear or
+   quadratic extrapolation gives fit-range-dependent results (Gamma2 -0.08 ... -0.41 at 9 deg). Slab 192, window 34 (taper 8),
+   cubic fit 8-26 lu: liquid-density intercept stable to 1 % over fit ranges (9 deg: -0.94); side-flux intercepts still +-0.1-0.3.
+**Results** (slab 192, V1 = 0): Gamma2 = -31.4 (2.07 deg), -0.53 (3.5), +0.62 (5.0), -0.57 (6.5), -0.94 (9.07), -1.13 (12.5),
+-1.10 (17.07), +1.11 (25.07), +0.04 (33.07), +0.12 (41.07). Not smooth in theta and very large near the axis: the kappa expansion is non-uniform there (parameter kappa/theta^2,
+the terrace window), and the second theta-derivatives of the continuous family vary on a 1-4 deg scale. A cos 4theta projection
+from 7 angles is not meaningful yet. V1 sensitivity (slab 128): dGamma2/dV1 ~ -17 cos4theta-like.
+**Not settled.** Needed: denser angles with a smoothness check of the family's second derivatives (different h, slab), and a
+matched treatment of the near-axis region (lattice-offset theory carried to second order in kappa), or large drops (R 80-120)
+to measure the R^-2 term directly. Data: data/closure/inner2_0.25.jsonl (slab 192 runs), inner2_0.25_tests.jsonl, _lin.jsonl.
