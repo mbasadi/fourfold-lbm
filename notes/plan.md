@@ -876,3 +876,26 @@ is evaluated at the drop's own U). Open: why; suspect the divergence of the fami
    assigned between a 1/R term the inner problem misses, a ~10 % error in the O(1) closure flux, and 1/R^2 terms
    (alpha/R = 0.09-0.27 for drops; larger for bubbles). Decisive test: drops (and bubbles) at R ~ 120 for Lambda 1/8
    and 0.35, where m4 is largest.
+
+## Part 28 (2026-11-30): settling the 1/R question by theory, not bigger simulations
+**Parity theorem.** The first-order inner problem is linear in kappa (exact expansion of the steady lattice equations)
+and invariant under lattice inversion (checked: inverted family at theta+pi gives identical output). A bubble is the
+inner problem with kappa -> -kappa and the inverted family plus the bubble's own tangential velocity; the outer
+drives and that velocity difference are computed/measured. Hence any error of the first-order theory is ODD between
+drop and bubble in the reduced flux along the liquid->vapour normal. The measured residual is EVEN (drop and bubble
+both ~ -12 |kappa| Jhat) -> it is not a first-order (1/R) error of the inner theory. [U-dependence errors would scale
+like U, which does not change sign with Lambda, unlike the residual.]
+**Terrace (non-analytic) term.** On a lattice the local orientation of a circle changes by d/R per step (d = row
+spacing: 1 axis, 1/sqrt2 diagonal), so the continuous-orientation (flat vicinal state) description requires
+theta^2 R/d >> 1 and fails within |theta - theta_sym| < ~ sqrt(d/R) of the axis and the diagonal. This gives a
+correction to the fourfold flux of order R^(-1/2), even in kappa (depends on |kappa| only), proportional to the
+continuous-family flux next to the symmetry directions:
+   m4(R) - m4 = gamma S R^(-1/2),  S = q (8/pi) [ -Jhat(0+) + d_diag^(1/2) Jhat(pi/4-) ]   (zero flux in the region)
+gamma = O(1); a fully static central facet (axis band) gives gamma ~ <sqrt(2f)> = 0.94 (f = offset fraction).
+Test on existing data (`scripts/terrace_check.py`): residual(R) = c sqrt(R) + b/R per series; c/S = gamma:
+   Lambda 1/8: 0.29 +- 0.08; 1/6: 0.39 +- 0.19; 1/4: 0.32 +- 0.38; 0.35: 0.22 +- 0.13; all 16: 0.30 +- 0.24;
+   sign of c follows S in 15/16 series (S changes sign between 1/6 and 1/4 and varies x3 in size; gamma does not).
+Consequences: (i) the 1/R inner theory is not contradicted; (ii) B (R -> inf) is unaffected, the closure stands;
+(iii) a4 R contains -(nu/sigma) gamma S sqrt(R): fits over R 20-60 of B and A are contaminated by it (and by the
+feedback); (iv) R <= 60 data cannot separate 1/R from R^-1/2 and R^-2 by fitting -- the structure has to come from
+theory, as here. Open: gamma from step physics (crossover when sqrt(d/R) < d/l, l the step interaction length > 27 lu).
