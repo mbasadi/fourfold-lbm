@@ -43,9 +43,9 @@ tension, which flat interfaces predict. Solving the curved interface layer to fi
 $1/R$ flux once the fourfold pressure of the slow liquid flow is included. The two parts of the displacement then
 nearly cancel, which explains why it hardly depends on the relaxation. Because that pressure contains the flux
 itself, the expansion in $1/R$ converges slowly: the displacement measured on drops of radius up to $60$ is an
-effective value, and its asymptotic value is predicted to be close to zero. Lattice inversion relates drops to bubbles, which reverse the size-independent anisotropy,
-and a parity argument traces the remaining discrepancy at finite size to lattice terraces, which add a correction
-of order $R^{-1/2}$. A simpler criterion
+effective value, and its asymptotic value is predicted to be close to zero. Lattice inversion relates drops to bubbles, which reverse the size-independent anisotropy.
+The offset of each drop from the lattice rows adds a correction of order $R^{-1/2}$, which the static states of
+axis-normal interfaces predict without a free parameter and which vanishes on average over offsets. A simpler criterion
 from the steady states of flat interfaces predicts where the anisotropy vanishes.
 \end{abstract}
 
@@ -770,8 +770,8 @@ Eq.~\eqref{eq:mR} predicts $a_4R-BR$ between $-0.007$ and $+0.006$. The fitted $
 linear fit applied to the predictions lowers $B$ by $(3.5$--$3.9)\times10^{-4}$ at every $\Lambda$. That moves the
 zero of the closure flux of the inner family from $0.20$ to $0.22$, at the lower end of the range
 $0.221$--$0.236$ fitted on the drops. Part of the difference between the closure and the large drops in
-Table~\ref{tab:large} is therefore the same slow convergence. A further, non-analytic correction of order
-$R^{-1/2}$, due to the lattice terraces near the axes and the diagonals, is derived in the next subsection.
+Table~\ref{tab:large} is therefore the same slow convergence. Each drop also carries a correction of order
+$R^{-1/2}$ from its position relative to the lattice rows; it averages out over offsets (next subsection).
 
 \subsection{Drops and bubbles: two symmetry arguments}
 \emph{Inversion.} The lattice, the stencil and the TRT collision with Guo forcing are invariant under
@@ -812,41 +812,68 @@ $0.35$ & $-11.8$ & $+12.8$ & $-20.9$ & $0.055$ & $0.053$\\
 \end{ruledtabular}
 \end{table}
 
-\emph{Parity of the first-order error.} The first-order inner problem is linear in $\kappa$ and invariant under
-inversion. A bubble is the same problem with $\kappa\to-\kappa$ and the inverted family, except for its own
-liquid tangential velocity and outer drives, which we include. The bubbles' near-interface flow changes the
-curvature response strongly: for $\Lambda=1/4$, $\Gamma_4=-0.048$ with the bubble's liquid velocity, against
-$+0.024$ with the drop's. Any error of the first-order theory must therefore change sign between a drop and a
-bubble when the flux is measured along the liquid-to-vapor normal. We compared each side's $1/R$ flux with the
-inner prediction at every radius, holding the order-one flux at the closure value and using the measured liquid
-pressure. Drops agree to within $0.007$ and bubbles to within $0.013$. The residual has the same sign for drops and
-bubbles, about $-12|\kappa|\hat J$, and changes sign with $\Lambda$ where $m_4$ does. A residual of this parity
-cannot come from the first-order theory. It cannot come from its dependence on the liquid velocity either, which
-does not change sign with $\Lambda$.
+\emph{Lattice offsets.} Static flat interfaces normal to an axis form a one-parameter family: the
+equimolar surface can sit at any offset $s\in[0,1)$ from the lattice nodes, and the liquid density of the static
+state, $\rho^\ast(s)$, depends on it [Fig.~\ref{fig:offsets}(a)]. Computed exactly with the one-dimensional
+reduction, $\rho^\ast(s)$ spans $2.05\times10^{-3}$, independently of $\Lambda$, and is almost a pure sinusoid:
+$g(s)=\rho^\ast(s)-\langle\rho^\ast\rangle=\sum_m g_me^{2\pi ims}$ with $|g_1|=5.3\times10^{-4}$ and $|g_2|=2.4\times10^{-6}$.
+The diagonal band is $40$ times narrower, and interfaces at other rational orientations, $(N,1)$ with $N=2$--$10$,
+$(3,2)$, $(5,4)$, have none (widths below $10^{-7}$): their steps sample all offsets, as the continuous
+family assumes. Only near the axes does a curved interface keep one offset over many rows. A drop centred on a
+lattice symmetry point crosses row $y$ near the $+x$ axis at offset $s(y)=s_0-y^2/2R$, with $s_0$ the offset at
+$y=0$. A row's response to its own offset, at long wavelength along the interface, is that of the static axis
+state at that offset: the flux changes by $-K_{\rm ax}g(s)$. The flux integrated over the region near the axis is
+the zero-wavenumber part of the response and needs nothing else. To first order in $g$ it is therefore
+$-K_{\rm ax}\sum_yg(s(y))$, whatever the response at shorter wavelengths, and the Fresnel sum gives
+\begin{equation}
+\delta m=-\frac{8qK_{\rm ax}}{\pi\sqrt R}\sum_{m\ge1}\frac{{\rm Re}\big[g_me^{2\pi ims_0-i\pi/4}\big]}{\sqrt m},
+\label{eq:offset}
+\end{equation}
+averaged over the four axes. Here $qK_{\rm ax}=-0.508$ at every $\Lambda$, so the amplitude, $6.9\times10^{-4}R^{-1/2}$,
+does not depend on the relaxation. For a bubble the rows curve the other way, which conjugates the phase
+($-i\pi/4\to+i\pi/4$, $s_0\to-s_0$), and the outward flux changes sign.
 
-\emph{Lattice terraces.} A term that depends on $|\kappa|$ only arises from the lattice itself. Between two
-lattice rows of spacing $d$ ($d=1$ along the axes, $1/\sqrt2$ along the diagonals) the orientation of a circle
-changes by $d/(R\theta)$ relative to its angle $\theta$ from the row direction. The flat-state description of each
-orientation, which treats the vicinal interface as uniform, needs $\theta^2R/d\gg1$. It fails within
-$|\theta|\lesssim\sqrt{d/R}$ of the axes and the diagonals, $7^\circ$--$13^\circ$ for $R=20$--$60$. There the interface is a
-few wide terraces, and the flux differs from that of the flat family next to the symmetry direction. This gives
-the fourfold flux a correction of order $R^{-1/2}$ that is even in $\kappa$:
-\begin{gather}
-m_4(R)-m_4=\gamma\,S\,R^{-1/2},\nonumber\\
-S=\frac{8q}{\pi}\Big[-\hat J(0^+)+2^{-1/4}\hat J\big(\tfrac{\pi}{4}^-\big)\Big],
-\label{eq:terrace}
-\end{gather}
-where $\gamma$ is of order one. If the breakdown regions carried no flux, $\gamma\simeq\langle\sqrt{2f}\rangle=0.94$
-would follow from the width of the central terrace, $f$ being the offset of the drop relative to the lattice rows.
-Fitting $c\sqrt R+b/R$ to the residuals of the 16 series (drops and bubbles, both sides, four $\Lambda$) gives
-$c/S=\gamma=0.29\pm0.08$, $0.39\pm0.19$, $0.32\pm0.38$, and $0.22\pm0.13$ for $\Lambda=1/8$, $1/6$, $1/4$, and $0.35$. The
-sign of $c$ follows that of $S$ in 15 of the 16 series. Over these four values of $\Lambda$, $S$ changes sign
-and varies by a factor of three, while $\gamma$ stays at about $0.3$.
+Equation~\eqref{eq:offset} has no free parameter. Two facts are needed to test it. The drops and bubbles do not stay
+where they were started: 26 of the 64 drops moved from a node to the centre of a plaquette, the other
+symmetric position, which shifts $s_0$ by $1/2$. And the offset is measured from $R_{\rm eq}(1+a_4)$ at the axis.
+With these, Eq.~\eqref{eq:offset} reproduces the deviations of each drop's flux from the mean over its four
+offsets [Fig.~\ref{fig:offsets}(b)]: slope $0.99$, correlation $0.97$, rms $0.8\times10^{-4}$ reduced to
+$0.2\times10^{-4}$. For bubbles the slope is $0.85$--$0.88$ and the correlation $0.95$--$0.98$. Through the identity
+$a_4=-\nu m/\sigma-Z_4/(\sigma R)$ the same term predicts the spread of the drops' shapes over offsets,
+$0.0075$ rms in $a_4R$, with correlation $0.993$ and a residual of $0.001$ [Fig.~\ref{fig:offsets}(c)].
 
-Three consequences follow. The $1/R$ inner theory is not contradicted by the drops or the bubbles. $B$, the limit
-$R\to\infty$, is unaffected, so the closure value stands. And $a_4R$ contains a term $-(\nu/\sigma)\gamma S\sqrt R$ in
-addition to the feedback of Eq.~\eqref{eq:mR}. Fits of $B$ and $A$ over $R=20$--$60$ mix it with the $1/R$ and $1/R^2$
-terms, and no fit over this range can separate them without the structure supplied here.
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/offsets}
+\caption{Lattice offsets ($G=-5.5$). (a) Liquid density of static axis-normal interfaces against the offset $s$
+of the equimolar surface from the nodes (exact flat states; line: first harmonic). (b) Deviation of the fourfold
+flux of each drop (circles) and bubble (triangles) from the mean over its four initial radii, against
+Eq.~\eqref{eq:offset}. (c) The same for $a_4R$ of the drops. $R=20$--$60$, four values of $\Lambda$; dotted lines: equality.}
+\label{fig:offsets}
+\end{figure*}
+
+\emph{Offset averages.} Averaged over $s_0$, the first-order term vanishes. At second order, a bilinear
+response $\sum_{y,y'}B(y-y')\,e^{2\pi im[s(y)-s(y')]}$ averaged over $s_0$ depends only on
+$s(y)-s(y')=-(y-y')\,(y+y')/2R$, which is exactly the offset difference of a flat vicinal interface at the
+orientation $(y+y')/2R$ of the midpoint. The sum is therefore the integral of the flat-state values over
+orientations, which the continuous family already contains. Offset-averaged quantities thus have no
+$R^{-1/2}$ term up to second order in the band, and the lattice adds nothing to the expansion in $1/R$ beyond
+what flat interfaces give. The averages over the four
+initial radii are not complete averages, however, because drops and bubbles sit at nodes or plaquette centres in
+unequal numbers. The incomplete average leaves up to $0.7\times10^{-4}$ in the mean flux at $R=20$
+($0.8\times10^{-4}$ for bubbles), which we subtract with Eq.~\eqref{eq:offset}.
+
+\emph{The remaining residual.} We compared each side's $1/R$ flux with the inner prediction at every radius,
+holding the order-one flux at the closure value and using the measured liquid pressure. After the offset
+correction the liquid side of the drops differs from the prediction by a constant: $-0.0025$ and $+0.0013$ at
+$\Lambda=1/4$ and $0.35$, constant in $R$ to $10^{-4}$, and $-0.003$ to $-0.005$ at $\Lambda=1/8$ and $1/6$, against
+predicted $m_1$ of $0.007$--$0.026$. The vapor side, where the measured flux is conserved only to
+$(1$--$2.5)\times10^{-4}$, drifts with $R$. The bubbles carry a large term of order $R^{-2}$ in the flux, $0.25$--$0.59$
+in units of $R^{-2}$, growing with $\Lambda$. With it, radii up to $60$ do not fix the bubbles' $1/R$ coefficient
+well enough to test the parity of the first-order error. That parity is fixed by symmetry: the first-order inner
+problem is linear in $\kappa$ and invariant under inversion, so an error of the first-order theory changes sign
+between a drop and a bubble, along the liquid-to-vapor normal. The bubbles' own near-interface flow changes the
+curvature response strongly ($\Gamma_4=-0.048$ with the bubble's liquid velocity against $+0.024$ with the drop's
+at $\Lambda=1/4$), and that is included.
 
 %======================================================================
 \section{Discussion}\label{sec:discussion}
@@ -885,16 +912,14 @@ convergence in $1/R$ (Sec.~\ref{sec:mechanism}) accounts for this difference: fi
 feedback predicts, the flux on the large drops vanishes at $0.199$, against $0.201$ for the closure computed on
 the same inner family.
 
-\emph{Open questions.} Three points remain open. (i) The coefficient $\gamma$ of the terrace term,
-Eq.~\eqref{eq:terrace}. It is fixed by the flux of vicinal interfaces whose steps stop interacting, that is by
-$\hat J(\theta)$ of flat states at small rational angles as $\theta\to0$. This is a computation on flat
-interfaces, not on drops; until it is done, $\gamma\simeq0.3$ is a fitted constant, with an upper bound of
-about $0.94$. (ii) A sharper prediction of the displacement. The inner problem with the outer liquid pressure gives the $1/R$
+\emph{Open questions.} Three points remain open. (i) The order-$R^{-2}$ flux of bubbles and the small constant
+offset of the drops' $1/R$ flux, $-0.005$ to $+0.001$. Neither is a lattice-offset effect, which averages out to
+second order in the band; both need the curved inner problem at second order in $1/R$. (ii) A sharper prediction of the displacement. The inner problem with the outer liquid pressure gives the $1/R$
 flux and, with the order-one Marangoni flow of flat interfaces, $A_\infty$ without any input from the drops. The
 order-one liquid velocity comes out $10$--$17\%$ low, and $A_\infty$ is sensitive to it, so the closed value
 ($-0.016$ to $-0.005$) and the value with the measured velocity ($-0.008$ to $+0.004$) differ by about $0.008$.
 The prediction $A_\infty\simeq0$ concerns the limit $R\to\infty$; at finite radius it is approached through
-the feedback and the terrace term. Two smaller discrepancies remain. The liquid- and vapor-pressure forms of the kinetic relation differ by up to $0.008$ in $m_1$. The mean
+the feedback. Two smaller discrepancies remain. The liquid- and vapor-pressure forms of the kinetic relation differ by up to $0.008$ in $m_1$. The mean
 Laplace jump of the drops ($\sigma=0.059$) is $7\%$ below the virial tension of flat interfaces ($0.0636$).
 (iii) In
 three dimensions the slip and the tension anisotropy enter the leading-order outer balance with small but nonzero
@@ -929,10 +954,11 @@ displacement hardly depends on the relaxation. Because the flux feeds back on it
 with a coefficient of about $5.5$ lattice units, the $1/R$ expansion converges slowly. The displacement of about
 $0.03$ measured on drops of radius up to $60$ is an effective value, and the asymptotic value predicted is close to
 zero. Lattice inversion maps a drop onto a bubble at order one: the size-independent anisotropy and the
-surface-of-tension term change sign, as bubbles confirm. A parity argument then shows that the residual between
-the $1/R$ theory and drops and bubbles of radius up to $60$ cannot be a first-order error. It is a non-analytic
-correction of order $R^{-1/2}$ from the lattice terraces near the axes and the diagonals, whose structure follows
-from the geometry and whose sign follows the flux of the flat states next to those directions. The zero of the anisotropy, between $0.14$ and $0.43$ across the
+surface-of-tension term change sign, as bubbles confirm. The position of a drop relative to the lattice rows
+adds a correction of order $R^{-1/2}$. It follows without a free parameter from the band of static axis-normal
+interfaces and reproduces the spread of the flux and of $a_4R$ over offsets, with correlations of $0.97$ and $0.99$.
+Averaged over offsets it vanishes, to second order in the band, so the expansion in $1/R$ is not modified by the
+lattice. The zero of the anisotropy, between $0.14$ and $0.43$ across the
 models, is estimated before any drop simulation from the entry of the diagonal steady state into the
 band of axis-normal states.
 

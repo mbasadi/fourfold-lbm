@@ -905,3 +905,27 @@ New Sec. VII H "Drops and bubbles: two symmetry arguments": inversion theorem (e
 argument, lattice-terrace R^-1/2 term (eq. terrace, gamma = 0.3, 15/16 signs), consequences. Convergence subsection
 points to it; Appendix D gets the exterior Stokes formulas; open question (i) is now gamma (flat-state computation at
 small rational angles); (ii) trimmed; abstract and conclusions updated.
+
+## Part 30 (2026-11-30): lattice offsets settled by theory; the R^-1/2 "terrace" term withdrawn
+**Flat states at small rational angles.** Only (1,0) and (1,1) have bands: rho* range 2.05e-3 (axis, Lambda-independent)
+and 5e-5 (diagonal); (N,1) N=2..10, (3,2), (5,4) < 1e-7 (orient_G-5.5.jsonl). Vicinal steps sample all offsets.
+**Axis band** (`theory/axis_band.py` -> axis_band.json): static axis states at every equimolar offset s; g(s) = rho*(s) - <rho*>
+is a sinusoid: |g1| 5.3e-4, |g2| 2.4e-6, |g4| 1.8e-7; max near s = 0.55, min near s = 0.05.
+**First-order offset theory.** Rows near an axis: s(y) = s0 - y^2/2R. The window-integrated flux is the k = 0 response,
+which is the uniform (static axis at offset s) one: -K_ax sum_y g(s(y)), independent of the short-wavelength response.
+Fresnel sum: dm = -(8 q K_ax/(pi sqrt R)) sum_m Re[g_m e^{2 pi i m s0 - i pi/4}]/sqrt m, averaged over the 4 axes;
+q K_ax = -0.508 at every Lambda (amplitude 6.9e-4 R^-1/2). Bubbles: s0 -> -s0, -i pi/4 -> +i pi/4, sign flip (outward).
+**Drops migrate**: 26/64 bigbox2 drops sit at plaquette centres (c = +-1/2), the rest at nodes; a few bubbles in transit
+(`scripts/centres.py`). s0 = frac(R_eq + a4R +- c).
+**Test** (`scripts/per_offset.py`, `per_offset_bubbles.py`, `terrace_linear.py`, `terrace_linear_bubbles.py`): per-offset
+deviations from the 4-offset mean: drops slope 0.994, corr 0.967 (rms 0.82 -> 0.21e-4); bubbles slope 0.85-0.88, corr
+0.95-0.98; a4R spread (via a4 = -nu m/sigma) slope 0.94, corr 0.993, rms 0.0075 -> 0.0010. Figure figs/offsets.pdf.
+**Theorem (offset averages).** First order vanishes on averaging over s0. Second order: bilinear terms averaged over s0
+depend on s(y)-s(y') = -(y-y')(y+y')/2R exactly = vicinal state at the midpoint orientation -> contained in the continuous
+family. => no R^-1/2 term in offset-averaged quantities (to second order in g). The S ~ Jhat(0) window model and the
+fitted gamma ~ 0.3 (part 29) are withdrawn.
+**Residuals after removing the incomplete-average contamination** (<= 0.7e-4 in the mean flux at R 20): drop liquid side
+constant in R: -0.0025 (1/4), +0.0013 (0.35), -0.003..-0.005 (1/8, 1/6); vapour side drifts (flux conserved to 1-2.5e-4);
+bubbles: large O(R^-2) term b = 0.25, 0.34, 0.45, 0.59 (a + b/R fits, rms 2e-4). Parity of the bubble 1/R coefficient
+not resolvable at R <= 60. Paper: Sec. VII H rewritten (lattice offsets, Eq. offset, Fig. 7, offset averages, remaining
+residual); abstract, conclusions, open question (i) updated.
