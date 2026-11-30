@@ -6,14 +6,17 @@ from pathlib import Path
 import numpy as np
 import curved, os
 FAM3 = os.environ.get('FAM3') == '1'
-TAG = 'f3' if FAM3 else ''
+TAG = ('f3' if FAM3 else '') + os.environ.get('SUFFIX', '')
 ROOT = Path(__file__).resolve().parents[1]
 NU = 1 / 6
 lam, Vb = float(sys.argv[1]), float(sys.argv[2]); q = 2 * lam
 S = json.load(open(ROOT / f"data/closure/curved_{lam}.json"))
 Uc = -Vb
 rows = []
-for x in S["rows"]:
+SUB = os.environ.get("ANGLES")
+for i, x in enumerate(S["rows"]):
+    if SUB is not None and str(i) not in SUB.split(","):
+        continue
     th = x["theta"]
     if np.degrees(th) > 42:
         continue

@@ -929,3 +929,25 @@ constant in R: -0.0025 (1/4), +0.0013 (0.35), -0.003..-0.005 (1/8, 1/6); vapour 
 bubbles: large O(R^-2) term b = 0.25, 0.34, 0.45, 0.59 (a + b/R fits, rms 2e-4). Parity of the bubble 1/R coefficient
 not resolvable at R <= 60. Paper: Sec. VII H rewritten (lattice offsets, Eq. offset, Fig. 7, offset averages, remaining
 residual); abstract, conclusions, open question (i) updated.
+
+## Part 31 (2026-11-30): open issues without new runs
+**Bubble R^-2 term is physical** (`scripts/bubble_windows.py`, profiles cached by `scripts/save_profiles.py`): exterior
+window 5-14 ... 12-28 moves b by <= 30 %; excluding moving bubbles changes nothing.
+**Laplace gap resolved** (`scripts/laplace_large.py`): R dp -> 0.0633-0.0638 for drops (from below, c = -0.041..-0.050)
+and bubbles (from above, c = +0.047..+0.051) = virial 0.0636 (Tolman-type +-c/R). The Laplace values of all five models
+(0.0334/0.059/0.076/0.065/0.078) are 0.925-0.929 x the virial mean of axis and diagonal (tension_stencil.py, Lambda 1/4):
+small-drop values. With sigma_inf: closure slopes 0.86-0.97 (were 0.79-0.90) (`scripts/closure_figure.py`); B_flux,
+B_cl, Z4/sigma, nu m1/sigma, A x 0.928 (`scripts/sigma_update.py`).
+**O(1) tangential flow** (`theory/finiteR_tangential.py`, `scripts/slip_law_drops.py`): drops' slip, V_l and stress jump
+have large 1/R and 1/R^2 parts; quadratic extrapolations agree with flat-state predictions: V_l 1-6 %, slip 3-9 %
+(s4-anchored a/R + b/R^2 fits to 1-4e-4), R[S_rt] 1-4 % of 4 T4. The "10-17 % low V0" was linear-extrapolation bias.
+A_inf with quadratic drop V0 -0.013..-0.006 vs closed -0.015..-0.005 (sigma_inf).
+Bubble O(1) liquid velocity (Marangoni, liquid outside; m4, slip reversed, T4 same): -1.53/-2.11/-2.94/-3.60e-3 vs bubble
+quadratic extrapolations -1.48/-2.10/-2.84/-3.50e-3.
+**V-sensitivity of the first-order flux** (`scripts/v0_consistency.py`; scans curved2U_{0.125,0.35}_0.0 on 6 angles,
+curved_bubbleV{a,b}_0.25 at V_b = -0.0026): d(Rm)/dV = -8.4..-9.8 drops, +8.6..+9.7 bubbles. With V0 (flat) instead of the
+drops' linear V: drop liquid residual Lambda 1/4 -> 0 (<= 1e-4 at all R); 1/8 -> -0.0015..-0.0034; 0.35 -> +0.0037.
+Bubbles (1/4) with V(R): vapour residual <= 6e-4 (R^-2 term gone), liquid b 0.45 -> 0.24. => the O(1/R) tangential flow
+enters at R^-2 with a large coefficient; consistent account = second-order inner problem with that flow (open (i)).
+Paper: Sec VII D sigma_inf + slopes, Table II/III/IV rescaled, VII E layer numbers with sigma(R), VII F V0 paragraph,
+VII G A values, VII H remaining residual rewritten, open questions now (i) second-order inner problem, (ii) 3D.

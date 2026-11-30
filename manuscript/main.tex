@@ -540,15 +540,18 @@ uniformly, and its kinetic coefficient is the same at every offset to within one
 On a large drop the bulk liquid is common to all orientations, so
 $\hat J(\theta)=K(\theta)\,[\rho_{l0}-\rho^\ast(\theta)]$, and $\rho_{l0}$ follows from zero net flux.
 We evaluate this on fourteen rational orientations, interpolate in $\theta$, and project on
-$\cos4\theta$. Equation~\eqref{eq:Bflux} then gives $B_{\rm flux}$ with no adjustable parameter; $\sigma$
-is taken from the Laplace law of each model.
+$\cos4\theta$. Equation~\eqref{eq:Bflux} then gives $B_{\rm flux}$ with no adjustable parameter. For $\sigma$ we
+take the asymptotic tension of each model, the mean virial tension of axis-normal and diagonal flat states
+($0.0636$ for $G=-5.5$). Large drops and bubbles approach it from opposite sides,
+$R\,\Delta p=0.0633$--$0.0638\mp(0.04$--$0.05)/R$ (a Tolman-type correction), while the Laplace law fitted on small drops gives
+values $7\%$ lower in all five models.
 
 \subsection{Comparison with drops}
 Figure~\ref{fig:closure} compares $B_{\rm flux}$ with the values of $B$ measured on drops in the five
 two-dimensional models. The prediction reproduces the dependence on $\Lambda$ in every model: the
 measured $B$ is an affine function of the predicted one, $B=s\,B_{\rm flux}+b$, with root-mean-square
 residuals between $2\times10^{-5}$ and $2\times10^{-4}$ over $\Lambda=0.06$--$1$. The slopes lie between
-$0.79$ and $0.90$. The intercept $b$ depends on the model: $-0.05\times10^{-3}$ for the widest interface
+$0.86$ and $0.97$. The intercept $b$ depends on the model: $-0.05\times10^{-3}$ for the widest interface
 ($G=-5.0$), $-0.2\times10^{-3}$ for the two higher-order stencils, $-0.75\times10^{-3}$ for $G=-5.5$, and
 $-1.6\times10^{-3}$ for the narrowest interface ($G=-5.8$). Where $b$ is small the construction also gives
 the zero of $B$: $0.159$ against $0.162$ for $G=-5.0$, and $0.12$--$0.13$ against $0.14$ for the
@@ -573,10 +576,10 @@ are effective values for these radii (Table~\ref{tab:inner}).}
 \begin{tabular}{lccccccc}
 $\Lambda$ & $B$ & $B_{\rm flux}$ & $m_4^{\rm Stokes}$ & $m_4^{\rm flux}$ & $m_4^{\rm pred}$ & $\delta$ & $A\times10^{-2}$\\
 \hline
-$1/8$ & $-19.7$ & $-16.1$ & $6.3$, $5.9$ & $5.6$ & $5.7$ & $-1.9$, $0.1$ & $2.96$\\
-$1/6$ & $-11.4$ & $-6.4$ & $3.2$, $3.4$ & $2.8$ & $2.3$ & $-2.3$, $-0.5$ & $3.25$\\
-$1/4$ & $2.3$ & $8.1$ & $-1.7$, $-2.1$ & $-2.5$ & $-2.9$ & $-2.6$, $-0.8$ & $3.11$\\
-$0.35$ & $12.8$ & $20.4$ & $-5.3$, $-6.2$ & $-8.0$ & $-7.2$ & $-2.3$, $-1.5$ & $3.73$\\
+$1/8$ & $-19.7$ & $-14.9$ & $6.3$, $5.9$ & $5.6$ & $5.7$ & $-1.9$, $0.1$ & $2.96$\\
+$1/6$ & $-11.4$ & $-5.9$ & $3.2$, $3.4$ & $2.8$ & $2.3$ & $-2.3$, $-0.5$ & $3.25$\\
+$1/4$ & $2.3$ & $7.5$ & $-1.7$, $-2.1$ & $-2.5$ & $-2.9$ & $-2.6$, $-0.8$ & $3.11$\\
+$0.35$ & $12.8$ & $18.9$ & $-5.3$, $-6.2$ & $-8.0$ & $-7.2$ & $-2.3$, $-1.5$ & $3.73$\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
@@ -612,13 +615,14 @@ lies inside the equimolar surface, by $1.19$ lattice units for axis-normal inter
 diagonal ones, nearly independently of $\Lambda$; its fourfold part is $(z_s)_4=0.061$--$0.066$. On a drop
 each orientation also carries the flux $\hat J(\theta)$ of the closure, which moves the surface of tension
 by $dZ/d\hat J\approx-0.2$ to $-0.3$ (from flat interfaces with through-flux). Together they give
-$-Z_4/\sigma=-0.025$, $-0.032$, $-0.044$, and $-0.052$ for $\Lambda=1/8$, $1/6$, $1/4$, and $0.35$, with no
-adjustable parameter. On the drops, $R(a_4+\nu m/\sigma)$ at $R=60$ is $-0.025$, $-0.036$, $-0.048$, and
-$-0.058$, and its extrapolation with the $O(1)$ part set to zero is $-0.029$, $-0.039$, $-0.052$, and
-$-0.061$: the prediction agrees to $10$--$20\%$, the uncertainty of $\sigma$ and of the extrapolation, and
-reproduces the dependence on $\Lambda$, which comes from the through-flux. The same layer moment, computed
+$-Z_4/\sigma=-0.023$, $-0.031$, $-0.041$, and $-0.049$ for $\Lambda=1/8$, $1/6$, $1/4$, and $0.35$, with no
+adjustable parameter. On the drops, $R(a_4+\nu m/\sigma)$ at $R=60$, with the Laplace coefficient of that radius, is
+$-0.029$, $-0.036$, $-0.042$, and $-0.047$, and its extrapolation with the $O(1)$ part set to zero is $-0.034$,
+$-0.039$, $-0.045$, and $-0.048$. The prediction agrees to within $0.006$ ($0.002$ for $\Lambda\ge1/4$) and
+reproduces the dependence on $\Lambda$, which comes from the through-flux. Since $\nu Rm/\sigma\approx0.1$ at $R=60$,
+a $1\%$ uncertainty in the tension at that radius moves this comparison by $0.001$. The same layer moment, computed
 from the exact stress of flat interfaces at arbitrary orientation carrying the drop's tangential state
-(Appendix~\ref{app:inner}), gives $-0.025$, $-0.033$, $-0.044$, and $-0.053$: the layer part does not depend
+(Appendix~\ref{app:inner}), gives $-0.023$, $-0.031$, $-0.041$, and $-0.049$: the layer part does not depend
 on how the tangential flow is represented. The flux part needs the flux at order $1/R$, which flat interfaces
 do not give.
 
@@ -694,20 +698,25 @@ same mass flux $m_4$ on both sides, the intrinsic slip of the zero-shear flat st
 velocities, and the exact layer condition $R[\Sigma_{r\theta}]_4=4T_4$ at this order. Here $T_4$ is the fourfold
 part of the tension of the flowing (drop-like) flat states. The order-one tangential flow is therefore a
 Marangoni flow driven by the tension anisotropy, with the slip as a jump condition. It gives $V_0=-0.0010$,
-$-0.0013$, $-0.0018$, and $-0.0022$ for $\Lambda=1/8$, $1/6$, $1/4$, and $0.35$, which is $83$--$90\%$ of the
-drops' $-0.0012$, $-0.0016$, $-0.0020$, and $-0.0024$. The vapor velocity comes out within $3$--$33\%$ of the
-drops' value and the two shear stresses within $9$--$44\%$, the larger errors at the largest $\Lambda$. The tension of the flowing states is essential here: $T_4=0.0010$--$0.0022$, increasing
-with $\Lambda$ and equal to the drops' $[\Sigma_{r\theta}]$ to within $12\%$. The static tension anisotropy,
+$-0.0013$, $-0.0018$, and $-0.0022$ for $\Lambda=1/8$, $1/6$, $1/4$, and $0.35$. The drops must be extrapolated in
+$1/R$ to compare, and their tangential fields have large $1/R$ and $1/R^2$ parts: the vapor slip, for instance,
+falls from $-0.054$ at $R=20$ to $-0.030$ at $R=60$ ($\Lambda=1/4$), against $-0.021$ for the flat states. Linear
+extrapolations from $R=20$--$60$ give $-0.0012$, $-0.0016$, $-0.0020$, and $-0.0024$; quadratic ones give
+$-0.0011$, $-0.0014$, $-0.0017$, and $-0.0021$, within $1$--$6\%$ of the prediction. The same holds for the other
+order-one data: quadratic extrapolations of the slip are within $3$--$9\%$ of the flat-state slip, and those of
+the tangential stress jump within $1$--$4\%$ of $4T_4$, where linear ones are off by up to $30\%$. The slip data are fitted
+to $1$--$4\times10^{-4}$ by $s_4+a/R+b/R^2$ with $s_4$ fixed at the flat value. The tension of the flowing states
+is essential here: $T_4=0.0010$--$0.0022$, increasing with $\Lambda$. The static tension anisotropy,
 $0.0014$--$0.0016$, gives the wrong trend in $\Lambda$. With this $V_0$, Eq.~\eqref{eq:m1fb} contains no input
-from the drops. The resulting $A_\infty^{\rm closed}$ of Table~\ref{tab:inner} is $-0.016$ to $-0.005$. It is
-sensitive to $V_0$: $dA_\infty/dV_0=\alpha\rho_l\nu/\sigma\simeq35$, so the $10$--$17\%$ shortfall of $V_0$ shifts
-$A_\infty$ by about $0.008$.
+from the drops. The resulting $A_\infty^{\rm closed}$ of Table~\ref{tab:inner} is $-0.015$ to $-0.005$. It is
+sensitive to $V_0$, $dA_\infty/dV_0=\alpha\rho_l\nu/\sigma\simeq32$; with the drops' $V_0$ extrapolated quadratically
+it is $-0.013$ to $-0.006$, within $0.0025$ of the closed value.
 
 \begin{table*}
 \caption{Flux at order $1/R$ and the displacement ($G=-5.5$). $m_1^\Gamma$: inner problem without the outer
 liquid pressure; $D_0$: order-one liquid-density drive of Eq.~\eqref{eq:m1}; $m_1$: Eq.~\eqref{eq:m1fb}, against
 linear fits of the drops; flux and layer parts of Eq.~\eqref{eq:Aexact} and their sum $A_\infty$, with the drops'
-order-one liquid velocity $V_0$; $A_\infty^{\rm closed}$: the same with $V_0$ from flat interfaces. Last two
+order-one liquid velocity $V_0$ (quadratic extrapolation in $1/R$); $A_\infty^{\rm closed}$: the same with $V_0$ from flat interfaces. Last two
 columns: the same linear fit of $a_4R$ over $R=20$--$60$ applied to the prediction at each radius (with the
 drops' liquid pressure and the closure's $B$) and to the drops.}
 \label{tab:inner}
@@ -716,10 +725,10 @@ drops' liquid pressure and the closure's $B$) and to the drops.}
 \begin{tabular}{lccccccccccc}
 $\Lambda$ & $\alpha$ & $m_1^\Gamma$ & $D_0$ & $m_1$ & $m_1^{\rm drops}$ & $-\frac{\nu m_1}{\sigma}$ & $-\frac{Z_4}{\sigma}$ & $A_\infty$ & $A_\infty^{\rm closed}$ & $A_{\rm fit}^{\rm pred}$ & $A_{\rm fit}$\\
 \hline
-$1/8$  & 5.37 & 0.006 & 0.023 & $-0.006$ & $-0.016$ & 0.017 & $-0.025$ & $-0.008$ & $-0.016$ & 0.018 & 0.027\\
-$1/6$  & 5.42 & 0.009 & 0.034 & $-0.009$ & $-0.020$ & 0.025 & $-0.033$ & $-0.008$ & $-0.016$ & 0.018 & 0.032\\
-$1/4$  & 5.51 & 0.013 & 0.051 & $-0.014$ & $-0.023$ & 0.040 & $-0.044$ & $-0.004$ & $-0.013$ & 0.021 & 0.029\\
-$0.35$ & 5.59 & 0.014 & 0.064 & $-0.020$ & $-0.029$ & 0.056 & $-0.053$ & $+0.004$ & $-0.005$ & 0.030 & 0.035\\
+$1/8$  & 5.37 & 0.006 & 0.019 & $-0.004$ & $-0.016$ & 0.011 & $-0.023$ & $-0.013$ & $-0.015$ & 0.017 & 0.027\\
+$1/6$  & 5.42 & 0.009 & 0.030 & $-0.007$ & $-0.020$ & 0.018 & $-0.031$ & $-0.013$ & $-0.015$ & 0.017 & 0.032\\
+$1/4$  & 5.51 & 0.013 & 0.044 & $-0.011$ & $-0.023$ & 0.028 & $-0.041$ & $-0.013$ & $-0.012$ & 0.019 & 0.029\\
+$0.35$ & 5.59 & 0.014 & 0.057 & $-0.016$ & $-0.029$ & 0.043 & $-0.049$ & $-0.006$ & $-0.005$ & 0.028 & 0.035\\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
@@ -728,8 +737,8 @@ Table~\ref{tab:inner} collects the results. The outer pressure reverses the sign
 grows with $\Lambda$ as the measured flux does. It also reproduces the difference between the liquid- and
 vapor-side fluxes, which the surface current produces: the $1/R$ coefficient of $m_v-m_l$ is $-0.002$, $-0.008$,
 $-0.017$, and $-0.023$ predicted, against $+0.002$, $-0.005$, $-0.015$, and $-0.025$ measured. The flux part of $A$ and
-the layer part both grow in magnitude with $\Lambda$, with opposite signs, and their sum stays below $0.01$ in
-magnitude while each changes by $0.03$-$0.04$. This is why $A$ hardly depends on $\Lambda$. Written in terms of the vapor pressure instead,
+the layer part both grow in magnitude with $\Lambda$, with opposite signs, and their sum stays within $0.015$ of
+zero while each changes by $0.03$. This is why $A$ hardly depends on $\Lambda$. Written in terms of the vapor pressure instead,
 $m_1=q[K(p_{v1}+Rp_{4,v}\cos4\theta-\pi)]_4/c_l^2$, the relation gives $-0.009$ to $-0.012$. The two forms
 differ by the mismatch between the fourfold normal-stress jumps of the inner problem and of the drops: at
 $\Lambda=1/4$, $c_l^2\Gamma_4-\pi_4=0.0060$ against $R(p_{4,l}-p_{4,v})=0.0069$.
@@ -752,8 +761,8 @@ test is whether the two coefficients agree with their independent predictions. T
 $-3.0$, and $-6.6\times10^{-4}$, against the closure values $5.6$, $2.1$, $-3.1$, and $-7.4\times10^{-4}$; the
 plain fit is $0.7$--$2.1\times10^{-4}$ away. They also give $m_1^\Gamma=+0.0055$, $+0.0073$, $+0.0118$, and $+0.0133$,
 against $+0.0058$, $+0.0089$, $+0.0126$, and $+0.0143$ from the inner problem. The zero of $m_4$ moves from $0.218$
-(plain fit) to $0.199$, against $0.201$ from the closure. The asymptotic $A$ from these coefficients is $-0.006$ to
-$+0.005$.
+(plain fit) to $0.199$, against $0.201$ from the closure. The asymptotic $A$ from these coefficients is $-0.011$ to
+$-0.004$.
 \item \emph{Measured pressure.} With the drops' liquid pressure at each radius and $B$ fixed at its closure
 value, the inner problem reproduces $a_4R$ at every radius to within $0.015$. The linear fit that gives $A$ on
 the drops, applied to these predictions, returns $A_{\rm fit}^{\rm pred}$ of Table~\ref{tab:inner}, and a $B$
@@ -761,11 +770,11 @@ within $3.4\times10^{-4}$ of the fitted one.
 \item \emph{Self-consistent.} Equation~\eqref{eq:mR} with the drops' liquid tangential velocity as the only
 input reproduces $a_4R$ to within $0.016$.
 \item \emph{Drops alone.} With $B$ fixed at its closure value, the measured $a_4R-BR$ is not constant. It falls
-from $0.019$--$0.022$ at $R=20$ to between $-0.008$ and $+0.009$ at $R=60$.
+from $0.020$--$0.024$ at $R=20$ to between $-0.002$ and $+0.002$ at $R=60$.
 \end{itemize}
 The displacement $A\simeq0.03$ of Table~\ref{tab:large} is therefore an effective value for $R=20$--$60$. Its
-asymptotic value is predicted to be small: $A_\infty=-0.008$ to $+0.004$ with the measured liquid velocity,
-$-0.016$ to $-0.005$ with the predicted one, and $-0.006$ to $+0.005$ from the structured fit. For drops of radius $120$--$240$,
+asymptotic value is predicted to be small: $A_\infty=-0.013$ to $-0.006$ with the measured liquid velocity,
+$-0.015$ to $-0.005$ with the predicted one, and $-0.011$ to $-0.004$ from the structured fit. For drops of radius $120$--$240$,
 Eq.~\eqref{eq:mR} predicts $a_4R-BR$ between $-0.007$ and $+0.006$. The fitted $B$ is affected too: the same
 linear fit applied to the predictions lowers $B$ by $(3.5$--$3.9)\times10^{-4}$ at every $\Lambda$. That moves the
 zero of the closure flux of the inner family from $0.20$ to $0.22$, at the lower end of the range
@@ -792,7 +801,7 @@ We ran bubbles in the same boxes as the large drops ($R=20$--$60$, four initial 
 They confirm Eq.~\eqref{eq:inversion} (Table~\ref{tab:bubbles}). $B$ changes sign at every $\Lambda$, with
 magnitudes $85$--$92\%$ of the drops' where $B$ is large, and vanishes at $\Lambda=0.238$, close to the drops'
 $0.221$--$0.236$. The surface-of-tension term of the identity reverses, approaching its predicted value as $R$
-grows, and is within $5\%$ of it at $R=60$. The slip reverses, and the exterior pressure law holds to $0.5\%$.
+grows, and is within $0.009$ of it at $R=60$ ($0.002$ for $\Lambda\ge1/4$), with the Laplace coefficient of that radius. The slip reverses, and the exterior pressure law holds to $0.5\%$.
 
 \begin{table}
 \caption{Bubbles (vapor inside) against drops ($G=-5.5$, box $8R$, $R=20$--$60$). $B$ from linear fits of $a_4R$;
@@ -804,10 +813,10 @@ $Z_4/\sigma$, the drops' $-Z_4/\sigma$ with the sign reversed.}
 \begin{tabular}{lccccc}
 $\Lambda$ & $10^4B^{\rm b}$ & $10^4B^{\rm d}$ & $-10^4B_{\rm cl}^{\rm d}$ & layer & $Z_4/\sigma$\\
 \hline
-$1/8$  & $+16.8$ & $-19.7$ & $+15.8$ & $0.024$ & $0.025$\\
-$1/6$  & $+8.4$  & $-11.4$ & $+6.0$  & $0.033$ & $0.033$\\
-$1/4$  & $-1.4$  & $+2.3$  & $-8.7$  & $0.045$ & $0.044$\\
-$0.35$ & $-11.8$ & $+12.8$ & $-20.9$ & $0.055$ & $0.053$\\
+$1/8$  & $+16.8$ & $-19.7$ & $+14.7$ & $0.032$ & $0.023$\\
+$1/6$  & $+8.4$  & $-11.4$ & $+5.6$  & $0.036$ & $0.031$\\
+$1/4$  & $-1.4$  & $+2.3$  & $-8.1$  & $0.042$ & $0.041$\\
+$0.35$ & $-11.8$ & $+12.8$ & $-19.4$ & $0.047$ & $0.049$\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
@@ -864,16 +873,27 @@ unequal numbers. The incomplete average leaves up to $0.7\times10^{-4}$ in the m
 
 \emph{The remaining residual.} We compared each side's $1/R$ flux with the inner prediction at every radius,
 holding the order-one flux at the closure value and using the measured liquid pressure. After the offset
-correction the liquid side of the drops differs from the prediction by a constant: $-0.0025$ and $+0.0013$ at
-$\Lambda=1/4$ and $0.35$, constant in $R$ to $10^{-4}$, and $-0.003$ to $-0.005$ at $\Lambda=1/8$ and $1/6$, against
-predicted $m_1$ of $0.007$--$0.026$. The vapor side, where the measured flux is conserved only to
-$(1$--$2.5)\times10^{-4}$, drifts with $R$. The bubbles carry a large term of order $R^{-2}$ in the flux, $0.25$--$0.59$
-in units of $R^{-2}$, growing with $\Lambda$. With it, radii up to $60$ do not fix the bubbles' $1/R$ coefficient
-well enough to test the parity of the first-order error. That parity is fixed by symmetry: the first-order inner
-problem is linear in $\kappa$ and invariant under inversion, so an error of the first-order theory changes sign
-between a drop and a bubble, along the liquid-to-vapor normal. The bubbles' own near-interface flow changes the
-curvature response strongly ($\Gamma_4=-0.048$ with the bubble's liquid velocity against $+0.024$ with the drop's
-at $\Lambda=1/4$), and that is included.
+correction the liquid side of the drops differs from the prediction by $-0.004$, $-0.004$, $-0.0025$, and $+0.0013$,
+constant in $R$ to $2\times10^{-4}$ for $\Lambda\ge1/4$ and drifting by $0.0015$--$0.002$ for $\Lambda\le1/6$, against predicted values of $0.007$--$0.026$. The
+vapor side, where the measured flux is conserved only to $(1$--$2.5)\times10^{-4}$, drifts with $R$. The bubbles
+carry a large term of order $R^{-2}$, $0.25$--$0.59$ in units of $R^{-2}$, growing with $\Lambda$; it does not
+depend on the fit window of the exterior flow or on the few bubbles still moving.
+
+Both residuals trace back to the liquid tangential velocity $V$ that the inner family carries. The first-order
+prediction is linear in $V$ and steep: $\partial(Rm)/\partial V=-8.4$ to $-9.8$ for drops and $+8.6$ to $+9.7$ for bubbles
+($\Lambda=1/4$), so $10^{-4}$ in $V$ moves it by $0.001$. The strict expansion needs the order-one $V_0$
+of flat interfaces, whereas the families above used the drops' linear extrapolation, $14\%$ too large. With $V_0$,
+the drop residual at $\Lambda=1/4$ vanishes at every radius ($|{\rm resid}|\le10^{-4}$), and the others shift by
+$+0.002$ to $+0.0025$, to $-0.0024$ ($\Lambda=1/8$) and $+0.0037$ ($0.35$). For bubbles the same Marangoni
+construction, with the liquid outside, gives $V_0=-0.0015$, $-0.0021$, $-0.0029$, and $-0.0036$, within $4\%$
+of the bubbles' quadratic extrapolation. Their liquid velocity converges slowly, from $-0.0018$ at $R=18$ to
+$-0.0026$ at $R=59$ ($\Lambda=1/4$), and evaluating the family with the bubble's velocity at each radius removes the
+$R^{-2}$ term of the vapor side ($|{\rm resid}|\le6\times10^{-4}$) and half of that of the liquid side. The order-$1/R$
+tangential flow therefore enters at order $R^{-2}$ with a large coefficient, and a consistent account needs the
+inner problem at second order with that flow. Until then the $1/R$ flux is tested to about $0.003$ in $Rm$, and the
+parity of the first-order error cannot be measured on bubbles of radius up to $60$. That parity is fixed by symmetry:
+the first-order inner problem is linear in $\kappa$ and invariant under inversion, so an error of the first-order
+theory changes sign between a drop and a bubble, along the liquid-to-vapor normal.
 
 %======================================================================
 \section{Discussion}\label{sec:discussion}
@@ -912,16 +932,12 @@ convergence in $1/R$ (Sec.~\ref{sec:mechanism}) accounts for this difference: fi
 feedback predicts, the flux on the large drops vanishes at $0.199$, against $0.201$ for the closure computed on
 the same inner family.
 
-\emph{Open questions.} Three points remain open. (i) The order-$R^{-2}$ flux of bubbles and the small constant
-offset of the drops' $1/R$ flux, $-0.005$ to $+0.001$. Neither is a lattice-offset effect, which averages out to
-second order in the band; both need the curved inner problem at second order in $1/R$. (ii) A sharper prediction of the displacement. The inner problem with the outer liquid pressure gives the $1/R$
-flux and, with the order-one Marangoni flow of flat interfaces, $A_\infty$ without any input from the drops. The
-order-one liquid velocity comes out $10$--$17\%$ low, and $A_\infty$ is sensitive to it, so the closed value
-($-0.016$ to $-0.005$) and the value with the measured velocity ($-0.008$ to $+0.004$) differ by about $0.008$.
-The prediction $A_\infty\simeq0$ concerns the limit $R\to\infty$; at finite radius it is approached through
-the feedback. Two smaller discrepancies remain. The liquid- and vapor-pressure forms of the kinetic relation differ by up to $0.008$ in $m_1$. The mean
-Laplace jump of the drops ($\sigma=0.059$) is $7\%$ below the virial tension of flat interfaces ($0.0636$).
-(iii) In
+\emph{Open questions.} Two points remain open. (i) The second-order inner problem. The order-one tangential flow
+is predicted to a few percent, for drops and bubbles alike, but its $1/R$ part is large and feeds the flux at order
+$R^{-2}$ through the steep dependence of the curvature response on the liquid velocity. The inner problem at
+second order in $1/R$, carrying that flow, would fix the bubbles' $R^{-2}$ term, the remaining $\pm0.003$ in the
+drops' $1/R$ flux, and with them the asymptotic displacement, now $-0.015$ to $-0.005$. The liquid- and
+vapor-pressure forms of the kinetic relation, which differ by up to $0.008$ in $m_1$, should then agree. (ii) In
 three dimensions the slip and the tension anisotropy enter the leading-order outer balance with small but nonzero
 weights, which we have not computed from flat interfaces.
 
@@ -948,7 +964,8 @@ cancels at every order in the layer width; at order $1/R$ the drop is deformed b
 flux and by the orientation dependence of the position of the surface of tension, which flat interfaces
 predict and which the interaction stencil sets. The $1/R$ flux follows from the curved interface layer, expanded
 exactly along the lattice lines, and from the pressure that the slow liquid flow exerts on it; that flow is a
-Marangoni flow driven by the tension anisotropy of flowing flat interfaces, so no input from drops is needed. Its part of the
+Marangoni flow driven by the tension anisotropy of flowing flat interfaces, so no input from drops is needed; it
+matches drops and bubbles to a few percent once their slow convergence in $1/R$ is allowed for. Its part of the
 displacement cancels the surface-of-tension part to within $0.01$ at every $\Lambda$, which is why the
 displacement hardly depends on the relaxation. Because the flux feeds back on itself through the liquid pressure,
 with a coefficient of about $5.5$ lattice units, the $1/R$ expansion converges slowly. The displacement of about

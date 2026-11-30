@@ -10,7 +10,11 @@ S = json.load(open(ROOT / f"data/closure/curved_{lam}.json"))
 ot = {round(x["Lambda"], 4): x for x in json.load(open(ROOT / "data/closure/outer_tangential.json"))}[round(lam, 4)]
 U4, S4 = sc * ot["ut_l_inf"], ot["Rsrt_l_inf"]
 rows = []
-for x in S["rows"]:
+import os
+SUB = os.environ.get("ANGLES")
+for i, x in enumerate(S["rows"]):
+    if SUB is not None and str(i) not in SUB.split(","):
+        continue
     th = x["theta"]
     if np.degrees(th) > 42: continue
     cv = curved.Curved(th, lam, q=q); cv.family2(Jn0=x["Jhat"], Ufun=lambda t: U4 * np.sin(4 * t))
