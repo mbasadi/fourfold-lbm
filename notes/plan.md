@@ -818,3 +818,20 @@ Launched 19:35 UTC: spot c7a.16xlarge us-east-1b (~$0.86/h), i-0d553e0e553ca2b42
 `cloud/bubbles_jobs.sh` (same set as bigbox2: Lambda 0.125/0.1667/0.25/0.35, R 20/30/40/60, box 8R, four initial radii,
 densities swapped). Results to s3://torus-lbm-778812951108-use1/fourfold-lbm/bubbles/out/, DONE marker; resumable
 (pulls finished outputs first); self-terminates, hard limit 9 h. Expected ~4 h, ~$4.
+
+## Part 26 (2026-11-30): AWS bubble set analysed (`scripts/bubbles_aws_analyze.py`, `data/closure/bubbles_aws.json`)
+All 64 runs finished (instance self-terminated; DONE marker missing but all 64 outputs complete, sizes checked; ~4 h, ~$4).
+   Lambda  B bubble (fit)   B drop fit (closure)     A bubble  A drop   layer at R 60 (pred)   R p4,l vs 6mu(U-V)
+   1/8     +16.8e-4         -19.7e-4 (-15.8e-4)      +0.018    +0.030   +0.0240 (+0.0252)      0.5 %
+   1/6     +8.4e-4          -11.4e-4 (-6.0e-4)       +0.024    +0.033   +0.0329 (+0.0330)
+   1/4     -1.4e-4          +2.3e-4 (+8.7e-4)        +0.023    +0.031   +0.0445 (+0.0440)
+   0.35    -11.8e-4         +12.8e-4 (+20.9e-4)      +0.030    +0.037   +0.0554 (+0.0526)
+=> B flips sign at every Lambda (|B_b| = 85-92 % of |B_d| where large); zero of B_b 0.238 (drops 0.221-0.236).
+=> Surface-of-tension term reversed and quantitatively right (to 0-5 % at R 60; converges with R).
+=> Slip reverses (+0.016..+0.022 vs drops -0.016..-0.020). Exterior liquid pressure law exact.
+Flux: structured fit (alpha_b = 0.6 alpha = 3.2-3.4): m4 -6.8/-4.2/-1.0/+2.2e-4 vs -m4_closure -5.6/-2.1/+3.1/+7.4e-4;
+Gamma part -0.0034/-0.0057/-0.0064/-0.0082. Inner with the bubble's liquid velocity predicted -0.019 (1/8), -0.025 (1/4);
+drops' Gamma part +0.0055..+0.0133 (inner +0.0058..+0.0143). Taking the Gamma part as linear in the family's liquid
+velocity U: drops and bubbles give slope ~ -4.2 per unit U (Lambda 1/4), the inner problem -9.2: the inner problem
+overestimates the response of Gamma to the near-interface liquid tangential flow by ~2x (masked for drops, where it
+is evaluated at the drop's own U). Open: why; suspect the divergence of the family's tangential flow (dU/dtheta) term.
