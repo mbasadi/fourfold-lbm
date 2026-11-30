@@ -43,7 +43,9 @@ tension, which flat interfaces predict. Solving the curved interface layer to fi
 $1/R$ flux once the fourfold pressure of the slow liquid flow is included. The two parts of the displacement then
 nearly cancel, which explains why it hardly depends on the relaxation. Because that pressure contains the flux
 itself, the expansion in $1/R$ converges slowly: the displacement measured on drops of radius up to $60$ is an
-effective value, and its asymptotic value is predicted to be close to zero. A simpler criterion
+effective value, and its asymptotic value is predicted to be close to zero. Lattice inversion relates drops to bubbles, which reverse the size-independent anisotropy,
+and a parity argument traces the remaining discrepancy at finite size to lattice terraces, which add a correction
+of order $R^{-1/2}$. A simpler criterion
 from the steady states of flat interfaces predicts where the anisotropy vanishes.
 \end{abstract}
 
@@ -768,7 +770,83 @@ Eq.~\eqref{eq:mR} predicts $a_4R-BR$ between $-0.007$ and $+0.006$. The fitted $
 linear fit applied to the predictions lowers $B$ by $(3.5$--$3.9)\times10^{-4}$ at every $\Lambda$. That moves the
 zero of the closure flux of the inner family from $0.20$ to $0.22$, at the lower end of the range
 $0.221$--$0.236$ fitted on the drops. Part of the difference between the closure and the large drops in
-Table~\ref{tab:large} is therefore the same slow convergence.
+Table~\ref{tab:large} is therefore the same slow convergence. A further, non-analytic correction of order
+$R^{-1/2}$, due to the lattice terraces near the axes and the diagonals, is derived in the next subsection.
+
+\subsection{Drops and bubbles: two symmetry arguments}
+\emph{Inversion.} The lattice, the stencil and the TRT collision with Guo forcing are invariant under
+$\mathbf x\to-\mathbf x$, $\mathbf u\to-\mathbf u$. The flat steady state with liquid-to-vapor normal $-\mathbf n$ is
+therefore the inverted state with normal $\mathbf n$: it has the same kinetic coefficient, the same
+$\rho^\ast$, $K$, $\hat J$ and tension, and opposite tangential velocities and opposite position of the surface
+of tension along $\mathbf n$. For a bubble the outward normal points from vapor to liquid, so every order-one
+quantity defined along the outward normal changes sign:
+\begin{equation}
+m_4^{\rm b}=-m_4^{\rm d},\quad B^{\rm b}=-B^{\rm d},\quad Z^{\rm b}=-Z^{\rm d},
+\label{eq:inversion}
+\end{equation}
+where b and d denote bubble and drop, and the slip reverses. The identity $a_4=-\nu m/\sigma-Z_4/(\sigma R)$ holds for any interior and exterior phase,
+since the tangential velocities cancel from the two layer conditions in general. The liquid pressure outside a
+bubble is $R\,p_{4,l}=6\mu_l(U-V)$ instead of Eq.~\eqref{eq:pliq} (Appendix~\ref{app:outer}).
+
+We ran bubbles in the same boxes as the large drops ($R=20$--$60$, four initial radii, four values of $\Lambda$).
+They confirm Eq.~\eqref{eq:inversion} (Table~\ref{tab:bubbles}). $B$ changes sign at every $\Lambda$, with
+magnitudes $85$--$92\%$ of the drops' where $B$ is large, and vanishes at $\Lambda=0.238$, close to the drops'
+$0.221$--$0.236$. The surface-of-tension term of the identity reverses, approaching its predicted value as $R$
+grows, and is within $5\%$ of it at $R=60$. The slip reverses, and the exterior pressure law holds to $0.5\%$.
+
+\begin{table}
+\caption{Bubbles (vapor inside) against drops ($G=-5.5$, box $8R$, $R=20$--$60$). $B$ from linear fits of $a_4R$;
+$B^{\rm d}_{\rm cl}$: closure value for drops; layer term $a_4R+\nu Rm/\sigma$ of bubbles at $R=60$ against
+$Z_4/\sigma$, the drops' $-Z_4/\sigma$ with the sign reversed.}
+\label{tab:bubbles}
+\begin{ruledtabular}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+$\Lambda$ & $10^4B^{\rm b}$ & $10^4B^{\rm d}$ & $-10^4B_{\rm cl}^{\rm d}$ & layer & $Z_4/\sigma$\\
+\hline
+$1/8$  & $+16.8$ & $-19.7$ & $+15.8$ & $0.024$ & $0.025$\\
+$1/6$  & $+8.4$  & $-11.4$ & $+6.0$  & $0.033$ & $0.033$\\
+$1/4$  & $-1.4$  & $+2.3$  & $-8.7$  & $0.045$ & $0.044$\\
+$0.35$ & $-11.8$ & $+12.8$ & $-20.9$ & $0.055$ & $0.053$\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\emph{Parity of the first-order error.} The first-order inner problem is linear in $\kappa$ and invariant under
+inversion. A bubble is the same problem with $\kappa\to-\kappa$ and the inverted family, except for its own
+liquid tangential velocity and outer drives, which we include. The bubbles' near-interface flow changes the
+curvature response strongly: for $\Lambda=1/4$, $\Gamma_4=-0.048$ with the bubble's liquid velocity, against
+$+0.024$ with the drop's. Any error of the first-order theory must therefore change sign between a drop and a
+bubble when the flux is measured along the liquid-to-vapor normal. We compared each side's $1/R$ flux with the
+inner prediction at every radius, holding the order-one flux at the closure value and using the measured liquid
+pressure. Drops agree to within $0.007$ and bubbles to within $0.013$. The residual has the same sign for drops and
+bubbles, about $-12|\kappa|\hat J$, and changes sign with $\Lambda$ where $m_4$ does. A residual of this parity
+cannot come from the first-order theory. It cannot come from its dependence on the liquid velocity either, which
+does not change sign with $\Lambda$.
+
+\emph{Lattice terraces.} A term that depends on $|\kappa|$ only arises from the lattice itself. Between two
+lattice rows of spacing $d$ ($d=1$ along the axes, $1/\sqrt2$ along the diagonals) the orientation of a circle
+changes by $d/(R\theta)$ relative to its angle $\theta$ from the row direction. The flat-state description of each
+orientation, which treats the vicinal interface as uniform, needs $\theta^2R/d\gg1$. It fails within
+$|\theta|\lesssim\sqrt{d/R}$ of the axes and the diagonals, $7^\circ$--$13^\circ$ for $R=20$--$60$. There the interface is a
+few wide terraces, and the flux differs from that of the flat family next to the symmetry direction. This gives
+the fourfold flux a correction of order $R^{-1/2}$ that is even in $\kappa$:
+\begin{gather}
+m_4(R)-m_4=\gamma\,S\,R^{-1/2},\nonumber\\
+S=\frac{8q}{\pi}\Big[-\hat J(0^+)+2^{-1/4}\hat J\big(\tfrac{\pi}{4}^-\big)\Big],
+\label{eq:terrace}
+\end{gather}
+where $\gamma$ is of order one. If the breakdown regions carried no flux, $\gamma\simeq\langle\sqrt{2f}\rangle=0.94$
+would follow from the width of the central terrace, $f$ being the offset of the drop relative to the lattice rows.
+Fitting $c\sqrt R+b/R$ to the residuals of the 16 series (drops and bubbles, both sides, four $\Lambda$) gives
+$c/S=\gamma=0.29\pm0.08$, $0.39\pm0.19$, $0.32\pm0.38$, and $0.22\pm0.13$ for $\Lambda=1/8$, $1/6$, $1/4$, and $0.35$. The
+sign of $c$ follows that of $S$ in 15 of the 16 series. Over these four values of $\Lambda$, $S$ changes sign
+and varies by a factor of three, while $\gamma$ stays at about $0.3$.
+
+Three consequences follow. The $1/R$ inner theory is not contradicted by the drops or the bubbles. $B$, the limit
+$R\to\infty$, is unaffected, so the closure value stands. And $a_4R$ contains a term $-(\nu/\sigma)\gamma S\sqrt R$ in
+addition to the feedback of Eq.~\eqref{eq:mR}. Fits of $B$ and $A$ over $R=20$--$60$ mix it with the $1/R$ and $1/R^2$
+terms, and no fit over this range can separate them without the structure supplied here.
 
 %======================================================================
 \section{Discussion}\label{sec:discussion}
@@ -807,17 +885,16 @@ convergence in $1/R$ (Sec.~\ref{sec:mechanism}) accounts for this difference: fi
 feedback predicts, the flux on the large drops vanishes at $0.199$, against $0.201$ for the closure computed on
 the same inner family.
 
-\emph{Open questions.} Three points remain open. (i) The flux construction is accurate to about
-$10^{-4}$ in $m_4$. Fitted with the structure of Eq.~\eqref{eq:mR}, the large drops agree with it to
-$0.1$--$0.8\times10^{-4}$, but this rests on a fit over $R=20$--$60$; larger drops would test it without one.
-(ii) A sharper prediction of the displacement. The inner problem with the outer liquid pressure gives the $1/R$
+\emph{Open questions.} Three points remain open. (i) The coefficient $\gamma$ of the terrace term,
+Eq.~\eqref{eq:terrace}. It is fixed by the flux of vicinal interfaces whose steps stop interacting, that is by
+$\hat J(\theta)$ of flat states at small rational angles as $\theta\to0$. This is a computation on flat
+interfaces, not on drops; until it is done, $\gamma\simeq0.3$ is a fitted constant, with an upper bound of
+about $0.94$. (ii) A sharper prediction of the displacement. The inner problem with the outer liquid pressure gives the $1/R$
 flux and, with the order-one Marangoni flow of flat interfaces, $A_\infty$ without any input from the drops. The
 order-one liquid velocity comes out $10$--$17\%$ low, and $A_\infty$ is sensitive to it, so the closed value
 ($-0.016$ to $-0.005$) and the value with the measured velocity ($-0.008$ to $+0.004$) differ by about $0.008$.
-The prediction $A_\infty\simeq0$ is a statement about the limit $R\to\infty$, which drops of radius
-$120$--$240$ can test. The curvature response $\Gamma$ also depends strongly on how the liquid's tangential
-velocity varies along the interface. For drops this dependence nearly cancels against the outer pressure, but a
-configuration with a different outer flow would test it separately. Two smaller discrepancies remain. The liquid- and vapor-pressure forms of the kinetic relation differ by up to $0.008$ in $m_1$. The mean
+The prediction $A_\infty\simeq0$ concerns the limit $R\to\infty$; at finite radius it is approached through
+the feedback and the terrace term. Two smaller discrepancies remain. The liquid- and vapor-pressure forms of the kinetic relation differ by up to $0.008$ in $m_1$. The mean
 Laplace jump of the drops ($\sigma=0.059$) is $7\%$ below the virial tension of flat interfaces ($0.0636$).
 (iii) In
 three dimensions the slip and the tension anisotropy enter the leading-order outer balance with small but nonzero
@@ -851,7 +928,11 @@ displacement cancels the surface-of-tension part to within $0.01$ at every $\Lam
 displacement hardly depends on the relaxation. Because the flux feeds back on itself through the liquid pressure,
 with a coefficient of about $5.5$ lattice units, the $1/R$ expansion converges slowly. The displacement of about
 $0.03$ measured on drops of radius up to $60$ is an effective value, and the asymptotic value predicted is close to
-zero, a prediction that larger drops can test. The zero of the anisotropy, between $0.14$ and $0.43$ across the
+zero. Lattice inversion maps a drop onto a bubble at order one: the size-independent anisotropy and the
+surface-of-tension term change sign, as bubbles confirm. A parity argument then shows that the residual between
+the $1/R$ theory and drops and bubbles of radius up to $60$ cannot be a first-order error. It is a non-analytic
+correction of order $R^{-1/2}$ from the lattice terraces near the axes and the diagonals, whose structure follows
+from the geometry and whose sign follows the flux of the flat states next to those directions. The zero of the anisotropy, between $0.14$ and $0.43$ across the
 models, is estimated before any drop simulation from the entry of the diagonal steady state into the
 band of axis-normal states.
 
@@ -984,7 +1065,8 @@ Sec.~\ref{sec:mechanism}. With no slip and equal fluxes they reduce to $a_4=-\nu
 
 \emph{Liquid pressure and a liquid-only form.} Solving the liquid constants for $u_r=U\cos4\theta$ and
 $u_\theta=V\sin4\theta$ at $r=R$ gives the pressure $p_l=P\,r^4\cos4\theta$ with $RPR^4=-10\mu_l(U+V)$,
-Eq.~\eqref{eq:pliq}, and the stresses
+Eq.~\eqref{eq:pliq}. For an exterior liquid (a bubble) the constants $r^{-4}$, $r^{-2}$ give
+$R\,p_l(R)=6\mu_l(U-V)\cos4\theta$ and $R\Sigma_{rr,l}=-2\mu_l(4U+V)\cos4\theta$. The interior liquid has the stresses
 \begin{gather}
 R\Sigma_{rr,l}=\mu_l(8U+2V)\cos4\theta,\\
 R\Sigma_{r\theta,l}=\mu_l(2U+8V)\sin4\theta

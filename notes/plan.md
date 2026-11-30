@@ -899,3 +899,9 @@ Consequences: (i) the 1/R inner theory is not contradicted; (ii) B (R -> inf) is
 (iii) a4 R contains -(nu/sigma) gamma S sqrt(R): fits over R 20-60 of B and A are contaminated by it (and by the
 feedback); (iv) R <= 60 data cannot separate 1/R from R^-1/2 and R^-2 by fitting -- the structure has to come from
 theory, as here. Open: gamma from step physics (crossover when sqrt(d/R) < d/l, l the step interaction length > 27 lu).
+
+## Part 29 (2026-11-30): manuscript updated (16 pp.)
+New Sec. VII H "Drops and bubbles: two symmetry arguments": inversion theorem (eq. inversion), bubble Table IV, parity
+argument, lattice-terrace R^-1/2 term (eq. terrace, gamma = 0.3, 15/16 signs), consequences. Convergence subsection
+points to it; Appendix D gets the exterior Stokes formulas; open question (i) is now gamma (flat-state computation at
+small rational angles); (ii) trimmed; abstract and conclusions updated.
