@@ -45,7 +45,9 @@ nearly cancel, which explains why it hardly depends on the relaxation. Because t
 itself, the expansion in $1/R$ converges slowly: the displacement measured on drops of radius up to $60$ is an
 effective value, and its asymptotic value is predicted to be close to zero. Lattice inversion relates drops to bubbles, which reverse the size-independent anisotropy.
 The offset of each drop from the lattice rows adds a correction of order $R^{-1/2}$, which the static states of
-axis-normal interfaces predict without a free parameter and which vanishes on average over offsets. A simpler criterion
+axis-normal interfaces predict without a free parameter and which vanishes on average over offsets. The Laplace
+tension of large drops and bubbles tends to the virial tension of flat interfaces, which the predicted anisotropy
+uses. A simpler criterion
 from the steady states of flat interfaces predicts where the anisotropy vanishes.
 \end{abstract}
 
@@ -602,8 +604,8 @@ lies at $0.221$--$0.236$. The flux construction is therefore accurate to about $
 this, together with the difference between linear and quadratic extrapolation of $a_4$ (up to
 $3\times10^{-4}$), is the uncertainty of the intercept. Locally, the largest
 departures from the predicted profile, up to $4\times10^{-4}$ within a few degrees of the axis, change
-sign with $\Lambda$, as expected if the drop selects a lattice offset within the axis band rather than
-its average.
+sign with $\Lambda$. They come from the lattice offset of each drop near the axes, which an average over four
+initial radii does not fully remove (Sec.~\ref{sec:mechanism}\,H).
 
 \subsection{The displacement}
 Equation~\eqref{eq:Aexact} splits the displacement into a flux part and a layer part. The layer part
@@ -975,13 +977,16 @@ matches drops and bubbles to a few percent once their slow convergence in $1/R$ 
 displacement cancels the surface-of-tension part to within $0.01$ at every $\Lambda$, which is why the
 displacement hardly depends on the relaxation. Because the flux feeds back on itself through the liquid pressure,
 with a coefficient of about $5.5$ lattice units, the $1/R$ expansion converges slowly. The displacement of about
-$0.03$ measured on drops of radius up to $60$ is an effective value, and the asymptotic value predicted is close to
-zero. Lattice inversion maps a drop onto a bubble at order one: the size-independent anisotropy and the
+$0.03$ measured on drops of radius up to $60$ is an effective value, and the asymptotic value predicted is $-0.015$ to $-0.005$. The Laplace tension
+of drops and bubbles tends to the virial tension of flat interfaces from opposite sides, with a Tolman-type $1/R$
+correction; with this asymptotic tension the predicted anisotropy accounts for $86$--$97\%$ of the measured one in
+all five models. Lattice inversion maps a drop onto a bubble at order one: the size-independent anisotropy and the
 surface-of-tension term change sign, as bubbles confirm. The position of a drop relative to the lattice rows
 adds a correction of order $R^{-1/2}$. It follows without a free parameter from the band of static axis-normal
 interfaces and reproduces the spread of the flux and of $a_4R$ over offsets, with correlations of $0.97$ and $0.99$.
 Averaged over offsets it vanishes, to second order in the band, so the expansion in $1/R$ is not modified by the
-lattice. The zero of the anisotropy, between $0.14$ and $0.43$ across the
+lattice. What remains between theory and simulation at radii up to $60$, a term of order $R^{-2}$ that is large for
+bubbles, traces back to the $1/R$ part of the tangential flow and needs the interface layer at second order. The zero of the anisotropy, between $0.14$ and $0.43$ across the
 models, is estimated before any drop simulation from the entry of the diagonal steady state into the
 band of axis-normal states.
 
@@ -1207,7 +1212,11 @@ Appendix~\ref{app:kinetic}, a tangential force pair in the bulk phases is chosen
 vanishes in the half of the slab that contains the interface of interest. The velocities on each side of that
 interface are then uniform, as next to the interface of a drop, instead of the Couette flow of a plain slab.
 The members of the family carry the closure flux $\hat J(\theta)$, the drop's liquid tangential velocity
-$V_0\sin4\theta$, and a common liquid plateau.
+$V_0\sin4\theta$, and a common liquid plateau. With a through-flux, the momentum-flux jump $j_n[u_t]$ at the
+interface would otherwise put a shear into the liquid bulk; a third tangential force, localized at the interface,
+absorbs it so that both bulks are shear-free. Without it the extrapolated $\Gamma$ depends on the extrapolation
+window through its mean and $\cos8\theta$ parts; the $\cos4\theta$ projections that enter $m_1$ change by less
+than $5\times10^{-4}$.
 
 \emph{First order.} Write $\rho=\rho_0(\varphi;\theta)+\kappa\rho_1$ and $\J=\J_0+\kappa\J_1$. On the line through
 a point $(\varphi,\theta)$ along $\e$, the $j$th lattice point lies at
@@ -1241,6 +1250,25 @@ makes the family non-smooth, and we use the symmetry $\theta\to\pi/2-\theta$ ins
 near-interface flow is not universal. A viscous normal stress $\tau$ supplied on one side only, by mass sources
 that reach the interface, shifts the zero-flux vapor pressure by $-0.15\tau$ from the liquid side and by
 $-0.84\tau$ from the vapor side. The order-one state must therefore carry the drop's own flows.
+
+\emph{Second order.} Carried one order further, the $j$th point of the line lies at
+$\varphi+jc+\frac12\kappa j^2p^2-\frac12\kappa^2j^2p^2(\varphi+jc)$ with orientation $\theta+\kappa jp-\kappa^2jp(\varphi+jc)$,
+$p=\mathbf t\cdot\e$. The $O(\kappa^2)$ part of a field along the line is
+\begin{multline}
+-\tfrac12j^2p^2\,[\varphi\partial_\varphi g]-jp\,[\varphi\partial_\theta g]+\tfrac18j^4p^4\,\partial_\varphi^2g\\
++\tfrac12j^3p^3\,\partial_\varphi\partial_\theta g+\tfrac12j^2p^2\,\partial_\theta^2g,
+\end{multline}
+with every term evaluated at $\varphi+jc$, and $\sum_jj^mf_je^{jD}$ is the $m$th derivative of $f$; the force stencil
+takes the same form with $j=1$. For bent lattice fields this source reproduces the second-order residual of the
+lattice equations to $1\%$ at $9^\circ$ and $27^\circ$ (Richardson extrapolation from $R=200$ and $400$). The
+second-order problem adds to it the first-order operator acting on the first-order fields and the second variation of
+the flat equations; the first-order fields are solved at $\theta$ and $\theta\pm2\times10^{-3}$ with the drop's
+first-order flux, liquid velocity and shears imposed. The family must meet its targets to round-off, since second
+differences in $\theta$ amplify any error by $10^5$. The second-order bulk fields grow as cubic polynomials in
+$\varphi$ (the Taylor expansion of the outer flow), so they are extrapolated with cubic fits in a slab of $192$
+lattice units; the liquid-density shift is then stable to $1\%$ in the fit range. Its dependence on $\theta$ is
+irregular and large within a few degrees of the axis ($-31$ at $2^\circ$, between $-1.1$ and $+1.1$ from
+$3.5^\circ$ to $41^\circ$ at $\Lambda=1/4$), where the expansion in $\kappa$ is non-uniform.
 
 \emph{Layer moment and projection.} For the continuous states the populations follow from the fields with
 real shifts, and the link-spread stress from a convolution with a box of one link; $\sigma$ and the layer

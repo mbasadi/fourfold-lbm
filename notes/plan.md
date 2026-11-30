@@ -977,3 +977,9 @@ from 7 angles is not meaningful yet. V1 sensitivity (slab 128): dGamma2/dV1 ~ -1
 **Not settled.** Needed: denser angles with a smoothness check of the family's second derivatives (different h, slab), and a
 matched treatment of the near-axis region (lattice-offset theory carried to second order in kappa), or large drops (R 80-120)
 to measure the R^-2 term directly. Data: data/closure/inner2_0.25.jsonl (slab 192 runs), inner2_0.25_tests.jsonl, _lin.jsonl.
+
+## Part 33 (2026-11-30): manuscript audit (18 pp.)
+Added: abstract sentence on the Laplace/virial tension; Sec VII D local axis departures attributed to lattice offsets
+(VII H); conclusions: A_inf -0.015..-0.005, Tolman-type Laplace convergence and 86-97 % of the anisotropy with sigma_inf,
+the remaining R^-2 term traced to the 1/R tangential flow; Appendix F: third tangential force (CFanSlab3) and its
+effect, and a "Second order" paragraph (expansion formulas, bent-field check, numerical requirements, Gamma2 results).
