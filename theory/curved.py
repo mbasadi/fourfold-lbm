@@ -69,11 +69,14 @@ class Curved:
     def member2(self, theta, rho_target=None, Jn0=0.0, Ul=0.0):
         """Zero-shear member: liquid velocity next to interface 1 = Ul (tangential), liquid plateau = rho_target
         (or through-flux Jn0). Targets reached by linear interpolation in (Jn, Jt)."""
-        fs = cflat.CFanSlab2(theta, L=self.L, h=self.h, lam=self.lam, q=self.q, stencil=self.stencil)
+        cls = cflat.CFanSlab3 if getattr(self, "fam3", False) else cflat.CFanSlab2
+        fs = cls(theta, L=self.L, h=self.h, lam=self.lam, q=self.q, stencil=self.stencil)
         r_s, J_s, e = fs.solve_static()
         c1 = fs.right_interface(r_s)
         fs.pin = (c1, r_s[c1])
         fs.ws = fs.slope_weights(c1 * fs.h)
+        if hasattr(fs, "set_interface"):
+            fs.set_interface(c1 * fs.h)
         mass = r_s.sum()
 
         def obs(r, J):
@@ -322,7 +325,8 @@ class Curved:
         self.r1, self.J1, self.amps, self.lin_resid = r1, J1, sol[3 * n:], resid
         return self.measure()
 
-    def extrap_weights(self, side, d0=10.0, d1=18.0, which=0):
+    def extrap_weights(self, side, d0=None, d1=None, which=0):
+        d0 = getattr(self, 'ext_d0', 10.0) if d0 is None else d0; d1 = getattr(self, 'ext_d1', 18.0) if d1 is None else d1
         z = self.fs.z
         dz = ((z - self.z0) + self.L / 2) % self.L - self.L / 2
         sel = (side * dz > d0) & (side * dz < d1)
@@ -331,7 +335,8 @@ class Curved:
         w[sel] = np.linalg.pinv(X)[which]
         return w
 
-    def extrap(self, f, side, d0=10.0, d1=18.0):
+    def extrap(self, f, side, d0=None, d1=None):
+        d0 = getattr(self, 'ext_d0', 10.0) if d0 is None else d0; d1 = getattr(self, 'ext_d1', 18.0) if d1 is None else d1
         z = self.fs.z
         dz = ((z - self.z0) + self.L / 2) % self.L - self.L / 2
         sel = (side * dz > d0) & (side * dz < d1)

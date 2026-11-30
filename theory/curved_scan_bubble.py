@@ -4,7 +4,9 @@ fields are those of the code with kappa_code = -1/R. Usage: curved_scan_bubble.p
 import json, sys
 from pathlib import Path
 import numpy as np
-import curved
+import curved, os
+FAM3 = os.environ.get('FAM3') == '1'
+TAG = 'f3' if FAM3 else ''
 ROOT = Path(__file__).resolve().parents[1]
 NU = 1 / 6
 lam, Vb = float(sys.argv[1]), float(sys.argv[2]); q = 2 * lam
@@ -16,11 +18,11 @@ for x in S["rows"]:
     if np.degrees(th) > 42:
         continue
     thc = th + np.pi
-    cv = curved.Curved(thc, lam, q=q)
+    cv = curved.Curved(thc, lam, q=q); cv.fam3 = FAM3
     cv.family2(Jn0=x["Jhat"], Ufun=lambda t: Uc * np.sin(4 * t))
     rl = cv.plateau_l(cv.fs, cv.r0)
     cv.shear_slope_l = Uc * np.sin(4 * thc)   # shear of the liquid next to the bubble: small; translation-like part only
     o = cv.solve()
     rows.append(dict(theta=th, K=x["K"], Jhat=x["Jhat"], Gamma=o["d_rho_l"], dp_v=o["dp_v"], laplace=o["laplace"], dJ_l=o["dJn_l"], dJ_v=o["dJn_v"]))
     print(f"bubble Lambda {lam} theta {np.degrees(th):5.1f}: Gamma_code {o['d_rho_l']:.4f} dp_v {o['dp_v']:+.4f} laplace {o['laplace']:.4f} dJ_l {o['dJn_l']:+.4f}", flush=True)
-json.dump(dict(Lambda=lam, V_b=Vb, rows=rows), open(ROOT / f"data/closure/curved_bubble_{lam}.json", "w"), indent=1)
+json.dump(dict(Lambda=lam, V_b=Vb, rows=rows), open(ROOT / f"data/closure/curved_bubble{TAG}_{lam}.json", "w"), indent=1)

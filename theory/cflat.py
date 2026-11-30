@@ -193,3 +193,44 @@ class CFanSlab2(CFanSlab):
         err = np.abs(self.residual2(x, mass)).max()
         self.A, self.B = x[-2], x[-1]
         return x[: self.n], x[self.n:3 * self.n].reshape(2, self.n), x[-2], x[-1], err
+
+
+class CFanSlab3(CFanSlab2):
+    """CFanSlab2 with a third, tangential force C (psi_1 - psi_v) t, psi_1 a narrow bump at interface 1: it absorbs
+    the O(1) inertial momentum-flux jump j_n * slip at the interface, so that BOTH bulks next to interface 1 are
+    shear-free (liquid slope 10-18 lu inside and vapour slope 10-18 lu outside both zero). On a drop that jump is of
+    second order in the anisotropy and is carried by the outer flow; in the flat family it would otherwise put an
+    O(1) shear into one bulk, which the curvature expansion turns into z-dependent first-order sources."""
+
+    def __init__(self, theta, **kw):
+        super().__init__(theta, **kw)
+        self.C = 0.0
+        self.psi1 = np.zeros(self.n)
+
+    def set_interface(self, z1, width=1.0):
+        d = (self.z - z1 + self.L / 2) % self.L - self.L / 2
+        g1 = np.exp(-0.5 * (d / width) ** 2); g1 /= g1.sum()
+        dv = (self.z - 0.0 + self.L / 2) % self.L - self.L / 2
+        gv = np.exp(-0.5 * (dv / 3.0) ** 2); gv /= gv.sum()
+        self.psi1 = g1 - gv
+        self.ws_l = self.slope_weights(z1, -18.0, -10.0)
+
+    def force(self, r):
+        return super().force(r) + self.C * self.psi1[None, :] * self.th[:, None]
+
+    def residual3(self, x, mass):
+        n = self.n
+        self.C = x[-1]
+        y = x[:-1]
+        res = self.residual2(y, mass)
+        J = y[n:3 * n].reshape(2, n)
+        return np.concatenate([res, [self.ws_l @ (self.th @ J)]])
+
+    def solve2(self, r0, J0, A0, B0, mass, Jn, Jt):
+        self.Jn, self.Jt = Jn, Jt
+        x0 = np.concatenate([r0, J0.ravel(), [A0, B0, self.C]])
+        sol = root(self.residual3, x0, args=(mass,), method="hybr", options={"xtol": 1e-14, "maxfev": 400000})
+        x = sol.x
+        err = np.abs(self.residual3(x, mass)).max()
+        self.A, self.B, self.C = x[-3], x[-2], x[-1]
+        return x[: self.n], x[self.n:3 * self.n].reshape(2, self.n), x[-3], x[-2], err

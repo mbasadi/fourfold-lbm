@@ -835,3 +835,35 @@ drops' Gamma part +0.0055..+0.0133 (inner +0.0058..+0.0143). Taking the Gamma pa
 velocity U: drops and bubbles give slope ~ -4.2 per unit U (Lambda 1/4), the inner problem -9.2: the inner problem
 overestimates the response of Gamma to the near-interface liquid tangential flow by ~2x (masked for drops, where it
 is evaluated at the drop's own U). Open: why; suspect the divergence of the family's tangential flow (dU/dtheta) term.
+
+## Part 27 (2026-11-30): tracking the 1/R error
+1. The "factor 2 in the U-sensitivity" (part 26) was a fitting artefact: average fluxes + incomplete structure.
+   `scripts/gamma_eff.py`, `scripts/side_compare.py`: with m4 fixed by the closure (bubbles -m4, exact by inversion;
+   dJhat/dU of flat states ~ -0.003, negligible) and the measured liquid-pressure drive at each R, each side's 1/R
+   flux vs the inner prediction (Gamma part + side term, each geometry with its own family): drops within
+   -0.006..+0.007, bubbles -0.013..+0.010; bubble liquid side has large 1/R^2 terms (slopes 0.24-0.59), vapour side flat.
+   Residual (measured - inner, sides averaged): odd part (drop - bubble)/2 = -0.0068, -0.0037, +0.0038, +0.0067
+   = -(12 +- 3) m4; even part +0.001, +0.001, -0.004, -0.003.
+2. Cause: the inner first-order fields are not linear in the bulk when the order-one family carries the through-flux.
+   Lambda 0.35, theta 2 deg, extrapolation window 6-12 / 10-18 / 14-22 lu: Gamma 0.531 / 0.483 / 0.437, dJ_l +0.024 /
+   -0.017 / -0.056; with Jn0 = 0: Gamma 0.537 / 0.530 / 0.532 (window-independent). The flux-carrying zero-shear
+   family (CFanSlab2) zeroes only the vapour shear; the O(1) momentum-flux jump j_n * slip at the interface then puts
+   a shear/curvature into the liquid bulk, its theta-derivative gives z-dependent first-order sources, and the
+   extrapolated Gamma / side fluxes depend on the window -- an error proportional to the flux, i.e. to m4.
+3. Fix: `cflat.CFanSlab3` (Curved.fam3): a third tangential force at interface 1 absorbs j_n * slip so both bulks are
+   shear-free. Same case: Gamma 0.522 / 0.515 (10-18 / 14-22), dJ_l +0.022 / +0.011 (5x less window dependence);
+   flux part of Gamma -0.008..-0.016 instead of -0.047. (Grid-scale (Nyquist) oscillation of J_t near the interface
+   noted; it averages out in the fits.) Rerunning the drop and bubble scans with fam3 (FAM3=1 -> curved2f3_*,
+   curved_bubblef3_*), then side_compare with TAG=f3.
+4. Result of the fam3 rescans (drops all four Lambda; bubbles 1/8, 0.35): the window artefact sits in the mean and
+   cos 8 theta parts of Gamma(theta) and dJ(theta) (fam2 Gamma(theta) has a spurious bump at 13-17 deg; fam3 is smooth
+   and monotonic), but the cos 4 theta projections that enter m1 change by < 0.0005 (drop Gamma part +0.0058 ->
+   +0.0062 at 1/8, +0.0143 -> +0.0148 at 0.35; bubble -0.0193 -> -0.0190, -0.0337 -> -0.0336). So it is a real defect
+   of the family, now fixed, but NOT the source of the 1/R residual.
+5. What remains: residual = -(12 +- 3) m4 in each geometry's own outward m4, i.e. a reduction of the reduced flux
+   along the liquid -> vapour normal by ~12/R for drops and bubbles alike. A first-order inner effect is odd in kappa,
+   so the term must couple the curvature to a quantity that also flips between drop and bubble in the code frame --
+   the order-one liquid tangential velocity is the only one (U_code -0.002 drop, +0.0023 bubble). Candidates to test:
+   (a) inner response to U at fixed flux (scan U with the flux family, fam3); (b) mismatch of the inner vapour
+   normal-flux slope (0.0064 vs outer 0.0048-0.0081 at Lambda 1/4; contains -kappa J0 spreading); (c) the
+   kinetic-relation form (pressure vs normal stress weights -0.15/-0.84 of part 13).

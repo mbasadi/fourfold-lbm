@@ -5,7 +5,9 @@ Usage: curved_scan2.py LAMBDA [...]  -> data/closure/curved2_<Lambda>.json"""
 import json, sys
 from pathlib import Path
 import numpy as np
-import curved
+import curved, os
+FAM3 = os.environ.get('FAM3') == '1'
+TAG = 'f3' if FAM3 else ''
 ROOT = Path(__file__).resolve().parents[1]
 NU = 1 / 6
 for lam in map(float, sys.argv[1:]):
@@ -18,7 +20,7 @@ for lam in map(float, sys.argv[1:]):
         th = x["theta"]
         if np.degrees(th) > 42:
             continue
-        cv = curved.Curved(th, lam, q=q)
+        cv = curved.Curved(th, lam, q=q); cv.fam3 = FAM3
         cv.family2(Jn0=x["Jhat"], Ufun=lambda t: U4 * np.sin(4 * t))
         rl = cv.plateau_l(cv.fs, cv.r0)
         cv.shear_slope_l = S4 * np.sin(4 * th) / (rl * NU) + U4 * np.sin(4 * th)
@@ -28,4 +30,4 @@ for lam in map(float, sys.argv[1:]):
         rows.append(row)
         print(f"Lambda {lam} theta {np.degrees(th):6.2f}: Gamma {row['Gamma']:.4f} laplace {row['laplace']:.4f} "
               f"dJ_l {row['dJ_l']:+.4f} dJ_v {row['dJ_v']:+.4f} (old Gamma {x['Gamma_flux']:.4f})", flush=True)
-    json.dump(dict(Lambda=lam, rows=rows), open(ROOT / f"data/closure/curved2_{lam}.json", "w"), indent=1)
+    json.dump(dict(Lambda=lam, rows=rows), open(ROOT / f"data/closure/curved2{TAG}_{lam}.json", "w"), indent=1)
