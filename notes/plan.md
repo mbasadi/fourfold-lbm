@@ -867,3 +867,12 @@ is evaluated at the drop's own U). Open: why; suspect the divergence of the fami
    (a) inner response to U at fixed flux (scan U with the flux family, fam3); (b) mismatch of the inner vapour
    normal-flux slope (0.0064 vs outer 0.0048-0.0081 at Lambda 1/4; contains -kappa J0 spreading); (c) the
    kinetic-relation form (pressure vs normal stress weights -0.15/-0.84 of part 13).
+6. Can R <= 60 data separate the candidates? Fitting each side-resolved residual series with a + b/R (1/R term) or
+   with a + eps m4 R (an O(1) closure error of relative size eps) fits the drops equally well (max residuals 0.0003-0.0008
+   vs 0.0000-0.0007); with a + eps m4 R the drop intercepts move onto the inner predictions (vapour side
+   0.0061/0.0046/0.0055/0.0035 vs 0.0046/0.0049/0.0043/0.0030), but eps differs between the liquid and vapour sides
+   (-0.08..+0.06 vs -0.16..-0.04), so it is not a pure O(1) error either. Bubbles fit only a + b/R. The structured fit
+   of part 22 put the drops' m4 at 0.87-0.96 of the closure. Conclusion: with R = 20-60 the 12 m4 residual cannot be
+   assigned between a 1/R term the inner problem misses, a ~10 % error in the O(1) closure flux, and 1/R^2 terms
+   (alpha/R = 0.09-0.27 for drops; larger for bubbles). Decisive test: drops (and bubbles) at R ~ 120 for Lambda 1/8
+   and 0.35, where m4 is largest.
