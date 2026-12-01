@@ -59,7 +59,7 @@ def set_extrap(nd, deg=1, d0=10.0, d1=18.0):
     nd.extrap_weights, nd.extrap = weights, extrap
 
 
-def solve_bordered(nd, C, flux_target=0.0, ut_l_target=None, shear_slope_l=None, shear_slope_v=None, pin="equimolar"):
+def solve_bordered(nd, C, flux_target=0.0, ut_l_target=None, shear_slope_l=None, shear_slope_v=None, pin="equimolar", flux_w=None):
     """curved.Curved.solve with a given (windowed) source C and a prescribed mean through-flux."""
     fs = nd.fs
     n = fs.n
@@ -104,9 +104,14 @@ def solve_bordered(nd, C, flux_target=0.0, ut_l_target=None, shear_slope_l=None,
         drho = np.fft.ifft(1j * fs.kk * np.fft.fft(nd.r0)).real
         c = np.zeros(M.shape[1]); c[:n] = drho * np.exp(-0.5 * (zz / 3.0) ** 2)
     rows.append(c); rhs.append(0.0)
-    c = np.zeros(M.shape[1]); wl, wv = nd.extrap_weights(-1), nd.extrap_weights(+1)
+    c = np.zeros(M.shape[1])
+    if flux_w is None:
+        wl, wv = nd.extrap_weights(-1), nd.extrap_weights(+1)
+        wsum = 0.5 * (wl + wv)
+    else:
+        wsum = flux_w
     for comp in range(2):
-        c[n + comp * n:2 * n + comp * n] = 0.5 * nh[comp] * (wl + wv)
+        c[n + comp * n:2 * n + comp * n] = nh[comp] * wsum
     rows.append(c); rhs.append(flux_target)
     if shear_slope_l is not None:
         c = np.zeros(M.shape[1]); ws = nd.extrap_weights(-1, which=1); rl = nd.plateau_l(fs, nd.r0)
@@ -190,6 +195,13 @@ def run(lam, th0, V0, J0fun, J1fun, V1, S4, Vv0, Sv, h=2e-3, verbose=True, win=2
     NL = (cp + cm - 2 * c0) / (2 * eps**2)
     w = nd0.window(); W3 = np.concatenate([w, w, w])
     S2 = (C2 + dC1 + NL) * W3
+    if os.environ.get("KCUT"):
+        # remove lattice-commensurate components (k n ~ 2 pi (p, q)), which are near-null modes of the continuous
+        # flat equations at orientations close to a rational one (bulk_modes.py) and alias to high grid wavenumbers
+        kc = float(os.environ["KCUT"]); msk = (np.abs(fs0.kk) < kc).astype(float)
+        nn = fs0.n
+        S2 = np.concatenate([np.fft.ifft(np.fft.fft(S2[i * nn:(i + 1) * nn]) * msk).real for i in range(3)])
+        C2, dC1, NL = [np.concatenate([np.fft.ifft(np.fft.fft((X * W3)[i * nn:(i + 1) * nn]) * msk).real for i in range(3)]) / np.where(W3 > 0, W3, 1) for X in (C2, dC1, NL)]
     set_extrap(nd0, deg=EXT2[0], d0=EXT2[1], d1=EXT2[2])
     PIN2 = os.environ.get("PIN2", "local")
     # second-order tangential conditions from the outer flow: slopes of u_t2 (per kappa^2) on each side,
@@ -198,17 +210,50 @@ def run(lam, th0, V0, J0fun, J1fun, V1, S4, Vv0, Sv, h=2e-3, verbose=True, win=2
     if os.environ.get("TANG2"):
         bl, bv = (float(v) for v in os.environ["TANG2"].split(","))
         kw2 = dict(shear_slope_l=bl * np.sin(4 * th0), shear_slope_v=bv * np.sin(4 * th0))
-    o2 = solve_bordered(nd0, S2, flux_target=0.0, pin=PIN2, **kw2)
+    fw, ftarget = None, 0.0
+    if os.environ.get("FLUXC"):
+        # matched flux: in the bulk dJn/dphi = -2 S_mass (checked); continue S_mass polynomially (quadratic fit 8-30 lu)
+        # to the interface on each side, J_c = Jn + 2 int_0^phi S_fit; zero matched flux <=> mean_w Jn = -2 mean_w P
+        zz = ((fs0.z - z0) + nd0.L / 2) % nd0.L - nd0.L / 2
+        Sm = S2[:fs0.n]
+        fw = np.zeros(fs0.n); Pbar = 0.0
+        for side in (-1, 1):
+            sel_f = (side * zz > 8) & (side * zz < 30)
+            cpoly = np.polyfit(zz[sel_f], Sm[sel_f], 2)
+            P = np.polyval(np.polyint(cpoly), zz)
+            sel = (side * zz > 10) & (side * zz < 26)
+            fw[sel] += 0.5 / sel.sum()
+            Pbar += 0.5 * P[sel].mean()
+        ftarget = -2 * Pbar
+    o2 = solve_bordered(nd0, S2, flux_target=ftarget, pin=PIN2, flux_w=fw, **kw2)
+    if fw is not None:
+        Jn2 = nd0.fs.nh @ nd0.J1
+        res_extra = {}
+        for side, nm in ((-1, "l"), (1, "v")):
+            sel_f = (side * zz > 8) & (side * zz < 30); cpoly = np.polyfit(zz[sel_f], Sm[sel_f], 2)
+            P = np.polyval(np.polyint(cpoly), zz); sel = (side * zz > 10) & (side * zz < 26)
+            Jc = Jn2 + 2 * P
+            res_extra[f"Jc_{nm}"] = float(Jc[sel].mean()); res_extra[f"Jc_{nm}_spread"] = float(np.ptp(Jc[sel]))
     if os.environ.get("SAVE"):
         np.savez(os.environ["SAVE"], z=nd0.fs.z - z0, r2=nd0.r1, J2=nd0.J1, nh=nd0.fs.nh, th=nd0.fs.th, S2=S2,
                  r1=P1[0]["r"], J1=P1[0]["J"], r0=r0, J0=J0)
     res = dict(theta=th0, V0=V0, V1=V1, J0=J0fun(th0), J1=J1fun(th0), Gamma1=o1["d_rho_l"], dJ1_l=o1["dJn_l"], dJ1_v=o1["dJn_v"],
+               ut1_l=o1.get("ut1_l0"), ut1_v=o1.get("ut1_v0"),
                Gamma2=o2["d_rho_l"], dJ2_l=o2["dJn_l"], dJ2_v=o2["dJn_v"], dp_v2=o2["dp_v"], laplace2=o2["laplace"],
                resid2=nd0.lin_resid, parts=dict(C2=float(np.abs(C2 * W3).max()), dC1=float(np.abs(dC1 * W3).max()), NL=float(np.abs(NL * W3).max())))
     # split of Gamma2 by source piece (linear problem)
     for name, S in (("C2", C2 * W3), ("dC1", dC1 * W3), ("NL", NL * W3)):
-        res[f"Gamma2_{name}"] = solve_bordered(nd0, S, flux_target=0.0, pin=PIN2)["d_rho_l"]
+        if fw is not None:
+            Smp = S[:fs0.n]; Pb = 0.0
+            for side in (-1, 1):
+                sel_f = (side * zz > 8) & (side * zz < 30); cp_ = np.polyfit(zz[sel_f], Smp[sel_f], 2)
+                Pp = np.polyval(np.polyint(cp_), zz); sel = (side * zz > 10) & (side * zz < 26); Pb += 0.5 * Pp[sel].mean()
+            res[f"Gamma2_{name}"] = solve_bordered(nd0, S, flux_target=-2 * Pb, pin=PIN2, flux_w=fw)["d_rho_l"]
+        else:
+            res[f"Gamma2_{name}"] = solve_bordered(nd0, S, flux_target=0.0, pin=PIN2)["d_rho_l"]
     res["tang2"] = os.environ.get("TANG2", "")
+    if fw is not None:
+        res.update(res_extra); res["fluxc"] = True; res["kcut"] = os.environ.get("KCUT", "")
     if verbose:
         print(f"   second order: Gamma2 {res['Gamma2']:+.4f} (C2 {res['Gamma2_C2']:+.4f}, C1'P1 {res['Gamma2_dC1']:+.4f}, N''P1P1 {res['Gamma2_NL']:+.4f})"
               f" dJ2_l {res['dJ2_l']:+.4f} dJ2_v {res['dJ2_v']:+.4f} resid {res['resid2']:.1e}", flush=True)

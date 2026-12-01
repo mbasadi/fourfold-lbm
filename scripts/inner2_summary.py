@@ -20,8 +20,8 @@ cur = json.load(open(D / f"curved_{lam}.json"))["rows"]; thc = np.array([x["thet
 out = {}
 for V1 in sorted({round(r["V1"], 6) for r in rows}):
     LS = float(sys.argv[2]) if len(sys.argv) > 2 else 192.0
-    rr = sorted([r for r in rows if round(r["V1"], 6) == V1 and abs(r.get("h", 2e-3) - 2e-3) < 1e-9 and r.get("L", 128) == LS],
-                key=lambda r: r["theta"])
+    rr = sorted([r for r in rows if round(r["V1"], 6) == V1 and abs(r.get("h", 2e-3) - 2e-3) < 1e-9 and r.get("L", 128) == LS
+                 and r.get("fluxc") and r.get("kcut") and not r.get("tang2")], key=lambda r: r["theta"])
     if len(rr) < 3:
         continue
     seen = {}
@@ -29,13 +29,14 @@ for V1 in sorted({round(r["V1"], 6) for r in rows}):
     rr = [seen[k] for k in sorted(seen)]
     th = np.array([r["theta"] for r in rr]); K = ext(thc, Kc)
     G2 = ext(th, np.array([r["Gamma2"] for r in rr]))
-    bl = -q * kin(K, G2) + q * amp4(ext(th, np.array([r["dJ2_l"] for r in rr])))
-    bv = -q * kin(K, G2) + q * amp4(ext(th, np.array([r["dJ2_v"] for r in rr])))
+    # matched side fluxes (bulk mass-source integral), averaged zero by construction
+    bl = -q * kin(K, G2) + q * amp4(ext(th, np.array([r["Jc_l"] for r in rr])))
+    bv = -q * kin(K, G2) + q * amp4(ext(th, np.array([r["Jc_v"] for r in rr])))
     out[V1] = dict(theta=th.tolist(), Gamma2=[r["Gamma2"] for r in rr], parts={k: [r[f"Gamma2_{k}"] for r in rr] for k in ("C2", "dC1", "NL")},
-                   dJ2_l=[r["dJ2_l"] for r in rr], b_l=bl, b_v=bv, Gamma2_4=amp4(G2))
+                   dJ2_l=[r["Jc_l"] for r in rr], b_l=bl, b_v=bv, Gamma2_4=amp4(G2))
     print(f"V1 {V1:+.3f}: angles {np.round(np.degrees(th), 1)}")
     print(f"   Gamma2 {np.round([r['Gamma2'] for r in rr], 3)}  (C2 {np.round([r['Gamma2_C2'] for r in rr], 3)}, C1'P1 {np.round([r['Gamma2_dC1'] for r in rr], 3)}, NL {np.round([r['Gamma2_NL'] for r in rr], 3)})")
-    print(f"   dJ2_l {np.round([r['dJ2_l'] for r in rr], 3)}")
+    print(f"   matched side flux J_l {np.round([r['Jc_l'] for r in rr], 3)}")
     print(f"   predicted R^-2 coefficient of R m: liquid side {bl:+.3f}, vapour side {bv:+.3f}")
 vs = json.load(open(D / "v0_consistency.json")); vv = [x for x in vs if x["kind"] == "drop" and abs(x["Lambda"] - lam) < 1e-3]
 if vv:
