@@ -24,7 +24,7 @@ out = {}
 for V1 in sorted({round(r["V1"], 6) for r in rows}):
     LS = float(sys.argv[2]) if len(sys.argv) > 2 else 192.0
     rr = sorted([r for r in rows if round(r["V1"], 6) == V1 and abs(r.get("h", 2e-3) - 2e-3) < 1e-9 and r.get("L", 128) == LS
-                 and r.get("fluxc") and r.get("kcut") and not r.get("tang2") and r["theta"] > TMIN], key=lambda r: r["theta"])
+                 and r.get("fluxc") and r.get("kcut") and not r.get("tang2") and not r.get("variant") and r["theta"] > TMIN], key=lambda r: r["theta"])
     if len(rr) < 3:
         continue
     seen = {}
@@ -52,7 +52,7 @@ json.dump({str(k): v for k, v in out.items()}, open(D / f"inner2_summary_{lam}.j
 def pick(V1):
     d = {}
     for r in rows:
-        if round(r["V1"], 6) == V1 and r.get("L", 128) == 192.0 and r.get("fluxc") and r.get("kcut") and not r.get("tang2") and r["theta"] > TMIN:
+        if round(r["V1"], 6) == V1 and r.get("L", 128) == 192.0 and r.get("fluxc") and r.get("kcut") and not r.get("tang2") and not r.get("variant") and r["theta"] > TMIN:
             d[round(r["theta"], 4)] = r
     return d
 base = pick(0.0)

@@ -295,7 +295,14 @@ if __name__ == "__main__":
     kw = dict(h=float(os.environ.get("DTH", 2e-3)), win=float(os.environ.get("WIN", 22.0)), L=float(os.environ.get("LSLAB", 128.0)), taper=float(os.environ.get("TAPER", 4.0)))
     V0, S4, J0f, J1f, info = drop_inputs(lam)
     print(f"Lambda {lam}: V0 {V0:+.5f} S4 {S4:+.5f} rho_l1 {info['rho_l1']:+.4f} D0 {info['D0']:+.4f}", flush=True)
-    r = run(lam, np.radians(deg), V0, J0f, J1f, V1, S4, info["Vv0"], info["Sv"], **kw)
-    r.update(Lambda=lam, kind="drop", ext2=list(EXT2), **kw)
+    # decomposition of the first-order drive (linear in P1 for the C1'P1 part): VARIANT = comma list of
+    # J1 (first-order through-flux off), SL (liquid shear of the O(1) flow off), SV (vapour shear off)
+    var = [v for v in os.environ.get("VARIANT", "").split(",") if v]
+    Vv0, Sv = info["Vv0"], info["Sv"]
+    if "J1" in var: J1f = lambda t: 0.0  # noqa: E731
+    if "SL" in var: S4 = -V0 * RHO_L * NU  # cancels the curvature term V0 in the liquid shear slope
+    if "SV" in var: Vv0, Sv = 0.0, 0.0
+    r = run(lam, np.radians(deg), V0, J0f, J1f, V1, S4, Vv0, Sv, **kw)
+    r.update(Lambda=lam, kind="drop", ext2=list(EXT2), variant=",".join(var), **kw)
     with open(ROOT / f"data/closure/inner2_{lam}.jsonl", "a") as f:
         f.write(json.dumps(r) + "\n")

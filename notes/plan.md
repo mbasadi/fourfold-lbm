@@ -1030,3 +1030,29 @@ Expansion parameter kappa/theta^2 -> non-uniform for theta < R^-1/2 = 7-13 deg a
 sets the projection. The earlier 4e-4 estimate (family's d2rho/dtheta2) underestimates it: Gamma2 itself rises ~theta^-4.5.
 **Conclusion**: R^-2 flux at R 20-60 is not a regular second-order quantity. Needs the near-axis region matched to the
 lattice-offset (terrace) description at second order, or R >~ 150. Paper: App. F "Second order" and the open question rewritten.
+
+## Part 36 (2026-12-01): second-order flux -- physics of the V sensitivity, near-axis question, decomposition
+**V sensitivity is the liquid viscous normal stress.** Tangential flow V sin4theta on the circle: normal strain
+-4 kappa V cos4theta; the zero-flux vapour pressure barely responds (-0.15 tau, App. F), so the liquid density at zero
+flux absorbs tau_l: dGamma/dV = -8 rho_l nu cos4theta / c_l^2 = -18.7 cos4theta (computed -17.3..-20.2 cos4theta at
+second order); d(Rm)/dV = q[K 8 rho_l nu cos4theta]_4 / c_l^2 = -9.9 (first-order slopes -9.8/-8.6; second-order
+-9.5/-8.9 with 41 deg). Paper Sec. VII F sentence.
+**Near axis** (`scripts/inner2_composite.py` -> inner2_composite_0.25.json): cutting the regular range at the drop's top
+terrace theta_m = (2/3) sqrt(2/R) (7-12 deg at R 60-20) predicts vapour residuals -0.033/-0.016/-0.010/-0.005 at
+R 20/30/40/60 vs drops +0.002..+0.0035 -> excluded. The side difference (b_l - b_v = 0.064 vs 0.045) needs the regular
+expansion down to ~4 deg. Offset-averaged steps sample orientations uniformly (sum over steps -> integral), so the
+non-uniformity is only where Gamma2 rises steeply (< 4 deg: the continuous family's soft offset mode).
+**Common part** -q[K Gamma2]_4 (V1 = 0): -0.25 (cut 2.9 deg), -0.33 (4-9 deg); data with V(R) removed (resid_VR fits)
+b_l -0.037, b_v -0.077 -> common -0.057. Pieces (C2 -0.06, C1'P1 -0.26, NL -0.01 at 4 deg).
+**Decomposition by first-order drive** (inner2.py VARIANT=J1/SV/SL, `scripts/inner2_decomp.py` -> inner2_decomp_0.25.json;
+contribution = Gamma2(all) - Gamma2(without), fit a + b cos4 + c cos8 on 3-5 angles): liquid shear of the O(1) flow
+(slope S4/(rho nu) + V0 = -0.0162 sin4theta) -0.471; vapour shear (0.171 sin4theta) -0.139; first-order through-flux
+J1 -0.091 (local in dJ1/dtheta, not J1); remainder (C2 + curvature-driven P1 + O(1) members) +0.37. Mismatch 0.27 =
+~25 % of the sum of magnitudes. With the drops' own O(1) shears/velocities (RS_l -0.0061, RS_v 0.0015, V_v -0.0196):
+SL x1.13, SV x0.79 -> change < 0.05. Side terms: J1 +0.04, SV +0.38, SL +1.22 (large, opposing).
+**Isotropic check**: mean laplace2 (second-order pressure jump per kappa^2) -0.055..-0.068 vs drops' Laplace c -0.041
+(bubbles -0.047..-0.051 with the sign of their geometry).
+Paper: App. F second-order paragraph and open question rewritten (near axis ruled out by the drops; common part a
+sum of large opposing parts, open); conclusions sentence updated.
+Next candidates: (a) check the SL piece analytically (liquid-shear Taylor terms of the O(1) outer flow vs the inner's
+cubic extrapolation), since it is the largest; (b) bubbles at second order (large R^-2 signal, b_l 0.45).
