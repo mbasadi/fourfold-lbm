@@ -1019,10 +1019,10 @@ R[Sigma]_1 = t1 = 0.081 from the tangential excess of S2): V1_l -0.0137, V1_v -0
 Sensitivities: t1 -> 0.0915 (drops) gives V1_l -0.0171; slip -0.449 (drops) -0.0131; both -0.0165. Drops' measured interface
 velocity, R(V - V0) = -0.0085/-0.0128/-0.0151/-0.0165 at R 20/30/40/60 -> V1 ~ -0.021 (V2 ~ +0.24).
 **V1 response** (runs at V1 = -0.0138, 9/17/25/33/41 deg): dGamma2/dV1 = -16.3/-6.6/+3.3/+11.7 = (-20.2/-17.7/-19.2/-17.5) cos4theta;
-db/dV1 = -8.55 (liquid), -8.11 (vapour) = first-order d(Rm)/dV (-9.77/-8.61, v0_consistency): the 1/R flow enters at
+db/dV1 = -9.47 (liquid), -8.93 (vapour) with 41 deg added (-8.55/-8.11 without) = first-order d(Rm)/dV (-9.77/-8.61, v0_consistency): the 1/R flow enters at
 second order exactly as V0 at first order (check of the second-order machinery). Matched side fluxes barely respond.
 **Prediction** (regular range from 4 deg, flat continuation to the axis): b_l = -0.301 - 8.55 V1, b_v = -0.359 - 8.11 V1;
-V1 = -0.0138: -0.183 / -0.247; data (residual vs V0 prediction, measured pressure drive removed) +0.002 / -0.043.
+V1 = -0.0138: -0.171 / -0.235 (5 response angles); data (residual vs V0 prediction, measured pressure drive removed) +0.002 / -0.043.
 Side difference 0.064 vs 0.045 (agrees); common part off by ~0.17-0.2. The outer pressure mode at O(1/R^2) (D1) is not
 part of the comparison: side_compare removes the measured pressure drive at each R.
 **Near-axis dependence**: lower cut 2.9/4.6/5.7/9.2 deg -> b_l -0.09/-0.30/-0.11/+0.17, b_v -0.41/-0.36/-0.57/-0.72 (V1 = 0).
