@@ -1009,3 +1009,24 @@ R du_t/dr, liquid -0.077, vapour +4.22 at Lambda 1/4): Gamma2 9.07 deg -0.946 (w
 25.07 deg +1.095 (+1.110); slope rows not satisfiable (lstsq resid ~1e-3; liquid tangential flux still ~300/kappa^2);
 fit-range dependence at 25 deg unchanged (r2 intercept 0.3 ... 6.9). So the non-polynomial bulk response is not caused
 by missing tangential conditions; cause still open. Paper Appendix F sentence corrected accordingly.
+
+## Part 35 (2026-12-01): second-order flux with the 1/R flow -- consistent away from the axis, common part open
+**Setup** (slab 192, window 34, taper 8, cubic fit 8-26 lu, KCUT 8, FLUXC; `theory/inner2.py`, `scripts/inner2_summary.py`
+-> `data/closure/inner2_summary_0.25.json`). V1 = 0 scan, 12 angles 2.07-41.07 deg: Gamma2 smooth 5-41 deg
+(-0.84 5, -0.89 9, -1.12 12.5, -1.09 17, -0.80 21, -0.53 25, -0.21 29, +0.03 33, +0.14 37, +0.17 41); +8.3 at 2.07, -0.02 at 3.5.
+**O(1/R) outer flow** (finiteR_tangential.solve at R=1, u_r = m1/rho with m1 = -0.0105, slip1 = -0.424 from P1,
+R[Sigma]_1 = t1 = 0.081 from the tangential excess of S2): V1_l -0.0137, V1_v -0.438, R S_l1 -0.045, R S_v1 +0.036.
+Sensitivities: t1 -> 0.0915 (drops) gives V1_l -0.0171; slip -0.449 (drops) -0.0131; both -0.0165. Drops' measured interface
+velocity, R(V - V0) = -0.0085/-0.0128/-0.0151/-0.0165 at R 20/30/40/60 -> V1 ~ -0.021 (V2 ~ +0.24).
+**V1 response** (runs at V1 = -0.0138, 9/17/25/33/41 deg): dGamma2/dV1 = -16.3/-6.6/+3.3/+11.7 = (-20.2/-17.7/-19.2/-17.5) cos4theta;
+db/dV1 = -8.55 (liquid), -8.11 (vapour) = first-order d(Rm)/dV (-9.77/-8.61, v0_consistency): the 1/R flow enters at
+second order exactly as V0 at first order (check of the second-order machinery). Matched side fluxes barely respond.
+**Prediction** (regular range from 4 deg, flat continuation to the axis): b_l = -0.301 - 8.55 V1, b_v = -0.359 - 8.11 V1;
+V1 = -0.0138: -0.183 / -0.247; data (residual vs V0 prediction, measured pressure drive removed) +0.002 / -0.043.
+Side difference 0.064 vs 0.045 (agrees); common part off by ~0.17-0.2. The outer pressure mode at O(1/R^2) (D1) is not
+part of the comparison: side_compare removes the measured pressure drive at each R.
+**Near-axis dependence**: lower cut 2.9/4.6/5.7/9.2 deg -> b_l -0.09/-0.30/-0.11/+0.17, b_v -0.41/-0.36/-0.57/-0.72 (V1 = 0).
+Expansion parameter kappa/theta^2 -> non-uniform for theta < R^-1/2 = 7-13 deg at R 20-60, i.e. as wide as the range that
+sets the projection. The earlier 4e-4 estimate (family's d2rho/dtheta2) underestimates it: Gamma2 itself rises ~theta^-4.5.
+**Conclusion**: R^-2 flux at R 20-60 is not a regular second-order quantity. Needs the near-axis region matched to the
+lattice-offset (terrace) description at second order, or R >~ 150. Paper: App. F "Second order" and the open question rewritten.

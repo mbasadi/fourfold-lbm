@@ -946,11 +946,14 @@ second order in $1/R$, carrying that flow, would fix the bubbles' $R^{-2}$ term,
 drops' $1/R$ flux, and with them the asymptotic displacement, now $-0.015$ to $-0.005$. The liquid- and
 vapor-pressure forms of the kinetic relation, which differ by up to $0.008$ in $m_1$, should then agree. The
 second-order curvature operators follow from the same expansion along the lattice lines carried one order further,
-and they reproduce the residual of lattice fields bent onto a circle to $1\%$. The second-order response itself is
-harder: its bulk fields grow as polynomials up to cubic order in the distance from the interface, and it varies strongly
-with orientation and becomes large near the axes, where the expansion in $\kappa$ is non-uniform within the terrace
-window. A usable $R^{-2}$ flux therefore needs the near-axis region matched to the lattice-offset description at second
-order.
+and they reproduce the residual of lattice fields bent onto a circle to $1\%$. The second-order response is now
+computed away from the axes. The $1/R$ liquid velocity it predicts ($-0.014$; drops about $-0.02$) and the way that
+velocity enters the flux (exactly as the order-one velocity does at first order) agree with the drops, and so does
+the difference between the two sides' $R^{-2}$ coefficients ($0.06$ against $0.045$). Their common part ($-0.2$
+against $0$) depends on the region near the axes, where the expansion in $\kappa$ is non-uniform (parameter
+$\kappa/\theta^2$) over $\theta\lesssim R^{-1/2}$, $7^\circ$--$13^\circ$ for the drops simulated (App.~\ref{app:inner}).
+A usable $R^{-2}$ flux therefore needs that region matched to the lattice-offset description at second order, or
+drops large enough ($R\gtrsim150$) for it to shrink.
 
 %======================================================================
 \section{Conclusions}\label{sec:conclusions}
@@ -1281,17 +1284,27 @@ the flat equations; the first-order fields are solved at $\theta$ and $\theta\pm
 first-order flux, liquid velocity and shears imposed. The family must meet its targets to round-off, since second
 differences in $\theta$ amplify any error by $10^5$. The second-order bulk fields grow as cubic polynomials in
 $\varphi$ (the Taylor expansion of the outer flow), so they are extrapolated with cubic fits in a slab of $192$
-lattice units; the liquid-density shift is then stable to $1\%$ in the fit range. Its dependence on $\theta$ is
-irregular and large within a few degrees of the axis ($-31$ at $2^\circ$, between $-1.1$ and $+1.1$ from
-$3.5^\circ$ to $41^\circ$ at $\Lambda=1/4$), where the expansion in $\kappa$ is non-uniform. Two causes can be
-separated. Near the axis the second $\theta$-derivatives of the family grow as $\theta^{-3}$ with an amplitude set
-by the axis band ($\partial_\theta^2\rho\approx1.2\times10^{-3}\theta^{-3}$); cut off at $\theta\sim R^{-1/2}$, where the
-lattice-offset description takes over, this part contributes only about $4\times10^{-4}$ to $Rm$. Away from the axis
-the source itself is smooth in $\theta$, yet at some orientations (near $25^\circ$, for instance) the second-order bulk
-profiles are not polynomial and the extrapolated values depend on the fit range, while near $9^\circ$ they are stable
-to $1\%$. Imposing the drops' $1/R$ tangential shears as second-order conditions changes $\Gamma_2$ by less than
-$1\%$ and does not remove this dependence. A reliable second-order layer therefore needs a matching to the
-second-order outer flow that we have not yet constructed.
+lattice units; the liquid-density shift is then stable to $1\%$ in the fit range. Two further steps make it usable away from the axis. The source is low-pass filtered at the resolved
+wavenumbers ($|k|<8$): the finite window otherwise excites near-null, lattice-commensurate modes
+($\mathbf k\cdot\mathbf n\approx2\pi(2,1)$, $2\pi(3,2)$) that made the extrapolation depend on the fit range near
+$25^\circ$; at $9^\circ$, where there was no such dependence, $\Gamma_2$ does not change. The side fluxes are fixed
+by the bulk mass balance: in the bulk $\partial_\varphi J=-2S_{\rm mass}$ exactly, so each side's matched flux is the
+integral of the fitted bulk source, and the difference of the two equals twice the layer excess of the mass source
+(checked to $1\%$). $\Gamma_2$ is then smooth from $5^\circ$ to $41^\circ$ ($-0.84$, $-1.12$, $-0.53$, $+0.17$ at
+$5^\circ$, $12.5^\circ$, $25^\circ$, $41^\circ$ for $\Lambda=1/4$) and rises steeply within $4^\circ$ of the axis
+($+8.3$ at $2^\circ$). The tangential excess of the second-order source gives the $1/R$ part of the tangential stress
+jump, $R[\Sigma]_1=0.081$ (drops: $0.092$). With the first-order slip, $-0.42$ (drops: $-0.45$), and the first-order
+flux, it drives the $1/R$ outer flow through the same Stokes mode as at order one, with liquid velocity
+$V_1=-0.014$ ($-0.017$ with the drops' stress jump; drops about $-0.02$). $\Gamma_2$ responds to $V_1$ as
+$-19\cos4\theta$ per unit $V_1$ at all angles, so the $R^{-2}$ coefficient of $Rm$ changes by $-8.5V_1$. This is the
+first-order velocity sensitivity ($-9.8$ and $-8.6$ on the two sides): the $1/R$ flow enters one order later exactly as
+the order-one flow does. With the predicted $V_1$ the $R^{-2}$ coefficients of $Rm$ are $-0.18$ on the liquid side
+and $-0.25$ on the vapor side, against $+0.002$ and $-0.043$ for the drops. Their difference ($0.06$; drops $0.045$)
+agrees; their common part does not, and it depends on the near-axis treatment: moving the lower end of the regular
+range from $4^\circ$ to $9^\circ$ shifts both by up to $0.2$. The expansion parameter there is $\kappa/\theta^2$, so
+for $R=20$--$60$ the non-uniform region, $\theta\lesssim R^{-1/2}$ or $7^\circ$--$13^\circ$, is as wide as the
+orientations that set the $\cos4\theta$ projection. At these radii the $R^{-2}$ flux is not a regular second-order
+quantity.
 
 \emph{Layer moment and projection.} For the continuous states the populations follow from the fields with
 real shifts, and the link-spread stress from a convolution with a box of one link; $\sigma$ and the layer
