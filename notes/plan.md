@@ -983,3 +983,24 @@ Added: abstract sentence on the Laplace/virial tension; Sec VII D local axis dep
 (VII H); conclusions: A_inf -0.015..-0.005, Tolman-type Laplace convergence and 86-97 % of the anisotropy with sigma_inf,
 the remaining R^-2 term traced to the 1/R tangential flow; Appendix F: third tangential force (CFanSlab3) and its
 effect, and a "Second order" paragraph (expansion formulas, bent-field check, numerical requirements, Gamma2 results).
+
+## Part 34 (2026-11-30/12-01): theory path -- spheres closed; second-order diagnosis
+**Spheres (open question ii closed)** (`theory/cflat3d.py`, `theory/closure3d_full.py`, `data/closure/closure3d_full_*.json`,
+`closure3d_full_summary.json`): continuous-orientation D3Q19 flat states (fields in the normal coordinate, real link shifts);
+in-plane normal reproduces the 2D tension (0.06362 vs 0.06359). Shear-free flowing states (normal fan, tangential bulk pair
+and interface-localized force in both tangential directions) with the closure flux (closure3d fit) and the sphere's
+liquid velocity t_l = (20 T4 + 27 nu m - 180 nu rho_v s)/(180 nu (rho_l+rho_v)) (stokes_mode3d; |t_l| <= 1.5e-4, one
+iteration). Tension (link-spread stress, P_tt = mean of the tangential components) fitted with cubic invariants; slip
+with their surface gradients; projected on unit-RMS k4. 3D static tension varies 4 % over orientations (0.0625-0.0651),
+vs 0.2 % in 2D. Exact weights: c4 = -[(1026 rl + 1053 rv) nu m + (20 rl + 40 rv) T4 + 180 nu rl rv s]/(1080 (rl+rv) sigma).
+Results (Lambda 0.1/0.2/0.25/0.3/0.35/0.5): T4 0.66/3.8/4.8/5.7/6.4/7.9e-4, s 0.0010-0.0024, sigma0 0.0634;
+c4 = -8.35/-2.49/-0.35/+1.46/+3.03/+6.69e-4 (flux -7.90/-0.98/+1.52/+3.62/+5.42/+9.61, T4 -0.20..-2.36, slip -0.25..-0.56)
+vs sphere B (R 13/20) -9.45/-3.79/-1.69/+0.09/+1.62/+5.18: measured = 0.974 pred - 1.34e-4 (rms 1.3e-6); was 0.777, -2.9e-4.
+Predicted zero 0.26. 18 orientations: c4 changes 2e-6; toroidal slip fields change s < 6 %.
+**Second order, diagnosis** (`theory/c2scan.py`): C2[P0] norm smooth in theta from 20 to 30 deg (no feature at (2,1));
+near the axis the family's d2rho/dtheta2 ~ 1.2e-3 theta^-3 (232 at 1 deg, 23.5 at 2.07, 3.2 at 5), amplitude ~ 2|g1| (axis
+band) -> cut at theta ~ R^-1/2 contributes ~4e-4 to R m (negligible). At 23 and 25 deg (slab 192) the second-order bulk
+profiles are not polynomial (liquid tangential flux ~300 per kappa^2 with no tangential conditions at second order);
+extrapolated Gamma2 depends on the fit range (25 deg: 0.4 ... 6.9). Conclusion: the second-order layer needs second-order
+tangential conditions from the second-order outer flow -> solve inner and outer together (basis responses to unit outer
+shear/velocity amplitudes, coupled with the Stokes problem). Not done.

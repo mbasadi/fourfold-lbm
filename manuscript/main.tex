@@ -557,11 +557,16 @@ $0.86$ and $0.97$. The intercept $b$ depends on the model: $-0.05\times10^{-3}$ 
 ($G=-5.0$), $-0.2\times10^{-3}$ for the two higher-order stencils, $-0.75\times10^{-3}$ for $G=-5.5$, and
 $-1.6\times10^{-3}$ for the narrowest interface ($G=-5.8$). Where $b$ is small the construction also gives
 the zero of $B$: $0.159$ against $0.162$ for $G=-5.0$, and $0.12$--$0.13$ against $0.14$ for the
-higher-order stencils. For spheres, the same construction on fifteen D3Q19 orientations, with the
-three-dimensional outer flow (Appendix~\ref{app:outer}), gives $c_4=0.78\,c_{4,\rm flux}-3\times10^{-4}$
-with a residual below $10^{-5}$; the predicted flux vanishes at $\Lambda=0.215$, below the zero $0.30$
-measured on spheres of radius $13$ and $20$, which carry the same kind of offset as the small
-two-dimensional drops.
+higher-order stencils. In three dimensions the tension anisotropy and the slip no longer cancel
+(Appendix~\ref{app:outer}), and both follow from flat states as well: we computed shear-free flowing
+D3Q19 interfaces of continuous orientation that carry the closure flux, their tension from the lattice stress,
+and their slip, and projected them on the cubic harmonic. The tension anisotropy, $T_4=0.7$--$7.9\times10^{-4}$
+(increasing with $\Lambda$), contributes $-0.2$ to $-2.4\times10^{-4}$ to $c_4$, and the slip $-0.25$ to
+$-0.56\times10^{-4}$. With these terms and the asymptotic tension, the spheres of radius $13$ and $20$ give
+$c_4=0.97\,c_{4,\rm pred}-1.3\times10^{-4}$ with a residual of $1.3\times10^{-6}$ over $\Lambda=0.1$--$0.5$,
+against $0.78\,c_{4,\rm flux}-2.9\times10^{-4}$ (residual $5\times10^{-6}$) with the flux term alone. The prediction
+vanishes at $\Lambda=0.26$; the zero measured on these spheres, $0.30$, carries the same kind of offset as the
+small two-dimensional drops.
 
 
 \begin{table}
@@ -934,7 +939,7 @@ convergence in $1/R$ (Sec.~\ref{sec:mechanism}) accounts for this difference: fi
 feedback predicts, the flux on the large drops vanishes at $0.199$, against $0.201$ for the closure computed on
 the same inner family.
 
-\emph{Open questions.} Two points remain open. (i) The second-order inner problem. The order-one tangential flow
+\emph{Open question.} One point remains open: the second-order inner problem. The order-one tangential flow
 is predicted to a few percent, for drops and bubbles alike, but its $1/R$ part is large and feeds the flux at order
 $R^{-2}$ through the steep dependence of the curvature response on the liquid velocity. The inner problem at
 second order in $1/R$, carrying that flow, would fix the bubbles' $R^{-2}$ term, the remaining $\pm0.003$ in the
@@ -945,9 +950,7 @@ and they reproduce the residual of lattice fields bent onto a circle to $1\%$. T
 harder: its bulk fields grow as polynomials up to cubic order in the distance from the interface, and it varies strongly
 with orientation and becomes large near the axes, where the expansion in $\kappa$ is non-uniform within the terrace
 window. A usable $R^{-2}$ flux therefore needs the near-axis region matched to the lattice-offset description at second
-order. (ii) In
-three dimensions the slip and the tension anisotropy enter the leading-order outer balance with small but nonzero
-weights, which we have not computed from flat interfaces.
+order.
 
 %======================================================================
 \section{Conclusions}\label{sec:conclusions}
@@ -980,7 +983,8 @@ with a coefficient of about $5.5$ lattice units, the $1/R$ expansion converges s
 $0.03$ measured on drops of radius up to $60$ is an effective value, and the asymptotic value predicted is $-0.015$ to $-0.005$. The Laplace tension
 of drops and bubbles tends to the virial tension of flat interfaces from opposite sides, with a Tolman-type $1/R$
 correction; with this asymptotic tension the predicted anisotropy accounts for $86$--$97\%$ of the measured one in
-all five models. Lattice inversion maps a drop onto a bubble at order one: the size-independent anisotropy and the
+all five models. For spheres the tension anisotropy of flat interfaces, which cancels in two dimensions, adds
+to the flux term; with it the predicted anisotropy accounts for $97\%$ of the measured one. Lattice inversion maps a drop onto a bubble at order one: the size-independent anisotropy and the
 surface-of-tension term change sign, as bubbles confirm. The position of a drop relative to the lattice rows
 adds a correction of order $R^{-1/2}$. It follows without a free parameter from the band of static axis-normal
 interfaces and reproduces the spread of the flux and of $a_4R$ over offsets, with correlations of $0.97$ and $0.99$.
@@ -1179,8 +1183,19 @@ $\rho_v\ll\rho_l$, equal fluxes, and $P=Q=0$,
 \begin{equation}
 c_4\simeq-\frac{0.95\,\nu m_4+0.02\,T_4+\tfrac16\nu\rho_vs_4}{\sigma},
 \end{equation}
-where $s_4$ is the slip. Unlike in two dimensions, the slip and the tension anisotropy do not cancel
-exactly, but their coefficients are small.
+where $s_4$ is the slip (exact weights: $1026\rho_l+1053\rho_v$, $20\rho_l+40\rho_v$, and $180\rho_l\rho_v$
+over $1080(\rho_l+\rho_v)$). Unlike in two dimensions, the slip and the tension anisotropy do not cancel.
+Their weights are small, but the tension anisotropy is not: three-dimensional flat states have a static tension
+that varies by $4\%$ over orientations, against $0.2\%$ between the two-dimensional axis and diagonal. We
+compute $T_4$ and $s_4$ from flowing flat states of twelve generic orientations of the fundamental domain
+(continuous normal coordinate, D3Q19 lattice and force stencil), each carrying the closure flux, the sphere's
+liquid velocity $t_l=(20T_4+27\nu m_4-180\nu\rho_vs_4)/[180\nu(\rho_l+\rho_v)]$ (one iteration suffices, $|t_l|\le
+1.5\times10^{-4}$), and tangential forces that make both bulks shear-free. The tension is the excess of
+$P_{nn}-P_{tt}$ of the link-spread lattice stress; for an in-plane normal it reproduces the two-dimensional value
+($0.06362$ against $0.06359$). The tension is fitted with the cubic invariants $\{1,\sum n_i^4,\sum n_i^6,
+n_x^2n_y^2n_z^2\}$ and the slip with their surface gradients, then projected on the unit-RMS cubic harmonic. With
+eighteen orientations $c_4$ changes by $2\times10^{-6}$; adding toroidal fields to the slip fit changes $s_4$ by
+less than $6\%$.
 
 %======================================================================
 \section{Kinetic relation of flat interfaces}\label{app:kinetic}
@@ -1268,7 +1283,14 @@ differences in $\theta$ amplify any error by $10^5$. The second-order bulk field
 $\varphi$ (the Taylor expansion of the outer flow), so they are extrapolated with cubic fits in a slab of $192$
 lattice units; the liquid-density shift is then stable to $1\%$ in the fit range. Its dependence on $\theta$ is
 irregular and large within a few degrees of the axis ($-31$ at $2^\circ$, between $-1.1$ and $+1.1$ from
-$3.5^\circ$ to $41^\circ$ at $\Lambda=1/4$), where the expansion in $\kappa$ is non-uniform.
+$3.5^\circ$ to $41^\circ$ at $\Lambda=1/4$), where the expansion in $\kappa$ is non-uniform. Two causes can be
+separated. Near the axis the second $\theta$-derivatives of the family grow as $\theta^{-3}$ with an amplitude set
+by the axis band ($\partial_\theta^2\rho\approx1.2\times10^{-3}\theta^{-3}$); cut off at $\theta\sim R^{-1/2}$, where the
+lattice-offset description takes over, this part contributes only about $4\times10^{-4}$ to $Rm$. Away from the axis
+the source itself is smooth in $\theta$, but without second-order tangential conditions the slab develops large
+tangential flows whose bulk profiles are not polynomial, and the extrapolated values depend on the fit range (except
+near $9^\circ$). The second-order layer must therefore be solved together with the second-order outer flow, which
+supplies those conditions.
 
 \emph{Layer moment and projection.} For the continuous states the populations follow from the fields with
 real shifts, and the link-spread stress from a convolution with a box of one link; $\sigma$ and the layer
