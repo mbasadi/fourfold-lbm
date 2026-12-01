@@ -192,7 +192,13 @@ def run(lam, th0, V0, J0fun, J1fun, V1, S4, Vv0, Sv, h=2e-3, verbose=True, win=2
     S2 = (C2 + dC1 + NL) * W3
     set_extrap(nd0, deg=EXT2[0], d0=EXT2[1], d1=EXT2[2])
     PIN2 = os.environ.get("PIN2", "local")
-    o2 = solve_bordered(nd0, S2, flux_target=0.0, pin=PIN2)
+    # second-order tangential conditions from the outer flow: slopes of u_t2 (per kappa^2) on each side,
+    # = 1/R coefficients of R du_t/dr of the outer flow (env TANG2="b_l,b_v", sin 4theta amplitudes)
+    kw2 = {}
+    if os.environ.get("TANG2"):
+        bl, bv = (float(v) for v in os.environ["TANG2"].split(","))
+        kw2 = dict(shear_slope_l=bl * np.sin(4 * th0), shear_slope_v=bv * np.sin(4 * th0))
+    o2 = solve_bordered(nd0, S2, flux_target=0.0, pin=PIN2, **kw2)
     if os.environ.get("SAVE"):
         np.savez(os.environ["SAVE"], z=nd0.fs.z - z0, r2=nd0.r1, J2=nd0.J1, nh=nd0.fs.nh, th=nd0.fs.th, S2=S2,
                  r1=P1[0]["r"], J1=P1[0]["J"], r0=r0, J0=J0)
@@ -202,6 +208,7 @@ def run(lam, th0, V0, J0fun, J1fun, V1, S4, Vv0, Sv, h=2e-3, verbose=True, win=2
     # split of Gamma2 by source piece (linear problem)
     for name, S in (("C2", C2 * W3), ("dC1", dC1 * W3), ("NL", NL * W3)):
         res[f"Gamma2_{name}"] = solve_bordered(nd0, S, flux_target=0.0, pin=PIN2)["d_rho_l"]
+    res["tang2"] = os.environ.get("TANG2", "")
     if verbose:
         print(f"   second order: Gamma2 {res['Gamma2']:+.4f} (C2 {res['Gamma2_C2']:+.4f}, C1'P1 {res['Gamma2_dC1']:+.4f}, N''P1P1 {res['Gamma2_NL']:+.4f})"
               f" dJ2_l {res['dJ2_l']:+.4f} dJ2_v {res['dJ2_v']:+.4f} resid {res['resid2']:.1e}", flush=True)

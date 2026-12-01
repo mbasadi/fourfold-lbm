@@ -1004,3 +1004,8 @@ profiles are not polynomial (liquid tangential flux ~300 per kappa^2 with no tan
 extrapolated Gamma2 depends on the fit range (25 deg: 0.4 ... 6.9). Conclusion: the second-order layer needs second-order
 tangential conditions from the second-order outer flow -> solve inner and outer together (basis responses to unit outer
 shear/velocity amplitudes, coupled with the Stokes problem). Not done.
+**Second-order tangential conditions test** (TANG2 in inner2.py: second-order slopes = 1/R coefficients of the drops'
+R du_t/dr, liquid -0.077, vapour +4.22 at Lambda 1/4): Gamma2 9.07 deg -0.946 (was -0.943), 23 deg -0.692 (-0.683),
+25.07 deg +1.095 (+1.110); slope rows not satisfiable (lstsq resid ~1e-3; liquid tangential flux still ~300/kappa^2);
+fit-range dependence at 25 deg unchanged (r2 intercept 0.3 ... 6.9). So the non-polynomial bulk response is not caused
+by missing tangential conditions; cause still open. Paper Appendix F sentence corrected accordingly.
