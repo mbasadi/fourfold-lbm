@@ -210,6 +210,11 @@ def run(lam, th0, V0, J0fun, J1fun, V1, S4, Vv0, Sv, h=2e-3, verbose=True, win=2
     if os.environ.get("TANG2"):
         bl, bv = (float(v) for v in os.environ["TANG2"].split(","))
         kw2 = dict(shear_slope_l=bl * np.sin(4 * th0), shear_slope_v=bv * np.sin(4 * th0))
+    # UT2: second-order liquid tangential velocity at the interface (sin 4theta amplitude, per kappa^2). Without it the
+    # uniform tangential translation of P2 is left to the least-squares solve (tens per kappa^2), and the lattice's
+    # non-Galilean coupling d rho/dU ~ -3e-3 (flat state, 17 deg) feeds it into Gamma2.
+    if os.environ.get("UT2") is not None:
+        kw2["ut_l_target"] = float(os.environ["UT2"]) * np.sin(4 * th0)
     fw, ftarget = None, 0.0
     if os.environ.get("FLUXC"):
         # matched flux: in the bulk dJn/dphi = -2 S_mass (checked); continue S_mass polynomially (quadratic fit 8-30 lu)
@@ -248,10 +253,13 @@ def run(lam, th0, V0, J0fun, J1fun, V1, S4, Vv0, Sv, h=2e-3, verbose=True, win=2
             for side in (-1, 1):
                 sel_f = (side * zz > 8) & (side * zz < 30); cp_ = np.polyfit(zz[sel_f], Smp[sel_f], 2)
                 Pp = np.polyval(np.polyint(cp_), zz); sel = (side * zz > 10) & (side * zz < 26); Pb += 0.5 * Pp[sel].mean()
-            res[f"Gamma2_{name}"] = solve_bordered(nd0, S, flux_target=-2 * Pb, pin=PIN2, flux_w=fw)["d_rho_l"]
+            kwp = {"ut_l_target": 0.0} if "ut_l_target" in kw2 else {}
+            res[f"Gamma2_{name}"] = solve_bordered(nd0, S, flux_target=-2 * Pb, pin=PIN2, flux_w=fw, **kwp)["d_rho_l"]
         else:
             res[f"Gamma2_{name}"] = solve_bordered(nd0, S, flux_target=0.0, pin=PIN2)["d_rho_l"]
     res["tang2"] = os.environ.get("TANG2", "")
+    res["ut2"] = os.environ.get("UT2")
+    res["ut2_l_out"] = o2.get("ut1_l0"); res["ut2_v_out"] = o2.get("ut1_v0")
     if fw is not None:
         res.update(res_extra); res["fluxc"] = True; res["kcut"] = os.environ.get("KCUT", "")
     if verbose:
@@ -288,12 +296,81 @@ def drop_inputs(lam, V0=None):
     return V0, S4, J0fun, J1fun, dict(rho_l1=rl1, D0=D0, m4=m4, Vv0=Vv0, Sv=Sv)
 
 
+def fold(t):
+    """orientation -> [0, pi/4] by the square symmetry (theta -> theta + pi/2, theta -> -theta)"""
+    t = np.mod(t, np.pi / 2)
+    return np.pi / 2 - t if t > np.pi / 4 else t
+
+
+def o1_full(m4, s4, T4, inner_rho, outer_rho, R=1.0):
+    """Order-one Stokes mode-4 flow (as theory/bubble_predict.o1) with interior phase inner_rho and exterior outer_rho:
+    interface values of u_theta, R S_rt and pressure on both sides."""
+    from interface_stress import BASIS
+    mui, mue = inner_rho * NU, outer_rho * NU; Ip, Ep = (4, 6), (-4, -2)
+    row = lambda w, pw, mu: [BASIS[k][w](R, mu) for k in pw]  # noqa: E731
+    M = np.zeros((4, 4)); b = np.zeros(4)
+    M[0, :2] = row(0, Ip, mui); b[0] = m4 / inner_rho
+    M[1, 2:] = row(0, Ep, mue); b[1] = m4 / outer_rho
+    vi, ve = row(1, Ip, mui), row(1, Ep, mue)
+    if inner_rho < outer_rho:
+        M[2, :2] = vi; M[2, 2:] = [-x for x in ve]
+    else:
+        M[2, :2] = [-x for x in vi]; M[2, 2:] = ve
+    b[2] = s4
+    M[3, :2] = [-x for x in row(4, Ip, mui)]; M[3, 2:] = row(4, Ep, mue); b[3] = 4 * T4
+    c = np.linalg.solve(M, b)
+    f = lambda w, cs, pw, mu: sum(ci * BASIS[k][w](R, mu) for ci, k in zip(cs, pw))  # noqa: E731
+    return dict(V_i=f(1, c[:2], Ip, mui), V_e=f(1, c[2:], Ep, mue), RS_i=f(4, c[:2], Ip, mui), RS_e=f(4, c[2:], Ep, mue),
+                p_i=f(2, c[:2], Ip, mui), p_e=f(2, c[2:], Ep, mue))
+
+
+RHO_V = 0.0566
+
+
+def bubble_inputs(lam):
+    """Code-frame inputs for a bubble (liquid outside). The code solves a drop-like problem at orientation theta + pi
+    (liquid -> vapour normal pointing to the bubble's centre) with curvature kappa_code = -1/R, so
+      O(1):  U_code = -V_b (liquid velocity along the code tangent), closure flux J0 unchanged (m_b = -m4);
+      O(1/R): flux J1_code = outward 1/R flux m1 = K (rho_l1c + D_c cos4theta - Gamma_b,code), D_c = -D_b with
+              D_b = R p4,l / c_l^2 of the exterior Stokes flow; liquid velocity V1_code = +V1_b;
+              shear slopes (per kappa_code, d u_code/d phi) = -R du_theta/dr = -(R S_rt/mu + u_theta) on each side;
+      O(1/R^2): physical density shift +Gamma2_code, outward flux -J2_code, so b_bubble = -(drop formula in code
+              quantities) once the measured drive is removed.
+    Gamma_b,code(theta; U) from curved_bubble_<Lambda>.json, moved to the order-one U_code with the liquid viscous
+    normal stress, dGamma/dU = -8 rho_l nu cos4theta / c_l^2 (checked against curved_bubbleVa: 1 %)."""
+    D = ROOT / "data/closure"
+    cur = json.load(open(D / f"curved_{lam}.json"))
+    o = {round(x["Lambda"], 4): x for x in json.load(open(D / "o1_outer.json"))}[round(lam, 4)]
+    m4 = cur["m4_O1"]
+    b = o1_full(-m4, -o["s4"], o["T4"], RHO_V, RHO_L)
+    Vb, Vvb = b["V_e"], b["V_i"]
+    Uc = -Vb
+    th = np.array([x["theta"] for x in cur["rows"]]); K = np.array([x["K"] for x in cur["rows"]]); J0 = np.array([x["Jhat"] for x in cur["rows"]])
+    cb = json.load(open(D / f"curved_bubble_{lam}.json"))
+    thb = np.array([x["theta"] for x in cb["rows"]])
+    Gb = np.array([x["Gamma"] for x in cb["rows"]]) - 8 * RHO_L * NU / CL2 * np.cos(4 * thb) * (Uc - (-cb["V_b"]))
+    Db = b["p_e"] / CL2; Dc = -Db
+    Kc = np.interp(thb, th, K)
+    g = np.linspace(0, np.pi / 4, 2001)
+    Ki, Gi = np.interp(g, thb, Kc), np.interp(g, thb, Gb)
+    rl1 = -np.trapezoid(Ki * (Dc * np.cos(4 * g) - Gi), g) / np.trapezoid(Ki, g)
+    J0fun = lambda t: float(np.interp(fold(t), th, J0))  # noqa: E731
+    J1fun = lambda t: float(np.interp(fold(t), thb, Kc * (rl1 + Dc * np.cos(4 * thb) - Gb)))  # noqa: E731
+    S4c = -b["RS_e"]; Svc = -b["RS_i"]; Vv0c = -Vvb
+    return Uc, S4c, J0fun, J1fun, dict(rho_l1=rl1, D0=Dc, D_b=Db, m4=m4, Vv0=Vv0c, Sv=Svc, V_b=Vb, V_vb=Vvb)
+
+
 if __name__ == "__main__":
     lam, deg = float(sys.argv[1]), float(sys.argv[2])
     V1 = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
     import os
     kw = dict(h=float(os.environ.get("DTH", 2e-3)), win=float(os.environ.get("WIN", 22.0)), L=float(os.environ.get("LSLAB", 128.0)), taper=float(os.environ.get("TAPER", 4.0)))
-    V0, S4, J0f, J1f, info = drop_inputs(lam)
+    KIND = os.environ.get("KIND", "drop")
+    if KIND == "bubble":
+        V0, S4, J0f, J1f, info = bubble_inputs(lam)
+        print(f"bubble (code frame): U {V0:+.5f} S4 {S4:+.5f} Sv {info['Sv']:+.5f} Vv0 {info['Vv0']:+.5f} D_c {info['D0']:+.4f}", flush=True)
+    else:
+        V0, S4, J0f, J1f, info = drop_inputs(lam)
     print(f"Lambda {lam}: V0 {V0:+.5f} S4 {S4:+.5f} rho_l1 {info['rho_l1']:+.4f} D0 {info['D0']:+.4f}", flush=True)
     # decomposition of the first-order drive (linear in P1 for the C1'P1 part): VARIANT = comma list of
     # J1 (first-order through-flux off), SL (liquid shear of the O(1) flow off), SV (vapour shear off)
@@ -302,7 +379,15 @@ if __name__ == "__main__":
     if "J1" in var: J1f = lambda t: 0.0  # noqa: E731
     if "SL" in var: S4 = -V0 * RHO_L * NU  # cancels the curvature term V0 in the liquid shear slope
     if "SV" in var: Vv0, Sv = 0.0, 0.0
-    r = run(lam, np.radians(deg), V0, J0f, J1f, V1, S4, Vv0, Sv, **kw)
-    r.update(Lambda=lam, kind="drop", ext2=list(EXT2), variant=",".join(var), **kw)
+    # MSHEAR=1: the shear slope of each phase is R du_theta/dr = R S_rt/mu + u_theta + 4 u_r (S_rt contains
+    # (1/r) d u_r/dtheta, u_r = m/rho); mu * 4 u_r = 4 nu m, the same on both sides (drop m4, bubble -m4)
+    mshear = os.environ.get("MSHEAR") == "1"
+    if mshear:
+        mflux = info["m4"] if KIND != "bubble" else -info["m4"]
+        sgn = 1.0 if KIND != "bubble" else -1.0      # code slope = -R du/dr for bubbles
+        S4 = S4 + sgn * 4 * NU * mflux; Sv = Sv + sgn * 4 * NU * mflux
+    th_run = np.radians(deg) + (np.pi if KIND == "bubble" else 0.0)
+    r = run(lam, th_run, V0, J0f, J1f, V1, S4, Vv0, Sv, **kw)
+    r.update(Lambda=lam, kind=KIND, theta_phys=np.radians(deg), ext2=list(EXT2), variant=",".join(var), mshear=mshear, **kw)
     with open(ROOT / f"data/closure/inner2_{lam}.jsonl", "a") as f:
         f.write(json.dumps(r) + "\n")
