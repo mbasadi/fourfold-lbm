@@ -1056,3 +1056,37 @@ Paper: App. F second-order paragraph and open question rewritten (near axis rule
 sum of large opposing parts, open); conclusions sentence updated.
 Next candidates: (a) check the SL piece analytically (liquid-shear Taylor terms of the O(1) outer flow vs the inner's
 cubic extrapolation), since it is the largest; (b) bubbles at second order (large R^-2 signal, b_l 0.45).
+
+## Part 37 (2026-12-01/02): Taylor checks of the second-order construction; bubbles at second order
+**Stokes mode-4 Taylor terms** (interior, interface velocity V, normal velocity a = m/rho): R du_t/dr = 9V + 6a,
+R^2 d2u_t/dr2 = 48V + 42a, R S_rt = mu (8V + 2a) (reproduces o1_outer RS_l exactly), R dp/dr = -40 mu (V + a) = 4 c^2 D0.
+- inner shear input was R S/mu + V (missing +4a from (1/r) du_r/dtheta in S_rt): liquid -0.0162 vs -0.0168 (3 %), vapour
+  0.171 vs 0.150 (13 %). Fixed: inner2.py MSHEAR=1 (S -> S + 4 nu m on both sides; bubbles S_code -> S_code + 4 nu m4).
+- second-order tangential velocity: quadratic coefficient -0.024 (9 deg) / -0.039 (17 deg) vs Stokes 1/2(48V+42a) sin4theta
+  = -0.027 / -0.042: reproduced to ~10 %.
+- second-order liquid density gradient (linear fit 14-26 lu) vs local Navier-Stokes mu(-4V - 4s + u_r0'')/c^2: equal at
+  9 and 33 deg, off by up to 0.03 at 17-25 and 41 deg (cubic 8-26 fits worse). Bulk modes of the uniform phase decay in
+  < 2 lu (bulk_modes.py at 17/41 deg), so the 8-14 lu non-polynomial part is the integral of the source's own tails.
+**Second-order tangential translation**: no tangential condition at second order -> P2 carried u_t2 ~ 60 per kappa^2
+(liquid), ~40 (vapour) with slope -33. Flat-state lattice coupling d rho_l/dU = -3.2e-3 (17.07 deg, fixed mass).
+UT2=0 (liquid u_t2 = 0) moves Gamma2 by +0.11 (9 deg), +0.14 (17 deg), uniformly across extrapolations; TANG2 with the
+1/R outer shears (liquid -0.152, vapour +2.68 sin4theta) adds +0.027 at 9 deg (slopes met). cos4 projections barely change
+(drop common -0.33 -> -0.335).
+**Extrapolation degree** (`scripts/inner2_extrap.py` on SAVEd profiles; inner2_extrap_0.25.json drop,
+inner2_extrap_bubble_0.25.json bubble, both stored with the drop sign): drop common -0.335 (cubic 8-26) / -0.25..-0.27
+(quadratic or linear 12-26); bubble (physical) +0.27 / +0.23 (quadratic) / +0.18 (linear).
+**Bubbles** (inner2.py KIND=bubble, `bubble_inputs`): code frame theta + pi, kappa_code = -1/R; U_code = -V_b (-0.002944
+liquid, exterior Stokes), shear slopes -R du_t/dr (liquid -0.0209, vapour -0.197 with MSHEAR), J1_code = outward 1/R
+flux K(rho_l1c + D_c cos4 - Gamma_b,code), D_c = -D_b = -0.0432 (exterior p4: 6 nu(m_b - rho V_b)), Gamma_b moved from
+V_b -0.0021 to -0.00294 with dGamma/dU = -18.7 cos4theta (checked against curved_bubbleVa: 1 %). Physical outward R^-2
+flux = -J2_code -> b_bubble = -(drop formula in code quantities) after removing the measured drive.
+**Results** (10 angles 5-41 deg, MSHEAR=1, UT2=0, V1 = 0; `scripts/inner2_summary2.py` -> inner2_summary2_0.25.json):
+ drop:   b_l -0.313, b_v -0.356 (common -0.335; C2 -0.035, C1'P1 -0.273, NL -0.027); data (V(R) removed) -0.037/-0.077
+ bubble: b_l +0.357, b_v +0.191 (common +0.274; C2 +0.038, C1'P1 +0.261, NL -0.025); data +0.240/+0.028
+ side differences: drop 0.043 vs 0.040; bubble 0.166 vs 0.212.
+ code-frame common B (drop = b, bubble = -b): drop -0.335 vs -0.057, bubble -0.274 vs -0.134: same-sign errors -0.28/-0.14
+ -> error mainly in code-frame-even data (liquid shear s_l -0.017/-0.021, J1, curvature/C2), not in the sign-changing ones
+ (U -0.0018/+0.0029, vapour shear +0.150/-0.197, D +0.045/-0.043).
+Paper: App. F new paragraph "Checks against the outer flow, and bubbles"; open question updated.
+Next: decompose the code-frame-even part (SL, J1 variants for drop and bubble at 3 angles) and derive the liquid-shear
+term from the layer's excess anisotropic viscous stress, kappa^2 * 16 int (mu u_t1)_ex dphi cos4theta (order-1 estimate).

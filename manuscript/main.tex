@@ -954,10 +954,11 @@ and they reproduce the residual of lattice fields bent onto a circle to $1\%$. T
 computed away from the axes. The $1/R$ liquid velocity it predicts ($-0.014$; drops about $-0.02$) and the way that
 velocity enters the flux (exactly as the order-one velocity does at first order) agree with the drops, and so does
 the difference between the two sides' $R^{-2}$ coefficients ($0.06$ against $0.045$). The drops rule out the near-axis region as the cause of the remaining
-mismatch: their side difference requires the regular expansion down to a few degrees from the axis. The common part
-of the two sides' $R^{-2}$ coefficients ($-0.33$ against $-0.06$ once the $1/R$ flow is removed) is the sum of large
-opposing parts from the order-one liquid and vapor shears, the first-order flux, and the curvature of the
-order-one state (App.~\ref{app:inner}); which of them carries the error is open.
+mismatch: their side difference requires the regular expansion down to a few degrees from the axis. Bubbles, computed
+with the same construction in the inverted frame, reproduce their side difference too ($0.17$ against $0.21$), and the
+sign and order of their large $R^{-2}$ term. The common part of the two sides' coefficients is too large in magnitude
+for both geometries, by $0.28$ for drops and $0.14$ for bubbles in the inverted frame. It points to the terms that drops
+and bubbles share there, of which the liquid shear of the order-one flow is the largest (App.~\ref{app:inner}).
 
 %======================================================================
 \section{Conclusions}\label{sec:conclusions}
@@ -1316,6 +1317,29 @@ the curvature of the order-one state ($+0.37$). The mismatch, $0.27$, is a quart
 Replacing the predicted order-one shears and velocities by the drops' values changes it by less than $0.05$.
 The angle mean of the second-order pressure jump, $-0.055$ to $-0.068$ per $\kappa^2$, compares with the drops'
 Tolman-type term in the Laplace law, $-0.041$ (bubbles $-0.047$).
+
+\emph{Checks against the outer flow, and bubbles.} Within Stokes mode $4$ the order-one interface data fix the
+near-interface Taylor terms: inside a drop $R\partial_r u_\theta=9V+6m/\rho_l$, $R^2\partial_r^2u_\theta=48V+42m/\rho_l$,
+and the liquid density gradient is $4D_0\cos4\theta$ per $\kappa^2$. The inner problem reproduces the curvature of
+the second-order tangential velocity to $10\%$ and the density gradient to within $0.03$. Its shear input lacked the
+term $4m/\rho$ that the tangential stress carries through $\partial_\theta u_r$ ($3\%$ of the liquid shear, $13\%$ of
+the vapor's); it is now included. With no tangential condition at second order, the solution also carried a uniform
+tangential velocity of tens per $\kappa^2$, which the lattice couples to the density
+($\partial\rho_l/\partial U\simeq-3\times10^{-3}$ for a flat interface at $17^\circ$). Fixing the second-order liquid
+velocity moves $\Gamma_2$ by $+0.11$ to $+0.14$, nearly uniformly in $\theta$, so the $\cos4\theta$ projections barely
+change; imposing the second-order shears of the $1/R$ outer flow moves $\Gamma_2$ by a further $0.03$ at $9^\circ$. The
+density intercept depends on the degree of the bulk fit: cubic fits over $8$--$26$ give $-0.34$ for the common part,
+linear and quadratic fits over $12$--$26$ give $-0.25$ to $-0.27$.
+For bubbles the same equations hold in the code frame, at orientation $\theta+\pi$ with $\kappa_{\rm code}=-1/R$: the
+order-one liquid velocity enters as $-V_b$, each phase's shear as $-R\partial_ru_\theta$, the first-order flux as the
+outward $1/R$ flux, and the outward $R^{-2}$ flux is $-J_2$. With the $1/R$ flow removed, the predicted $R^{-2}$
+coefficients are $+0.36$ (liquid side) and $+0.19$ (vapor side), against $+0.24$ and $+0.03$ for the bubbles; for drops
+they are $-0.31$ and $-0.36$, against $-0.04$ and $-0.08$. The side differences agree for both ($0.17$ against $0.21$
+for bubbles, $0.04$ against $0.04$ for drops). In the code frame, where a drop and a bubble are the same problem with
+different order-one data, the common parts are $-0.34$ and $-0.27$ (drop, bubble), against $-0.06$ and $-0.13$. Both
+errors have the same sign. The error therefore lies mainly in what the two share in the code frame (the liquid shear,
+the first-order flux and the curvature itself), not in what changes sign (the order-one velocity, the vapor shear and
+the pressure mode).
 
 \emph{Layer moment and projection.} For the continuous states the populations follow from the fields with
 real shifts, and the link-spread stress from a convolution with a box of one link; $\sigma$ and the layer
