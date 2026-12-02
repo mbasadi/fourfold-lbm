@@ -1130,3 +1130,23 @@ Needed before a scan: (1) check/remove the bordering-force artifacts in the bulk
 extraction with the known advective exponential (l = nu rho_v / (q |J0(theta)|)) or an Oseen outer for the vapour; (3)
 convergence test at 2 angles x 2 windows; then (4) scan 10 angles x drop/bubble, (5) near-axis points 2-7 deg (5 deg
 dominates the projection: Jbar 2-3 there vs <0.6 elsewhere); (6) optional: drops/bubbles at R 80-120 to pin per-side data.
+
+## Part 40 (2026-12-02): steps 1-2 -- source of the artificial bulk structure; vapour advection; convergence
+**Step 1 (artificial bulk structure)**: not the bordering columns (normal/tangential fans and mass bumps sit at
++-L/4 from the interface, width 3). It is the order-one members: CFanSlab2 leaves a liquid shear j_n slip / mu_l
+(-7.4e-6 per lu at 17 deg; j_n = 1.3e-4, slip -0.0196 -> -6.8e-6) whose theta-derivative is a phi-linear first-order
+mass source (C1 mass row liquid: 1.33e-4 per lu, /tmp/diag/c1src.py) = the quadratic of Jn1 (-1.33e-4). The defect was
+found and fixed at first order (Part 2x, CFanSlab3 = fam3: a third tangential force at interface 1); the second-order
+code had not used it. inner2.py FAM3=1. With it the first-order liquid flux is linear (quadratic 3e-11).
+**Step 2 (vapour)**: vapour fields follow exp(u_n phi / nu), u_n = q J0n / rho_v: l = nu/|u_n| = 35 (5 deg), 38, 73
+(17), 209 (25), 45, 31 (41 deg); fitted l = 73 at 17 deg. inner2.py OSEEN=1 uses {1, phi, phi^2, E, phi E} for the
+vapour extrapolation weights; extraction script `scripts/inner2_converged.py` (liquid: cubic density, matched flux with a
+cubic source; vapour: matched flux with the Oseen basis).
+**Convergence (L 288, WIN 60, DTH 6e-3, FAM3, OSEEN)**:
+- 17.07 deg, two solves (zero-flux windows 16-48, 20-56): X_l = 2.005 / 2.019 / 2.022 over windows [16,48] [20,56]
+  [16,56], X_v = -4.298 / -4.322 / -4.293, identical in both solves; Gamma -1.007 +- 0.001 (degree 2-5 stable).
+- 5 deg: source tails decay slower (S - fit: -0.05 at 16 lu, -0.02 at 20, -0.006 at 24, ~0 from 30); Gamma -0.444..
+  -0.451; Jc_l with a quadratic source and windows starting 24-32 lu: -1.574 / -1.561 / -1.570; Jc_v (Oseen) 1.93,
+  1.86, 1.88 (starts 20-28) -> +-0.1.
+- 41 deg (growing vapour exponential, l = 31): running.
+Protocol: start each window beyond the source tails (|S - fit| < 1e-3: ~16-20 lu mid angles, ~28 lu near the axis).
