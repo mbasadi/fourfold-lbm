@@ -1148,5 +1148,8 @@ cubic source; vapour: matched flux with the Oseen basis).
 - 5 deg: source tails decay slower (S - fit: -0.05 at 16 lu, -0.02 at 20, -0.006 at 24, ~0 from 30); Gamma -0.444..
   -0.451; Jc_l with a quadratic source and windows starting 24-32 lu: -1.574 / -1.561 / -1.570; Jc_v (Oseen) 1.93,
   1.86, 1.88 (starts 20-28) -> +-0.1.
-- 41 deg (growing vapour exponential, l = 31): running.
+- 41 deg (growing vapour exponential, l = 31): Gamma -0.512..-0.517; Jc_v (Oseen) +1.969/+1.981/+1.965 (starts 16-24),
+  +1.909 (28); Jc_l (cubic source) -1.348..-1.268 as the start moves 16 -> 28; X_l -1.86..-1.92, X_v +1.40..+1.42.
 Protocol: start each window beyond the source tails (|S - fit| < 1e-3: ~16-20 lu mid angles, ~28 lu near the axis).
+Step 3 status: convergence test passed at 5, 17, 41 deg (+-0.01-0.04 liquid, +-0.02 vapour except +-0.1 at 5 deg).
+Run time at L 288 here: 1.3-3 h per angle with two in parallel; the scan (10 angles x drop/bubble) needs ~25 h locally.

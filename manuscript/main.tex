@@ -956,9 +956,10 @@ velocity enters the flux (exactly as the order-one velocity does at first order)
 $R^{-2}$ flux through the local curvature, and removing it leaves common $R^{-2}$ coefficients of $-0.18$ to $-0.21$
 (drops) and $+0.06$ to $+0.11$ (bubbles). The second-order layer reproduces the near-interface Taylor terms of the
 outer flow and the velocity response. What it does not yet give is a converged value. Its intercepts need a longer bulk than the slab of the angle
-scan, and a longer bulk alone is not enough: the vapor fields carry the advection of the order-one evaporation flow,
-$e^{u_n\varphi/\nu}$ with $\nu/u_n\approx30$--$70$, so the vapor's Reynolds number $u_nR/\nu$ is of order one at
-$R=20$--$60$, and polynomial continuation of the bulk fields does not converge (App.~\ref{app:inner}).
+scan. With a longer bulk, shear-free order-one members, and the vapor's advective mode
+$e^{u_n\varphi/\nu}$ ($\nu/u_n\approx30$--$200$; the vapor's Reynolds number $u_nR/\nu$ is of order one at
+$R=20$--$60$) the extraction now converges at the orientations tested (App.~\ref{app:inner}); the angle scan with
+this set-up is what remains.
 
 %======================================================================
 \section{Conclusions}\label{sec:conclusions}
@@ -1356,6 +1357,16 @@ velocity follows $a+b\varphi+c\,e^{-\varphi/\ell}$ with $\ell=73$, close to $\nu
 velocity there, so the vapor is an advection--diffusion (Oseen) region on the scale of the drop. And the first-order
 liquid flux has a quadratic part that the outer Stokes flow does not have, which raises the polynomial degree of the
 second-order fields.
+Both are now resolved. The quadratic came from the order-one members: the two-force flat family leaves a liquid
+shear $j_n\,\mathrm{slip}/\mu_l$ ($-7\times10^{-6}$ per unit length at $17^\circ$), and its $\theta$-derivative is a
+first-order mass source linear in $\varphi$ ($1.3\times10^{-4}$, equal to the quadratic of the flux). The
+third tangential force introduced for the first-order scans removes it; with those members the first-order liquid
+flux is linear to $10^{-11}$. The vapor is fitted with the advective mode itself, $\{1,\varphi,\varphi^2,E,\varphi E\}$ with
+$E=e^{u_n\varphi/\nu}$ and $u_n$ the order-one vapor normal velocity, and the side fluxes are taken from the exact bulk
+mass balance. The extracted values then hold across fit windows: at $17^\circ$, $J_{c,l}-K\Gamma$ and
+$J_{c,v}-K\Gamma$ are $2.01$ to $2.02$ and $-4.29$ to $-4.32$, the same for both zero-flux conditions; at $41^\circ$
+(a growing vapor mode, $\nu/u_n=31$) they hold to $0.03$; near the axis ($5^\circ$), where the source tails reach
+$30$, the windows must start beyond them, and the vapor side holds to $0.1$.
 
 \emph{Layer moment and projection.} For the continuous states the populations follow from the fields with
 real shifts, and the link-spread stress from a convolution with a box of one link; $\sigma$ and the layer
