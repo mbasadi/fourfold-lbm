@@ -216,6 +216,8 @@ def run(lam, th0, V0, J0fun, J1fun, V1, S4, Vv0, Sv, h=2e-3, verbose=True, win=2
     if os.environ.get("UT2") is not None:
         kw2["ut_l_target"] = float(os.environ["UT2"]) * np.sin(4 * th0)
     fw, ftarget = None, 0.0
+    # FLUXW = "sa,sb,ds,ja,jb": source fit range/degree and flux averaging range (lu) of the matched flux
+    FW = [float(x) for x in os.environ.get("FLUXW", "8,30,2,10,26").split(",")]
     if os.environ.get("FLUXC"):
         # matched flux: in the bulk dJn/dphi = -2 S_mass (checked); continue S_mass polynomially (quadratic fit 8-30 lu)
         # to the interface on each side, J_c = Jn + 2 int_0^phi S_fit; zero matched flux <=> mean_w Jn = -2 mean_w P
@@ -223,10 +225,10 @@ def run(lam, th0, V0, J0fun, J1fun, V1, S4, Vv0, Sv, h=2e-3, verbose=True, win=2
         Sm = S2[:fs0.n]
         fw = np.zeros(fs0.n); Pbar = 0.0
         for side in (-1, 1):
-            sel_f = (side * zz > 8) & (side * zz < 30)
-            cpoly = np.polyfit(zz[sel_f], Sm[sel_f], 2)
+            sel_f = (side * zz > FW[0]) & (side * zz < FW[1])
+            cpoly = np.polyfit(zz[sel_f], Sm[sel_f], int(FW[2]))
             P = np.polyval(np.polyint(cpoly), zz)
-            sel = (side * zz > 10) & (side * zz < 26)
+            sel = (side * zz > FW[3]) & (side * zz < FW[4])
             fw[sel] += 0.5 / sel.sum()
             Pbar += 0.5 * P[sel].mean()
         ftarget = -2 * Pbar
@@ -235,8 +237,8 @@ def run(lam, th0, V0, J0fun, J1fun, V1, S4, Vv0, Sv, h=2e-3, verbose=True, win=2
         Jn2 = nd0.fs.nh @ nd0.J1
         res_extra = {}
         for side, nm in ((-1, "l"), (1, "v")):
-            sel_f = (side * zz > 8) & (side * zz < 30); cpoly = np.polyfit(zz[sel_f], Sm[sel_f], 2)
-            P = np.polyval(np.polyint(cpoly), zz); sel = (side * zz > 10) & (side * zz < 26)
+            sel_f = (side * zz > FW[0]) & (side * zz < FW[1]); cpoly = np.polyfit(zz[sel_f], Sm[sel_f], int(FW[2]))
+            P = np.polyval(np.polyint(cpoly), zz); sel = (side * zz > FW[3]) & (side * zz < FW[4])
             Jc = Jn2 + 2 * P
             res_extra[f"Jc_{nm}"] = float(Jc[sel].mean()); res_extra[f"Jc_{nm}_spread"] = float(np.ptp(Jc[sel]))
     if os.environ.get("SAVE"):
@@ -251,13 +253,14 @@ def run(lam, th0, V0, J0fun, J1fun, V1, S4, Vv0, Sv, h=2e-3, verbose=True, win=2
         if fw is not None:
             Smp = S[:fs0.n]; Pb = 0.0
             for side in (-1, 1):
-                sel_f = (side * zz > 8) & (side * zz < 30); cp_ = np.polyfit(zz[sel_f], Smp[sel_f], 2)
-                Pp = np.polyval(np.polyint(cp_), zz); sel = (side * zz > 10) & (side * zz < 26); Pb += 0.5 * Pp[sel].mean()
+                sel_f = (side * zz > FW[0]) & (side * zz < FW[1]); cp_ = np.polyfit(zz[sel_f], Smp[sel_f], int(FW[2]))
+                Pp = np.polyval(np.polyint(cp_), zz); sel = (side * zz > FW[3]) & (side * zz < FW[4]); Pb += 0.5 * Pp[sel].mean()
             kwp = {"ut_l_target": 0.0} if "ut_l_target" in kw2 else {}
             res[f"Gamma2_{name}"] = solve_bordered(nd0, S, flux_target=-2 * Pb, pin=PIN2, flux_w=fw, **kwp)["d_rho_l"]
         else:
             res[f"Gamma2_{name}"] = solve_bordered(nd0, S, flux_target=0.0, pin=PIN2)["d_rho_l"]
     res["tang2"] = os.environ.get("TANG2", "")
+    res["fluxw"] = os.environ.get("FLUXW", ""); res["ext2_env"] = os.environ.get("EXT2", ""); res["L"] = kw.get("L") if "kw" in dir() else None
     res["ut2"] = os.environ.get("UT2")
     res["ut2_l_out"] = o2.get("ut1_l0"); res["ut2_v_out"] = o2.get("ut1_v0")
     if fw is not None:

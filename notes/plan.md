@@ -1113,3 +1113,20 @@ Needed: long-slab scan (10 angles x drop/bubble, ~1.5 h each on this machine) wi
 Paper: App. F paragraphs "The drop's own deformation" and "Convergence of the second-order intercepts"; earlier
 agreement/disagreement claims built on the 8-26 extraction withdrawn; open question and conclusions updated.
 Spreadsheet (artifact PSA16ku3nJP9rTwQWxVW9u) updated.
+
+## Part 39 (2026-12-02): is the long-slab scan enough? No -- verification
+- Drop 17.07 long slab (288, WIN 60): DTH=6e-3 removes the divergence (dx1/dx2 runs). Two solves with zero-flux
+  constraint windows 16-48 and 20-56 (FLUXW, EXT2 far): Gamma2 -0.953 / -0.739 but the invariant X_side = Jc_side - K Gamma
+  is identical to 1e-3 (X_l 2.070/2.071, X_v -3.991/-3.990 with the same extraction) -> constraint choice irrelevant.
+- Extraction of X still drifts with the fit window: X_l 2.07 [16,48], 2.35 [20,56], 2.17 [24,60]; X_v -3.99, -3.74, -3.53.
+- Residuals after polynomial fits are smooth (k < 1), not KCUT ringing (k ~ 8 amplitudes 2-3e-5).
+- First-order vapour ut1 = a + b phi + c exp(-phi/l), l = 73 lu (rms 1.7e-5 vs cubic 9.4e-5): Oseen advection by the O(1)
+  evaporation velocity (nu/u_n ~ 86 lu estimated at 17 deg; 33 lu at axis/diagonal). Vapour Reynolds number u_n R/nu ~ 1.
+- First-order liquid Jn1 has a quadratic coefficient -1.3e-4 (Stokes Taylor: linear only); ut1, r1 polynomial. Candidate
+  source: free forcing columns of the periodic-slab bordered solve (normal force ~ phi, bulk bumps); not yet checked.
+- Data side: deformation-corrected common R^-2 coefficient, over fits a+b/R, b/R, b/R+c/R^2, a+b/R+c/R^2: drops -0.18..-0.25,
+  bubbles +0.055..+0.195. Sides: drop liquid -0.16..-0.39, bubble liquid +0.16..+0.47 -> sides need larger drops.
+Needed before a scan: (1) check/remove the bordering-force artifacts in the bulk (first-order flux quadratic); (2) vapour
+extraction with the known advective exponential (l = nu rho_v / (q |J0(theta)|)) or an Oseen outer for the vapour; (3)
+convergence test at 2 angles x 2 windows; then (4) scan 10 angles x drop/bubble, (5) near-axis points 2-7 deg (5 deg
+dominates the projection: Jbar 2-3 there vs <0.6 elsewhere); (6) optional: drops/bubbles at R 80-120 to pin per-side data.

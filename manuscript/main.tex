@@ -955,8 +955,10 @@ computed away from the axes. The $1/R$ liquid velocity it predicts ($-0.014$; dr
 velocity enters the flux (exactly as the order-one velocity does at first order) agree with the drops. Two pieces are now in place. The drops' and bubbles' own fourfold deformation contributes to the
 $R^{-2}$ flux through the local curvature, and removing it leaves common $R^{-2}$ coefficients of $-0.18$ to $-0.21$
 (drops) and $+0.06$ to $+0.11$ (bubbles). The second-order layer reproduces the near-interface Taylor terms of the
-outer flow and the velocity response. What it does not yet give is a converged value: its intercepts need a bulk of
-about $50$ beyond the interface, which the slab used for the angle scan does not provide (App.~\ref{app:inner}).
+outer flow and the velocity response. What it does not yet give is a converged value. Its intercepts need a longer bulk than the slab of the angle
+scan, and a longer bulk alone is not enough: the vapor fields carry the advection of the order-one evaporation flow,
+$e^{u_n\varphi/\nu}$ with $\nu/u_n\approx30$--$70$, so the vapor's Reynolds number $u_nR/\nu$ is of order one at
+$R=20$--$60$, and polynomial continuation of the bulk fields does not converge (App.~\ref{app:inner}).
 
 %======================================================================
 \section{Conclusions}\label{sec:conclusions}
@@ -1346,6 +1348,14 @@ per $\kappa^2$ that the solve had set to zero. In the slab of length $192$ the f
 moving its start from $14$ to $18$ changes the predicted common $R^{-2}$ coefficient by $0.3$. The predictions above,
 for drops ($-0.31$ liquid side, $-0.36$ vapor side with the $1/R$ flow removed) and for bubbles ($+0.36$, $+0.19$), are
 therefore not converged in the bulk extraction, and neither are the agreements or disagreements built on them.
+With a finite-difference step of $6\times10^{-3}$ in $\theta$ the long slab is stable at every angle tried, and the
+combination $J_{c,\rm side}-K\Gamma$ that enters the flux is the same to $10^{-3}$ whichever window the solve's zero-flux
+condition uses. Its value still moves with the fit window, by about $0.3$ on each side
+at $17^\circ$ between fits over $16$--$48$ and $20$--$56$. Two causes show in the fields. The first-order vapor
+velocity follows $a+b\varphi+c\,e^{-\varphi/\ell}$ with $\ell=73$, close to $\nu/u_n$ for the order-one evaporation
+velocity there, so the vapor is an advection--diffusion (Oseen) region on the scale of the drop. And the first-order
+liquid flux has a quadratic part that the outer Stokes flow does not have, which raises the polynomial degree of the
+second-order fields.
 
 \emph{Layer moment and projection.} For the continuous states the populations follow from the fields with
 real shifts, and the link-spread stress from a convolution with a box of one link; $\sigma$ and the layer
