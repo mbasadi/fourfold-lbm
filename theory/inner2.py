@@ -49,7 +49,19 @@ def set_extrap(nd, deg=1, d0=10.0, d1=18.0):
         d0 = nd.ext_d0 if d0 is None else d0; d1 = nd.ext_d1 if d1 is None else d1
         dz = ((nd.fs.z - nd.z0) + nd.L / 2) % nd.L - nd.L / 2
         sel = (side * dz > d0) & (side * dz < d1)
-        X = np.vander(dz[sel], deg + 1, increasing=True)
+        x = dz[sel]
+        if side > 0 and os.environ.get("OSEEN") == "1":
+            # vapour: advection-diffusion by the order-one normal velocity u_n = q J0n / rho_v gives exp(u_n phi / nu);
+            # basis 1, phi, phi^2, E, phi E with E = exp(u_n phi / nu); value / slope at phi = 0 of the fitted model
+            rv = float(np.median(nd.r0[(dz > 20) & (dz < 40)]))
+            Jn0 = float(np.median((nd.fs.nh @ nd.J0)[(dz > 20) & (dz < 40)]))
+            a = nd.q * Jn0 / rv / NU
+            E = np.exp(a * x)
+            X = np.c_[np.ones_like(x), x, x**2, E, x * E]
+            v0 = np.array([1.0, 0.0, 0.0, 1.0, 0.0]) if which == 0 else np.array([0.0, 1.0, 0.0, a, 1.0])
+            w = np.zeros(len(dz)); w[sel] = v0 @ np.linalg.pinv(X)
+            return w
+        X = np.vander(x, deg + 1, increasing=True)
         w = np.zeros(len(dz)); w[sel] = np.linalg.pinv(X)[which]
         return w
 
@@ -136,6 +148,9 @@ def solve_bordered(nd, C, flux_target=0.0, ut_l_target=None, shear_slope_l=None,
 def run(lam, th0, V0, J0fun, J1fun, V1, S4, Vv0, Sv, h=2e-3, verbose=True, win=22.0, L=128.0, taper=4.0):
     q = 2 * lam
     base = curved2nd.Curved2(th0, lam, q=q, dth=h, win=win, L=L, taper=taper)
+    # FAM3=1: members from cflat.CFanSlab3 (both bulks next to interface 1 shear-free); the CFanSlab2 members carry a
+    # liquid shear j_n * slip / mu whose theta-derivative is a phi-linear first-order mass source (1.3e-4 per lu at 17 deg)
+    base.fam3 = os.environ.get("FAM3") == "1"
     Ufun = lambda t: V0 * np.sin(4 * t)  # noqa: E731
     # ---- O(1) members at theta0 + k h, aligned on theta0's equimolar surface, same liquid plateau ----
     fs0, r0, J0, e0 = base.member2(th0, Jn0=J0fun(th0), Ul=Ufun(th0))
@@ -260,6 +275,7 @@ def run(lam, th0, V0, J0fun, J1fun, V1, S4, Vv0, Sv, h=2e-3, verbose=True, win=2
         else:
             res[f"Gamma2_{name}"] = solve_bordered(nd0, S, flux_target=0.0, pin=PIN2)["d_rho_l"]
     res["tang2"] = os.environ.get("TANG2", "")
+    res["fam3"] = os.environ.get("FAM3") == "1"; res["oseen"] = os.environ.get("OSEEN") == "1"
     res["fluxw"] = os.environ.get("FLUXW", ""); res["ext2_env"] = os.environ.get("EXT2", ""); res["L"] = kw.get("L") if "kw" in dir() else None
     res["ut2"] = os.environ.get("UT2")
     res["ut2_l_out"] = o2.get("ut1_l0"); res["ut2_v_out"] = o2.get("ut1_v0")
