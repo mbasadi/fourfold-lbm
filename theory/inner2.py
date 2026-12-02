@@ -376,9 +376,6 @@ if __name__ == "__main__":
     # J1 (first-order through-flux off), SL (liquid shear of the O(1) flow off), SV (vapour shear off)
     var = [v for v in os.environ.get("VARIANT", "").split(",") if v]
     Vv0, Sv = info["Vv0"], info["Sv"]
-    if "J1" in var: J1f = lambda t: 0.0  # noqa: E731
-    if "SL" in var: S4 = -V0 * RHO_L * NU  # cancels the curvature term V0 in the liquid shear slope
-    if "SV" in var: Vv0, Sv = 0.0, 0.0
     # MSHEAR=1: the shear slope of each phase is R du_theta/dr = R S_rt/mu + u_theta + 4 u_r (S_rt contains
     # (1/r) d u_r/dtheta, u_r = m/rho); mu * 4 u_r = 4 nu m, the same on both sides (drop m4, bubble -m4)
     mshear = os.environ.get("MSHEAR") == "1"
@@ -386,6 +383,10 @@ if __name__ == "__main__":
         mflux = info["m4"] if KIND != "bubble" else -info["m4"]
         sgn = 1.0 if KIND != "bubble" else -1.0      # code slope = -R du/dr for bubbles
         S4 = S4 + sgn * 4 * NU * mflux; Sv = Sv + sgn * 4 * NU * mflux
+    # variants after MSHEAR, so that the switched-off slope is exactly zero
+    if "J1" in var: J1f = lambda t: 0.0  # noqa: E731
+    if "SL" in var: S4 = -V0 * RHO_L * NU  # liquid slope S4/(rho nu) + V0 = 0
+    if "SV" in var: Vv0, Sv = 0.0, 0.0
     th_run = np.radians(deg) + (np.pi if KIND == "bubble" else 0.0)
     r = run(lam, th_run, V0, J0f, J1f, V1, S4, Vv0, Sv, **kw)
     r.update(Lambda=lam, kind=KIND, theta_phys=np.radians(deg), ext2=list(EXT2), variant=",".join(var), mshear=mshear, **kw)

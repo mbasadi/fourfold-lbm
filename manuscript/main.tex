@@ -952,13 +952,11 @@ vapor-pressure forms of the kinetic relation, which differ by up to $0.008$ in $
 second-order curvature operators follow from the same expansion along the lattice lines carried one order further,
 and they reproduce the residual of lattice fields bent onto a circle to $1\%$. The second-order response is now
 computed away from the axes. The $1/R$ liquid velocity it predicts ($-0.014$; drops about $-0.02$) and the way that
-velocity enters the flux (exactly as the order-one velocity does at first order) agree with the drops, and so does
-the difference between the two sides' $R^{-2}$ coefficients ($0.06$ against $0.045$). The drops rule out the near-axis region as the cause of the remaining
-mismatch: their side difference requires the regular expansion down to a few degrees from the axis. Bubbles, computed
-with the same construction in the inverted frame, reproduce their side difference too ($0.17$ against $0.21$), and the
-sign and order of their large $R^{-2}$ term. The common part of the two sides' coefficients is too large in magnitude
-for both geometries, by $0.28$ for drops and $0.14$ for bubbles in the inverted frame. It points to the terms that drops
-and bubbles share there, of which the liquid shear of the order-one flow is the largest (App.~\ref{app:inner}).
+velocity enters the flux (exactly as the order-one velocity does at first order) agree with the drops. Two pieces are now in place. The drops' and bubbles' own fourfold deformation contributes to the
+$R^{-2}$ flux through the local curvature, and removing it leaves common $R^{-2}$ coefficients of $-0.18$ to $-0.21$
+(drops) and $+0.06$ to $+0.11$ (bubbles). The second-order layer reproduces the near-interface Taylor terms of the
+outer flow and the velocity response. What it does not yet give is a converged value: its intercepts need a bulk of
+about $50$ beyond the interface, which the slab used for the angle scan does not provide (App.~\ref{app:inner}).
 
 %======================================================================
 \section{Conclusions}\label{sec:conclusions}
@@ -998,7 +996,7 @@ adds a correction of order $R^{-1/2}$. It follows without a free parameter from 
 interfaces and reproduces the spread of the flux and of $a_4R$ over offsets, with correlations of $0.97$ and $0.99$.
 Averaged over offsets it vanishes, to second order in the band, so the expansion in $1/R$ is not modified by the
 lattice. What remains between theory and simulation at radii up to $60$, a term of order $R^{-2}$ that is large for
-bubbles, traces back to the $1/R$ part of the tangential flow. The interface layer at second order reproduces that flow, its effect on the flux (a liquid viscous normal stress), and the difference between the two sides; the common part of the $R^{-2}$ flux, a sum of large opposing terms, is not yet reproduced. The zero of the anisotropy, between $0.14$ and $0.43$ across the
+bubbles, traces back to the $1/R$ part of the tangential flow. The interface layer at second order reproduces that flow and its effect on the flux (a liquid viscous normal stress); the drop's own deformation adds to the $R^{-2}$ flux through the local curvature; a converged second-order prediction needs a longer bulk in the inner problem. The zero of the anisotropy, between $0.14$ and $0.43$ across the
 models, is estimated before any drop simulation from the entry of the diagonal steady state into the
 band of axis-normal states.
 
@@ -1304,17 +1302,16 @@ $V_1=-0.014$ ($-0.017$ with the drops' stress jump; drops about $-0.02$). $\Gamm
 $-19\cos4\theta$ per unit $V_1$ at all angles (the liquid viscous normal stress of that flow, $-18.7\cos4\theta$), so the $R^{-2}$ coefficients of $Rm$ change by $-9.5V_1$ (liquid side) and $-8.9V_1$ (vapor side). These are the
 first-order velocity sensitivities ($-9.8$ and $-8.6$): the $1/R$ flow enters one order later exactly as
 the order-one flow does. With the predicted $V_1$ the $R^{-2}$ coefficients of $Rm$ are $-0.17$ on the liquid side
-and $-0.24$ on the vapor side, against $+0.002$ and $-0.043$ for the drops. Their difference ($0.06$; drops $0.045$)
-agrees when the regular range reaches $4^\circ$ from the axis. Near the axis the expansion parameter is
+and $-0.24$ on the vapor side, against $+0.002$ and $-0.043$ for the drops (these numbers use the bulk extraction of the solve; see
+below for its convergence). Their difference ($0.06$; drops $0.045$) agrees when the regular range reaches $4^\circ$
+from the axis. Near the axis the expansion parameter is
 $\kappa/\theta^2$, so one might cut the regular range at the drop's top terrace, $\theta\sim R^{-1/2}$
 ($7^\circ$--$13^\circ$ for $R=20$--$60$); that cut predicts vapor-side residuals of $-0.03$ at $R=20$, which the
 drops exclude. Averaged over offsets, the steps of the drop sample orientations uniformly, so the regular
 expansion holds down to the few degrees where $\Gamma_2$ grows steeply. The common part does not agree: $-0.33$ with
 $V_1$ removed ($-0.30$ to $-0.34$ for lower ends between $4^\circ$ and $9^\circ$), against $-0.06$ for the drops with
-their own $V(R)$ removed. Switching off one first-order drive at a time splits it into large opposing parts: the
-liquid shear of the order-one flow ($-0.47$), the vapor shear ($-0.14$), the first-order through-flux ($-0.09$), and
-the curvature of the order-one state ($+0.37$). The mismatch, $0.27$, is a quarter of the sum of their magnitudes.
-Replacing the predicted order-one shears and velocities by the drops' values changes it by less than $0.05$.
+their own $V(R)$ removed. Switching off one first-order drive at a time is not a clean split: with the
+tangential stress balance broken, the layer answers with a large vapor velocity of its own.
 The angle mean of the second-order pressure jump, $-0.055$ to $-0.068$ per $\kappa^2$, compares with the drops'
 Tolman-type term in the Laplace law, $-0.041$ (bubbles $-0.047$).
 
@@ -1327,19 +1324,28 @@ the vapor's); it is now included. With no tangential condition at second order, 
 tangential velocity of tens per $\kappa^2$, which the lattice couples to the density
 ($\partial\rho_l/\partial U\simeq-3\times10^{-3}$ for a flat interface at $17^\circ$). Fixing the second-order liquid
 velocity moves $\Gamma_2$ by $+0.11$ to $+0.14$, nearly uniformly in $\theta$, so the $\cos4\theta$ projections barely
-change; imposing the second-order shears of the $1/R$ outer flow moves $\Gamma_2$ by a further $0.03$ at $9^\circ$. The
-density intercept depends on the degree of the bulk fit: cubic fits over $8$--$26$ give $-0.34$ for the common part,
-linear and quadratic fits over $12$--$26$ give $-0.25$ to $-0.27$.
+change; imposing the second-order shears of the $1/R$ outer flow moves $\Gamma_2$ by a further $0.03$ at $9^\circ$. 
 For bubbles the same equations hold in the code frame, at orientation $\theta+\pi$ with $\kappa_{\rm code}=-1/R$: the
 order-one liquid velocity enters as $-V_b$, each phase's shear as $-R\partial_ru_\theta$, the first-order flux as the
-outward $1/R$ flux, and the outward $R^{-2}$ flux is $-J_2$. With the $1/R$ flow removed, the predicted $R^{-2}$
-coefficients are $+0.36$ (liquid side) and $+0.19$ (vapor side), against $+0.24$ and $+0.03$ for the bubbles; for drops
-they are $-0.31$ and $-0.36$, against $-0.04$ and $-0.08$. The side differences agree for both ($0.17$ against $0.21$
-for bubbles, $0.04$ against $0.04$ for drops). In the code frame, where a drop and a bubble are the same problem with
-different order-one data, the common parts are $-0.34$ and $-0.27$ (drop, bubble), against $-0.06$ and $-0.13$. Both
-errors have the same sign. The error therefore lies mainly in what the two share in the code frame (the liquid shear,
-the first-order flux and the curvature itself), not in what changes sign (the order-one velocity, the vapor shear and
-the pressure mode).
+outward $1/R$ flux, and the outward $R^{-2}$ flux is $-J_2$.
+
+\emph{The drop's own deformation.} The first-order curvature response follows the local curvature. For
+$r=R(1+a_4\cos4\theta)$ that is $(1+15a_4\cos4\theta)/R$, so the circle-based first-order prediction misses
+$U a_4$ in $R(m-m_4)$, with $U=-q[K\Gamma\,15\cos4\theta]_4+q[\delta J\,15\cos4\theta]_4=3.9$ on both sides, for drops and
+bubbles alike. With the measured $a_4$ ($1.8\times10^{-3}$ to $0.8\times10^{-3}$ for drops at $R=20$--$60$,
+$1.0\times10^{-3}$ to $0.2\times10^{-3}$ for bubbles), removing it from the residuals moves the common $R^{-2}$
+coefficient (with the $1/R$ flow removed) from $-0.06$ to $-0.18$ (fit $a+b/R$) or $-0.21$ (first order taken as
+exact) for drops, and from $+0.13$ or $+0.19$ to $+0.06$ or $+0.11$ for bubbles.
+
+\emph{Convergence of the second-order intercepts.} The intercepts are read off polynomials fitted to the bulk fields,
+and the layer tails of the second-order source reach about $20$ from the interface. In a longer slab (length $288$,
+source window $60$; bubble at $25^\circ$), the liquid density intercept settles only for fits that start beyond
+$16$--$20$: cubic fits from there out to $33$--$56$ give $-0.04\pm0.01$, against $-0.44$ from the fit over $8$--$26$
+used in the solve. The normal mass flux needs a quartic, and the converged fluxes carry a through-flux of about $0.6$
+per $\kappa^2$ that the solve had set to zero. In the slab of length $192$ the far range is too short for these fits:
+moving its start from $14$ to $18$ changes the predicted common $R^{-2}$ coefficient by $0.3$. The predictions above,
+for drops ($-0.31$ liquid side, $-0.36$ vapor side with the $1/R$ flow removed) and for bubbles ($+0.36$, $+0.19$), are
+therefore not converged in the bulk extraction, and neither are the agreements or disagreements built on them.
 
 \emph{Layer moment and projection.} For the continuous states the populations follow from the fields with
 real shifts, and the link-spread stress from a convolution with a box of one link; $\sigma$ and the layer

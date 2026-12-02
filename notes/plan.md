@@ -1090,3 +1090,26 @@ flux = -J2_code -> b_bubble = -(drop formula in code quantities) after removing 
 Paper: App. F new paragraph "Checks against the outer flow, and bubbles"; open question updated.
 Next: decompose the code-frame-even part (SL, J1 variants for drop and bubble at 3 angles) and derive the liquid-shear
 term from the layer's excess anisotropic viscous stress, kappa^2 * 16 int (mu u_t1)_ex dphi cos4theta (order-1 estimate).
+
+## Part 38 (2026-12-02): deformation term; the second-order intercepts are not converged in the 192-lu slab
+**Own deformation** (`scripts/deformation_r2.py`, `scripts/r2_deformation_corrected.py`): the first-order curvature
+response follows the local curvature (1 + 15 a4 cos4theta)/R, missing from the circle-based first-order prediction.
+U = -q[K Gamma1 15cos4]_4 + q[dJ 15cos4]_4 = 3.86 (liquid), 3.92 (vapour), same for bubbles. Measured a4 (drops bigbox2:
+1.80/1.20/1.00/0.78e-3 at R 20/30/40/60; bubbles 1.02/0.72/0.49/0.23e-3 at R 18/29/39/59). Residuals (1/R flow removed)
+minus U a4: drops liquid b -0.157 (a free) / -0.253 (a = 0), vapour -0.199 / -0.162; bubbles liquid +0.161 / +0.288,
+vapour -0.051 / -0.064. Common: drops -0.178 / -0.208 (was -0.057), bubbles +0.055 / +0.112 (was +0.134 / +0.185).
+With A_fit: drop +0.12, bubble +0.09 in b.
+**Variant split abandoned**: SL off at 9 deg gives a first-order vapour velocity offset of -1.24 per kappa (stress balance
+broken, the bump forces absorb it); runs stopped (dvSL_9.07 / bvSL_9.07 only).
+**Extraction convergence**: bulk tails of the source reach ~20 lu (S2 minus its far quadratic: 0.05 at 8 lu, 1e-3 at
+14-16, 1e-4 at 20). Long slab (LSLAB=288, WIN=60, bubble 25.07 deg, /tmp/prof/bw_25.07.npz): r2 cubic intercept
+-0.44 [8,26], -0.17 [12,32], -0.07 [16,32], -0.05 [20,40], -0.04 [24,56], -0.05 [30,56] -> -0.04 +- 0.01; Jn2 needs
+quartic: l +3.3..+3.9, v -2.5..-2.7 -> through-flux Jbar ~ +0.6 per kappa^2 (the solve set the 8-26/FLUXC version to 0).
+Matched constants with a quadratic bulk source (theory/bulk_match.py, uniform-phase operator Taylor series) drift at long
+range (source not quadratic there), so far polynomial fits are the reference. In the 192 slab the far window [14..18, 33]
+changes the common part by 0.3 (scripts/inner2_farfit.py): predictions not converged. Drop long slab at 17.07 deg
+diverged (Gamma2 -1.5e4, C1'P1 blow-up, resid 7e-5): needs a conditioning fix.
+Needed: long-slab scan (10 angles x drop/bubble, ~1.5 h each on this machine) with far fits (density cubic, flux quartic).
+Paper: App. F paragraphs "The drop's own deformation" and "Convergence of the second-order intercepts"; earlier
+agreement/disagreement claims built on the 8-26 extraction withdrawn; open question and conclusions updated.
+Spreadsheet (artifact PSA16ku3nJP9rTwQWxVW9u) updated.
