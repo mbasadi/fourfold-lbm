@@ -1153,3 +1153,10 @@ cubic source; vapour: matched flux with the Oseen basis).
 Protocol: start each window beyond the source tails (|S - fit| < 1e-3: ~16-20 lu mid angles, ~28 lu near the axis).
 Step 3 status: convergence test passed at 5, 17, 41 deg (+-0.01-0.04 liquid, +-0.02 vapour except +-0.1 at 5 deg).
 Run time at L 288 here: 1.3-3 h per angle with two in parallel; the scan (10 angles x drop/bubble) needs ~25 h locally.
+
+## Part 41 (2026-12-03): second-order scan on AWS
+Launched 13:21 UTC: spot c7a.16xlarge us-east-1b, i-08046948b55592a12, user data = cloud/bootstrap_inner2.sh, jobs =
+cloud/inner2_jobs.sh (27 jobs: drop 2,3,4,6,7,9.07,12.5,21,25.07,29,33.07,37 deg; bubble 2-7, 9.07, 12.5, 17.07, 21,
+25.07, 29, 33.07, 37, 41.07; drop 5, 17.07, 41.07 done locally: /tmp/prof/dz_5.0, dy1_17.07, dz_41.07). Converged set-up
+(LSLAB 288, WIN 60, DTH 6e-3, FAM3, OSEEN, MSHEAR, UT2=0, EXT2 3,16,48). Outputs s3://torus-lbm-778812951108-use1/
+fourfold-lbm/inner2/out/<kind>_<deg>.{npz,json,log}; log.txt every 5 min; DONE marker; self-terminates, hard limit 9 h.
