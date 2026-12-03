@@ -901,7 +901,8 @@ of the bubbles' quadratic extrapolation. Their liquid velocity converges slowly,
 $-0.0026$ at $R=59$ ($\Lambda=1/4$), and evaluating the family with the bubble's velocity at each radius removes the
 $R^{-2}$ term of the vapor side ($|{\rm resid}|\le6\times10^{-4}$) and half of that of the liquid side. The order-$1/R$
 tangential flow therefore enters at order $R^{-2}$ with a large coefficient, and a consistent account needs the
-inner problem at second order with that flow. Until then the $1/R$ flux is tested to about $0.003$ in $Rm$, and the
+inner problem at second order with that flow; its common part is now accounted for (see the open question below and
+App.~\ref{app:inner}), its split between the sides not yet. Until then the $1/R$ flux is tested to about $0.003$ in $Rm$, and the
 parity of the first-order error cannot be measured on bubbles of radius up to $60$. That parity is fixed by symmetry:
 the first-order inner problem is linear in $\kappa$ and invariant under inversion, so an error of the first-order
 theory changes sign between a drop and a bubble, along the liquid-to-vapor normal.
@@ -943,7 +944,7 @@ convergence in $1/R$ (Sec.~\ref{sec:mechanism}) accounts for this difference: fi
 feedback predicts, the flux on the large drops vanishes at $0.199$, against $0.201$ for the closure computed on
 the same inner family.
 
-\emph{Open question.} One point remains open: the second-order inner problem. The order-one tangential flow
+\emph{Open question.} One point remains partly open: the second-order inner problem. The order-one tangential flow
 is predicted to a few percent, for drops and bubbles alike, but its $1/R$ part is large and feeds the flux at order
 $R^{-2}$ through the steep dependence of the curvature response on the liquid velocity. The inner problem at
 second order in $1/R$, carrying that flow, would fix the bubbles' $R^{-2}$ term, the remaining $\pm0.003$ in the
@@ -955,11 +956,15 @@ computed away from the axes. The $1/R$ liquid velocity it predicts ($-0.014$; dr
 velocity enters the flux (exactly as the order-one velocity does at first order) agree with the drops. Two pieces are now in place. The drops' and bubbles' own fourfold deformation contributes to the
 $R^{-2}$ flux through the local curvature, and removing it leaves common $R^{-2}$ coefficients of $-0.18$ to $-0.21$
 (drops) and $+0.06$ to $+0.11$ (bubbles). The second-order layer reproduces the near-interface Taylor terms of the
-outer flow and the velocity response. What it does not yet give is a converged value. Its intercepts need a longer bulk than the slab of the angle
+outer flow and the velocity response. Its intercepts need a longer bulk than the slab of the first angle
 scan. With a longer bulk, shear-free order-one members, and the vapor's advective mode
 $e^{u_n\varphi/\nu}$ ($\nu/u_n\approx30$--$200$; the vapor's Reynolds number $u_nR/\nu$ is of order one at
-$R=20$--$60$) the extraction now converges at the orientations tested (App.~\ref{app:inner}); the angle scan with
-this set-up is what remains.
+$R=20$--$60$) the extraction converges, and the angle scan with this set-up gives common $R^{-2}$ coefficients of
+$-0.23$ for drops and $+0.12$ for bubbles, within the measured ranges ($-0.18$ to $-0.25$ and $+0.06$ to $+0.20$), with
+no adjustable parameter (App.~\ref{app:inner}). The sign, the size and the asymmetry between drops and bubbles of
+the $R^{-2}$ flux are thereby accounted for. What remains open is the split between the two sides, which differs
+from the measured one by an equal and opposite amount ($\approx0.6$) for drops and bubbles, and the orientations
+within $5^\circ$ of the axes, where the flat-state expansion does not apply on drops of this size.
 
 %======================================================================
 \section{Conclusions}\label{sec:conclusions}
@@ -999,7 +1004,9 @@ adds a correction of order $R^{-1/2}$. It follows without a free parameter from 
 interfaces and reproduces the spread of the flux and of $a_4R$ over offsets, with correlations of $0.97$ and $0.99$.
 Averaged over offsets it vanishes, to second order in the band, so the expansion in $1/R$ is not modified by the
 lattice. What remains between theory and simulation at radii up to $60$, a term of order $R^{-2}$ that is large for
-bubbles, traces back to the $1/R$ part of the tangential flow. The interface layer at second order reproduces that flow and its effect on the flux (a liquid viscous normal stress); the drop's own deformation adds to the $R^{-2}$ flux through the local curvature; a converged second-order prediction needs a longer bulk in the inner problem. The zero of the anisotropy, between $0.14$ and $0.43$ across the
+bubbles, traces back to the $1/R$ part of the tangential flow. The interface layer at second order reproduces that flow and its effect on the flux (a liquid viscous normal stress); the drop's own deformation adds to the $R^{-2}$ flux through the local curvature; computed in a long slab over the full range of orientations, the second-order layer gives the common $R^{-2}$ flux of
+drops ($-0.23$) and bubbles ($+0.12$) within the measured ranges, with no adjustable parameter; the split of that flux
+between the two sides is not yet reproduced. The zero of the anisotropy, between $0.14$ and $0.43$ across the
 models, is estimated before any drop simulation from the entry of the diagonal steady state into the
 band of axis-normal states.
 
@@ -1367,6 +1374,29 @@ mass balance. The extracted values then hold across fit windows: at $17^\circ$, 
 $J_{c,v}-K\Gamma$ are $2.01$ to $2.02$ and $-4.29$ to $-4.32$, the same for both zero-flux conditions; at $41^\circ$
 (a growing vapor mode, $\nu/u_n=31$) they hold to $0.03$; near the axis ($5^\circ$), where the source tails reach
 $30$, the windows must start beyond them, and the vapor side holds to $0.1$.
+
+\emph{Angle scan.} With this set-up (slab $288$, source window $60$, step $6\times10^{-3}$) the second-order layer
+was computed at $15$ orientations for drops ($2^\circ$--$41^\circ$) and $15$ for bubbles ($5^\circ$--$41^\circ$). The
+fits start $16$--$24$ from the interface and end at $56$: over that range $\Gamma$ holds to $0.01$ and both side
+invariants to about $0.1$ from $5^\circ$ to $41^\circ$, while fits that start at $28$--$32$ are dominated by noise.
+Closer to the axis the flat-state extraction does not converge: at $4^\circ$ the invariants drift with the window,
+and at $2^\circ$--$3^\circ$ they diverge. There the spacing of the lattice steps along the interface, $1/\theta$, is
+$14$--$29$, comparable with the fit range, so the flat state is not uniform on that scale; on the drops the arc
+$|\theta|<5^\circ$ is $2$--$5$ long, below the interface width, so the expansion in flat states does not apply there
+either. Below a cutoff $\theta_{\min}$ the invariants are held at their value at the cutoff, and
+$\theta_{\min}=4^\circ$--$6^\circ$ gives the spread quoted. For bubbles the solve is ill-conditioned between
+about $12^\circ$ and $20^\circ$: at some of these orientations its outcome depends on floating-point details, and
+a solve is kept only if its first-order density shift is $0.46$--$0.55$ (as at all regular orientations), its
+second-order residual is about $10^{-10}$, and $\Gamma_2$ is continuous with its neighbors; two orientations solved
+on two machines agree to $0.1$ in the invariants. The projection [Eq.~\eqref{eq:m1}] then gives common $R^{-2}$
+coefficients of $-0.23$ (range $-0.26$ to $-0.13$) for drops and $+0.12$ ($+0.11$ to $+0.16$) for bubbles, against
+$-0.18$ to $-0.21$ and $+0.06$ to $+0.11$ measured with their own deformation and the $1/R$ flow removed (over fit
+forms, $-0.18$ to $-0.25$ and $+0.06$ to $+0.20$). The split between the sides does not agree: theory minus data in
+the difference of the liquid and vapor coefficients is $+0.53$ to $+0.67$ for drops and $-0.53$ to $-0.67$ for bubbles,
+equal and opposite. A term that only moves flux from one side to the other and changes sign under lattice inversion
+is what a difference of reference surfaces would give, between the radius at which the side fluxes of the
+simulations are evaluated and the equimolar surface of the layer: the shift times the radial derivative of the $1/R$
+fourfold flux of the outer flow. This remains to be checked.
 
 \emph{Layer moment and projection.} For the continuous states the populations follow from the fields with
 real shifts, and the link-spread stress from a convolution with a box of one link; $\sigma$ and the layer

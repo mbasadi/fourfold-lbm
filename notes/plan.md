@@ -1160,3 +1160,50 @@ cloud/inner2_jobs.sh (27 jobs: drop 2,3,4,6,7,9.07,12.5,21,25.07,29,33.07,37 deg
 25.07, 29, 33.07, 37, 41.07; drop 5, 17.07, 41.07 done locally: /tmp/prof/dz_5.0, dy1_17.07, dz_41.07). Converged set-up
 (LSLAB 288, WIN 60, DTH 6e-3, FAM3, OSEEN, MSHEAR, UT2=0, EXT2 3,16,48). Outputs s3://torus-lbm-778812951108-use1/
 fourfold-lbm/inner2/out/<kind>_<deg>.{npz,json,log}; log.txt every 5 min; DONE marker; self-terminates, hard limit 9 h.
+
+## Part 42 (2026-12-03): drop scan result; bubble relaunch
+Drop jobs (12 angles) finished on i-08046948b55592a12. The bubble jobs on that instance had failed (analysis/an.py missing
+from the tarball; fixed and re-uploaded). Relaunch: c7a.16xlarge had no capacity and the spot count was still held by the
+old request (cancelled sir-ighr2qbj); running on spot c6a.8xlarge us-east-1f, i-0f3764c2ba693f6a8 (15 bubble jobs,
+started 14:57 UTC). Profiles copied to data/closure/inner2_scan/ (drop 5, 17.07, 41.07 from the local runs).
+**Window choice.** The adaptive start rule (|S - far cubic| < 1e-3) fell through to 30-32 lu at most angles: the window
+[32,56] is too short and the intercepts move by up to 1-2 with +4 lu. Scanning the start a = 12..32 at fixed end 56:
+from 5 to 41 deg there is a plateau a = 16-24 (Gamma to 0.01, X_l, X_v to ~0.1); a = 28-32 is noise. Final rule: a = 16,
+20, 24 (spread quoted).
+**Near the axis** the extraction does not converge: 4 deg drifts (X_l -2.7 -> -1.3 as a goes 12 -> 28), 3 deg
+(Gamma -4.7..-5.6, X_v 4 -> 58) and 2 deg (Gamma -5..-16) diverge with the window. The vicinal step spacing 1/theta
+is 14-29 lu there, comparable to the window, so the flat state is not translation-invariant on the fit scale. On the
+drops (R 20-60) the arc |theta| < 5 deg is 2-5 lu, below the interface width, so the flat-state expansion does not apply
+there either. Treatment: X held at its value at theta_min = 4, 5, 6 deg.
+**Drop result** (b_side = q[X]_4, zero mean flux), central theta_min 5, a 20:
+- common -0.226, range over theta_min 4-6 and a 16-24: -0.26..-0.13 (theta_min 4: -0.13..-0.17; 5: -0.22..-0.23;
+  6: -0.24..-0.26). Data: -0.178 (a free) / -0.208 (a = 0); band -0.18..-0.25. **Agreement** within the near-axis spread.
+- sides: b_l +0.04..+0.13 (data -0.16/-0.25), b_v -0.33..-0.56 (data -0.20/-0.16). The split does not match: theory
+  b_l - b_v = +0.57 vs data ~0. The split is the second-order four-fold interface velocity ([Jc_l - Jc_v]_4); the common
+  part does not depend on it.
+**Bubble scan (Part 42 cont.)** Spot capacity was poor (7 interruptions in us-east-1/us-west-2; c7a.16xlarge none,
+MaxSpotInstanceCount held by a cancelled request for minutes; us-east-2 has no spot quota). What worked: one job per
+small instance (c7a/m7a.xlarge), spread over zones and regions, relaunching whatever was reclaimed; plus local runs.
+Shard C's script used a bare `wait`, which also waits for the sync loop: its instance (i-0431e0682523fee43, m7a.4xlarge
+us-east-1b) finished its jobs at ~18:40 and idles to its 9 h shutdown (~02:25 UTC) -- left for the user to confirm
+termination; script fixed (cloud/bootstrap_inner2_shardC.sh: wait $PIDS).
+**Numerical fragility (bubbles, ~12-20 deg).** With the bubble inputs the member / second-order solves are
+ill-conditioned between about 12 and 20 deg: AWS (python 3.11, 2 BLAS threads) blew up at 12.5 and 21 (Gamma1 -36, -31)
+and gave wrong values at 14 (Gamma1 0.82, resid2 1.5e-8, Gamma2 +101) and 19 (resid2 7.6e-10, Gamma2 +9.3); the same
+12.5 deg solve run locally (python 3.13, 1 thread) is regular; DTH 1e-2 rescues 21 deg but not 12.5 (member Newton
+matrix singular locally; second order diverges on AWS). Acceptance: Gamma1 0.46-0.55 (all good runs), resid2 <~3e-10,
+Gamma2 continuous. Cross-checks: 17.07 AWS vs local Gamma2 -0.679/-0.658, X_l 3.2-3.4/3.2, X_v -4.8..-5.0/-4.7..-4.9;
+33.07 AWS vs local +0.725/+0.666, X equal to 0.1. Rejected profiles: data/closure/inner2_scan/failed/ (README).
+Bubble angles used: 5, 6, 7, 9.07, 11, 12.5 (local), 15.5 (local), 17.07 (local), 21 (DTH 1e-2), 23, 25.07, 29,
+33.07 (local), 37, 41.07 (local). Gamma2: -0.39 -0.53 -0.63 -0.75 -0.88 -0.88 -0.79 -0.66 -0.21 +0.05 +0.29 +0.71
++0.67 -0.05 -1.11.
+**RESULT (scripts/inner2_scan_final.py -> data/closure/inner2_scan_final_0.25.json)**, theta_min 5, a 20; range over
+theta_min 4-6, a 16-24:
+| | theory common | data common (a free / a=0; band over fits) | theory b_l, b_v | data b_l, b_v |
+| drops | -0.226 [-0.260,-0.130] | -0.178 / -0.208 (-0.18..-0.25) | +0.06, -0.51 | -0.16/-0.25, -0.20/-0.16 |
+| bubbles | +0.122 [+0.112,+0.158] | +0.055 / +0.112 (+0.055..+0.195) | -0.04, +0.28 | +0.16/+0.29, -0.05/-0.06 |
+-> The common R^-2 part is closed for drops and bubbles (sign, size and drop/bubble asymmetry), no free parameter.
+-> The side split is not: data - theory in (b_l - b_v) = -0.53/-0.67 (drops), +0.53/+0.67 (bubbles): equal and
+opposite. A term odd under drop<->bubble inversion that only moves flux between the sides: the signature of a
+reference-surface mismatch (side fluxes of the data vs the theory's equimolar surface: a shift delta times the radial
+derivative of the 1/R mode-4 outer flux, r^(+-3), r^(+-5), flips with inversion). Hypothesis, to check next.

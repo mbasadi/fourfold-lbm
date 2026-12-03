@@ -8,6 +8,8 @@ OUT=/opt/ff/out
 JOBS=""
 for d in 2.0 3.0 4.0 6.0 7.0 9.07 12.5 21.0 25.07 29.0 33.07 37.0; do JOBS="$JOBS drop:$d"; done
 for d in 2.0 3.0 4.0 5.0 6.0 7.0 9.07 12.5 17.07 21.0 25.07 29.0 33.07 37.0 41.07; do JOBS="$JOBS bubble:$d"; done
+# JOBLIST (e.g. "bubble:4.0 bubble:6.0") overrides the default list, to shard the scan over several spot instances
+[ -n "$JOBLIST" ] && JOBS="$JOBLIST"
 for j in $JOBS; do
   k=${j%%:*}; d=${j##*:}
   [ -f "$OUT/${k}_$d.npz" ] && continue
