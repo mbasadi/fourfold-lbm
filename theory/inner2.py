@@ -409,5 +409,5 @@ if __name__ == "__main__":
     th_run = np.radians(deg) + (np.pi if KIND == "bubble" else 0.0)
     r = run(lam, th_run, V0, J0f, J1f, V1, S4, Vv0, Sv, **kw)
     r.update(Lambda=lam, kind=KIND, theta_phys=np.radians(deg), ext2=list(EXT2), variant=",".join(var), mshear=mshear, **kw)
-    with open(ROOT / f"data/closure/inner2_{lam}.jsonl", "a") as f:
+    with open(os.environ.get("OUTJSONL") or (ROOT / f"data/closure/inner2_{lam}.jsonl"), "a") as f:
         f.write(json.dumps(r) + "\n")
