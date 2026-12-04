@@ -901,8 +901,8 @@ of the bubbles' quadratic extrapolation. Their liquid velocity converges slowly,
 $-0.0026$ at $R=59$ ($\Lambda=1/4$), and evaluating the family with the bubble's velocity at each radius removes the
 $R^{-2}$ term of the vapor side ($|{\rm resid}|\le6\times10^{-4}$) and half of that of the liquid side. The order-$1/R$
 tangential flow therefore enters at order $R^{-2}$ with a large coefficient, and a consistent account needs the
-inner problem at second order with that flow; its common part is now accounted for (see the open question below and
-App.~\ref{app:inner}), its split between the sides not yet. Until then the $1/R$ flux is tested to about $0.003$ in $Rm$, and the
+inner problem at second order with that flow; it is now accounted for, the common part and its split between the sides at
+$\Lambda=1/4$ (see the open question below and App.~\ref{app:inner}). Without it the $1/R$ flux is tested to about $0.003$ in $Rm$ (with it, to $0.001$ at $\Lambda=1/4$), and the
 parity of the first-order error cannot be measured on bubbles of radius up to $60$. That parity is fixed by symmetry:
 the first-order inner problem is linear in $\kappa$ and invariant under inversion, so an error of the first-order
 theory changes sign between a drop and a bubble, along the liquid-to-vapor normal.
@@ -962,9 +962,13 @@ $e^{u_n\varphi/\nu}$ ($\nu/u_n\approx30$--$200$; the vapor's Reynolds number $u_
 $R=20$--$60$) the extraction converges, and the angle scan with this set-up gives common $R^{-2}$ coefficients of
 $-0.23$ for drops and $+0.12$ for bubbles, within the measured ranges ($-0.18$ to $-0.25$ and $+0.06$ to $+0.20$), with
 no adjustable parameter (App.~\ref{app:inner}). The sign, the size and the asymmetry between drops and bubbles of
-the $R^{-2}$ flux are thereby accounted for. What remains open is the split between the two sides, which differs
-from the measured one by an equal and opposite amount ($\approx0.6$) for drops and bubbles, and the orientations
-within $5^\circ$ of the axes, where the flat-state expansion does not apply on drops of this size.
+the $R^{-2}$ flux are thereby accounted for, and mass conservation, which fixes the contribution of the orientations
+within $5^\circ$ of the axes, gives its split between the two sides within the measured ranges. With the predicted
+$R^{-2}$ terms subtracted, the $1/R$ flux at $\Lambda=1/4$ is confirmed to $0.001$ in $Rm$ on each side, for drops
+and bubbles. What remains open is the common part within $5^\circ$ of the axes, where the flat-state expansion does
+not apply on drops of this size and no conservation law fixes it (it accounts for the spread $-0.26$ to $-0.13$ of
+the drops' coefficient), the second-order layer at the other values of $\Lambda$, and with it the agreement of the
+liquid- and vapor-pressure forms of the kinetic relation.
 
 %======================================================================
 \section{Conclusions}\label{sec:conclusions}
@@ -1005,8 +1009,9 @@ interfaces and reproduces the spread of the flux and of $a_4R$ over offsets, wit
 Averaged over offsets it vanishes, to second order in the band, so the expansion in $1/R$ is not modified by the
 lattice. What remains between theory and simulation at radii up to $60$, a term of order $R^{-2}$ that is large for
 bubbles, traces back to the $1/R$ part of the tangential flow. The interface layer at second order reproduces that flow and its effect on the flux (a liquid viscous normal stress); the drop's own deformation adds to the $R^{-2}$ flux through the local curvature; computed in a long slab over the full range of orientations, the second-order layer gives the common $R^{-2}$ flux of
-drops ($-0.23$) and bubbles ($+0.12$) within the measured ranges, with no adjustable parameter; the split of that flux
-between the two sides is not yet reproduced. The zero of the anisotropy, between $0.14$ and $0.43$ across the
+drops ($-0.23$) and bubbles ($+0.12$) within the measured ranges, with no adjustable parameter, and mass conservation
+across the layer, which fixes the contribution of the orientations near the axes, gives its split between the two
+sides. The zero of the anisotropy, between $0.14$ and $0.43$ across the
 models, is estimated before any drop simulation from the entry of the diagonal steady state into the
 band of axis-normal states.
 
@@ -1391,12 +1396,29 @@ second-order residual is about $10^{-10}$, and $\Gamma_2$ is continuous with its
 on two machines agree to $0.1$ in the invariants. The projection [Eq.~\eqref{eq:m1}] then gives common $R^{-2}$
 coefficients of $-0.23$ (range $-0.26$ to $-0.13$) for drops and $+0.12$ ($+0.11$ to $+0.16$) for bubbles, against
 $-0.18$ to $-0.21$ and $+0.06$ to $+0.11$ measured with their own deformation and the $1/R$ flow removed (over fit
-forms, $-0.18$ to $-0.25$ and $+0.06$ to $+0.20$). The split between the sides does not agree: theory minus data in
-the difference of the liquid and vapor coefficients is $+0.53$ to $+0.67$ for drops and $-0.53$ to $-0.67$ for bubbles,
-equal and opposite. A term that only moves flux from one side to the other and changes sign under lattice inversion
-is what a difference of reference surfaces would give, between the radius at which the side fluxes of the
-simulations are evaluated and the equimolar surface of the layer: the shift times the radial derivative of the $1/R$
-fourfold flux of the outer flow. This remains to be checked.
+forms, $-0.18$ to $-0.25$ and $+0.06$ to $+0.20$).
+
+\emph{Split between the sides.} Held at its value at $\theta_{\min}$, the split between the liquid and vapor
+coefficients comes out $+0.57$ for drops and $-0.32$ for bubbles, against about $0$ and $+0.2$ to $+0.35$ measured.
+Mass conservation fixes the near-axis part instead. In the steady state, $\partial_r(rJ_r)=-\partial_\theta J_\theta$;
+integrated across the layer, with each bulk continued to the reference radius,
+\begin{equation}
+R\,(J_l-J_v)=\frac{dQ}{d\theta},\qquad Q=\int (J_\theta-J_\theta^{\rm bulk})\,dr,
+\end{equation}
+where $Q$ is the excess tangential mass flux of the layer, exactly and at every order. With $Q=Q_0+Q_1/R$, the
+first-order split is $Q_0'$ (it reproduces the inner problem's first-order split, $0.0166$ for drops) and the
+second-order split is $Q_1'$. The second-order solve satisfies this at every orientation computed (its
+$J_{c,l}-J_{c,v}$ equals $dQ_1/d\theta$ from its first-order fields to within the finite differences of the scan).
+Because $Q$ is odd under the mirror symmetries of the lattice, $Q(0)=Q(\pi/4)=0$, so the split integrated over the
+wedge $0<\theta<\theta_{\min}$ equals $Q_1(\theta_{\min})$, whatever the field does there; only its $\cos4\theta$
+weight, which differs from one by $3\%$ at $5^\circ$, is not fixed. Holding the split at its edge value had missed
+most of that integral. With it the second-order split is $-0.13$ ($-0.20$ to $-0.12$) for drops and $+0.44$ ($+0.43$ to
+$+0.59$) for bubbles, over windows, vapor bases and $\theta_{\min}=4^\circ$--$6^\circ$. The side coefficients are
+then $-0.29$ (liquid) and $-0.16$ (vapor) for drops, against $-0.16$ to $-0.25$ and $-0.16$ to $-0.20$ measured, and
+$+0.34$ and $-0.10$ for bubbles, against $+0.16$ to $+0.29$ and $-0.05$ to $-0.06$, within the $0.1$--$0.15$ to which
+the data fix each side. With these $R^{-2}$ terms subtracted, the first-order residual $R(m-m_4)-m_1$ of the drops
+and bubbles at $\Lambda=1/4$ is below $0.001$ at $R=40$--$60$ on each side, and its mean over $R=20$--$60$ is $+0.0004$
+(drops) and $0.0000$ (bubbles) for the common part.
 
 \emph{Layer moment and projection.} For the continuous states the populations follow from the fields with
 real shifts, and the link-spread stress from a convolution with a box of one link; $\sigma$ and the layer

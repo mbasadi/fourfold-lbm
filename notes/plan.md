@@ -1207,3 +1207,35 @@ theta_min 4-6, a 16-24:
 opposite. A term odd under drop<->bubble inversion that only moves flux between the sides: the signature of a
 reference-surface mismatch (side fluxes of the data vs the theory's equimolar surface: a shift delta times the radial
 derivative of the 1/R mode-4 outer flux, r^(+-3), r^(+-5), flips with inversion). Hypothesis, to check next.
+
+## Part 43 (2026-12-03): the side split closed by mass conservation
+All cloud resources shut down (AWS: nothing left in any region; RunPod: none). Per-run JSON summaries saved in
+data/closure/inner2_scan/aws_json/.
+**Reference-surface hypothesis (Part 42) fails by ~50x:** the planar (inner pin) vs areal (drop R_eq) equimolar
+surfaces differ by M/(drho R) (first moment), a few lu^2 / R; times R d(rho u_r)/dr = -rho(a + 4V) (continuity) the
+split moves by ~0.01, not 0.6. The 1/R-flow correction is also too small (slopes -9.8/-8.6 per side: 0.005 drops,
+0.025 bubbles).
+**Exact identity:** d(r J_r)/dr = -d(J_theta)/dtheta -> R (J_l - J_v)(R) = dQ/dtheta, Q = int (J_theta - bulk
+continuation) dr (excess tangential mass flux of the layer), all orders. Q = Q0 + Q1/R: first-order split Q0'
+(checked: q[dA0/dtheta]_4 = 0.0166 = the inner first-order split for drops), second-order split Q1'.
+**The solve satisfies it per angle** (Jc_l - Jc_v vs dA1/dtheta, A1 = int(t.J1 - bulk fit) with liquid cubic /
+vapour Oseen basis: drops 4.04/4.18 at 12.5, 5.63/5.29 at 21, 3.50/3.48 at 25; bubbles 6.71/6.71 at 15.5, 8.27/8.09 at
+21). The discrepancy was the wedge |theta| < theta_min: Q odd under the lattice mirrors -> Q(0) = Q(pi/4) = 0, so the
+wedge integral of the split is Q1(theta_min) (drops A1(5) = -0.87), while holding X at its 5 deg value put only
+~-0.24 there. Mass conservation fixes the wedge's contribution (cos4theta weight within 3% at 5 deg).
+**Result** (scripts/inner2_split_massbalance.py -> data/closure/inner2_split_massbalance_0.25.json; theta_min 4-6,
+windows 16-24, vapour basis Oseen/cubic):
+| | split l-v | b_l | b_v |
+| drops | -0.13 [-0.20,-0.12] (held: +0.57) | -0.29 [-0.36,-0.19] vs data -0.16/-0.25 | -0.16 [-0.20,-0.03] vs -0.20/-0.16 |
+| bubbles | +0.44 [+0.43,+0.59] (held: -0.32) | +0.34 [+0.33,+0.45] vs +0.16/+0.29 | -0.10 [-0.19,-0.06] vs -0.05/-0.06 |
+Within the data's 0.1-0.15 per side. The common part is unchanged (no conservation law for it; its wedge stays
+the main uncertainty, -0.26..-0.13 for drops).
+**1/R flux re-tested:** data R(m-m4)-pred1 (deformation corrected) minus b_theory/R: drops liquid
++0.0034/+0.0009/-0.0002/-0.0010, vapour -0.0007/+0.0003/+0.0004/+0.0006; bubbles liquid -0.005/-0.0011/+0.0005/
++0.0016, vapour +0.0019/+0.0012/+0.0008/+0.0002 (R 20..60); common means +0.0004 (drops), 0.0000 (bubbles): the
+first-order flux at Lambda 1/4 holds to 0.001 in Rm (was 0.003).
+**Still open:** the common part in the near-axis wedge; the second-order layer at Lambda = 1/8, 1/6, 0.35 (asymptotic
+displacement range is across models; only Lambda 1/4 tightened); the liquid- vs vapour-pressure forms of the
+kinetic relation (need second-order pressures).
+Paper: App. F new paragraph "Split between the sides" (identity as an equation), open question, Sec. VII F sentence,
+conclusions updated.
