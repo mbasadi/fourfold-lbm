@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Lam}{\Lambda}
+\newcommand{\mfour}{m_4}
+\newcommand{\afore}{a_4}
+
+\title{Review of\\
+\textit{Fourfold deformation of drops in pseudopotential lattice Boltzmann models:\\
+exact steady states and an evaporation--condensation mechanism}}
+\author{Grok 4.7}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+Manuscript: \texttt{manuscript/main.tex}.
+This note reviews the manuscript as it stands. The central result is right and worth
+publishing. For the two-relaxation-time collision with Guo forcing, the size-independent
+fourfold deformation is a steady evaporation--condensation cycle, and the tension anisotropy
+drops out of the shape. The manuscript currently puts that result on the same footing as an
+unfinished second-order matching, and a few claims are stronger than the proofs or the tables.
+
+\section{What holds}
+
+The steady-state proposition is in good shape. The closed TRT--Guo conditions, the reduction
+to Ginzburg's magic parameter~$\Lam$, and the check to $2\times10^{-15}$ on a converged drop
+are a real contribution. Proposition~2(a) is correct: for an axis-normal interface the rest
+condition is the stated recurrence and does not involve~$\Lam$.
+
+The shape law is also correct. Eliminating the tangential velocity between the mode-4 Stokes
+jumps and the exact layer moments gives
+\begin{equation}
+\afore=-\frac{\nu(m_l+m_v)}{2\sigma}-\frac{Z_4}{\sigma R},
+\label{eq:a4}
+\end{equation}
+so the fourfold tension~$T_4$ cancels at every order in the layer width, and
+\begin{equation}
+B=-\frac{\nu\,\mfour}{\sigma}.
+\label{eq:B}
+\end{equation}
+The same algebra recovers the Wulff limit when the stress is not symmetric and there is no
+flow. The flat-interface closure then predicts the $\Lam$ dependence of that flux, the bubble
+inversion, and the $R^{-1/2}$ offset. Those three are the parts to protect.
+
+The fifth-order gradient expansion is the right answer to the third-order Chapman--Enskog
+analysis of Huang and Wu. The first relaxation-dependent anisotropy in the rest condition sits
+at fifth order and vanishes at $\Lam=1/10$, which is not where~$B$ vanishes. That argument
+belongs in the main text, next to the introduction's discussion of the third-order analysis.
+It is easy to miss in the gradient-expansion appendix.
+
+\section{Major comments}
+
+\subsection{The second-order inner problem is still open, and it occupies the abstract, the discussion, and the conclusions}
+
+The leading-order flux law is tested to about $10^{-4}$ in~$\mfour$. The $O(R^{-2})$ account
+is not in the same state. The curved-interface appendix itself says that the flat-state
+expansion does not apply within $5^\circ$ of the axes, that this wedge is what spreads the
+drop coefficient from $-0.26$ to $-0.13$, that the liquid- and vapor-pressure forms of the
+kinetic relation still differ by up to $0.008$ in~$m_1$, and that the second-order pressure
+jump ($-0.065$) misses the measured Tolman term ($-0.041$ to $-0.047$) by about~$40\%$. Fit
+windows, a low-pass filter, and solves kept or discarded by residual are numerical procedure,
+not a result.
+
+The closed theory belongs in the paper: the steady equations, the two-term decomposition,
+$B=-\nu\mfour/\sigma$, the flat-interface closure, the bubbles, and the offsets. The
+second-order campaign should become a short remaining-residual subsection plus the appendix,
+and it should be stated as unfinished. The conclusions should stop at the closed statements.
+The present last paragraph of the conclusions is a lab notebook.
+
+The claim that the second-order layer gives common $R^{-2}$ coefficients $-0.23$ (drops) and
+$+0.12$ (bubbles) ``within the measured ranges, with no adjustable parameter'' is stronger
+than the error budget. The measured ranges after the deformation and $1/R$-flow corrections
+are already $-0.18$ to $-0.25$ and $+0.06$ to $+0.20$, and the theory's own near-axis cutoff
+spreads the drop coefficient from $-0.26$ to $-0.13$. Agreement with a range that wide is a
+weak test.
+
+\subsection{``Fixed displacement'' is used for two different quantities}
+
+Through the deformation section, $A\approx0.03$ is a coefficient in
+$\afore=B+A/R$, attributed to the force stencil. The mechanism section then shows that this
+fit is an effective value on $R\le60$, because the flux feeds back through the liquid pressure
+with $\alpha\approx5.5$, and that the asymptotic displacement is predicted to lie between
+$-0.015$ and $-0.005$. Both uses appear in the abstract as if they were one object.
+
+Say once, before the maps are interpreted, that $A$ and~$B$ fitted on these radii are
+effective coefficients. Keep the stencil comparison: it is a real effect on the drops people
+actually simulate. Present $A_\infty\approx0$ as a prediction, with an uncertainty of order
+$0.01$. That uncertainty is the discrepancy between the two kinetic forms, the $0.01$ gap
+between $A_{\rm fit}^{\rm pred}$ and $A_{\rm fit}$ in the inner-problem table, and the
+iso-density contour's own fourfold offset of $0.004$. The sign of $A_\infty$ is not resolved
+at that level. The qualitative cancellation of the flux part against the surface-of-tension
+part is robust; the third digit of $A_\infty$ is not.
+
+\subsection{The layer balance is exact in the layer width only}
+
+The outer-flow appendix states the actual approximations: linearity in the deformation, and a
+Stokes outer flow. The introduction and the abstract say ``exactly.'' In the vapor of the
+largest drops the inertial force is $10$--$45\%$ of the viscous force, and the curved-interface
+appendix later records a vapor Reynolds number of order one at $R=20$--$60$. A Stokes fit of
+the velocity to $0.5\%$ does not by itself justify a Stokes stress balance at that Reynolds
+number.
+
+Define the inertial ratio, show it against radius and~$\Lam$, and put the Stokes error next
+to the jump conditions. The vapor-only form already written in the appendix,
+\[
+\afore=\frac{4N_v-S_v}{60\,\sigma}-\frac{\nu\,m_l}{2\sigma}-\frac{Z_4}{\sigma R},
+\]
+is the natural place to quantify it. The word ``exactly'' in the introduction should be
+limited to the integration across the layer.
+
+There is a related overstatement in the abstract. ``The exact balance of the interface layer
+shows that the tension anisotropy cancels at every order'' is the two-dimensional result.
+In three dimensions the slip and the tension anisotropy do not cancel, and the paper computes
+both from flowing flat states. The abstract should say that the cancellation is
+two-dimensional, and that the sphere comparison keeps those extra terms.
+
+\subsection{The rest-state theorem is proved for the diagonal only}
+
+Proposition~2(b) shows that a diagonal interface cannot be at rest, for any~$\Lam$ and any
+force law. The abstract and the introduction say the steady equations imply this for every
+orientation that is not axis-normal. The $(2,1)$ and $(1,1,1)$ cases are solutions of the
+one-dimensional solver, not a proof. Either extend the weight argument to a general rational
+normal, or describe the general statement as a theorem for the diagonal and a computed fact
+otherwise.
+
+The weights behind $4r_1^0+r_2^0=0$ and $8T_1r_1^0+T_2r_2^0=0$ should be in the appendix.
+They are not recoverable from the present proof. The axis-normal half of the proposition is
+complete: $3\cosh(\partial_n/2)F=2\sinh(\partial_n/2)\rho$ is the recurrence
+$\rho_{n+1}-\rho_n=\tfrac32(F_n+F_{n+1})$.
+
+\subsection{\texorpdfstring{The quoted errors on $\Lam^\ast$ are the scatter, not the uncertainty}{The quoted errors on Lambda-star are the scatter, not the uncertainty}}
+
+The $68\%$ bootstrap intervals in the prediction table are resamples over four initial radii.
+The paper's own linear-versus-quadratic extrapolation moves the $G=-5.5$ zero from $0.254$
+to $0.221$--$0.236$. That range does not overlap the table interval $0.242$--$0.267$, nor the
+band value $0.245$. The footnote already contains the better measurement. Make the large-drop
+zero the primary entry, and widen the errors by the extrapolation and by the box-size
+systematic ($2.5\times10^{-4}$ in~$B$).
+
+The $G=-5.8$ interval $0.349$--$0.463$ is too wide to test $0.385$ against $0.421$. The
+sphere zero $0.300$ $(0.281$--$0.320)$ lies below the $(1,1,1)$ prediction $0.328$. The phrase
+``within $0.25$--$0.33$'' is the spread over orientations, not an uncertainty. The
+three-dimensional test is also a smaller one: radii $13$ and~$20$, with $R\approx26$ only at
+two values of~$\Lam$. The abstract should not list spheres in the same clause as the five
+two-dimensional models.
+
+\subsection{The closure reproduces the slope, with a scale factor and an offset}
+
+The closure figure and the text give $B=s\,B_{\rm flux}+b$ with $s\in[0.86,0.97]$ and an
+intercept from $-0.05\times10^{-3}$ ($G=-5.0$) to $-1.6\times10^{-3}$ ($G=-5.8$). At
+$\Lam=1/4$ the large-drop fit is $B=2.3\times10^{-4}$ against $B_{\rm flux}=7.5\times10^{-4}$.
+The direct flux comparison, $1.06\,\mfour^{\rm pred}$ with residuals of order $10^{-4}$, is the
+strong result. ``Reproduces the dependence'' is fair. The abstract should also state the scale
+factor, and ``to about $10^{-4}$'' should be read as the accuracy of the flux, not of~$B$.
+
+The same $B_{\rm flux}$ is not the same number in the two tables. The large-drop table has
+\[
+(-14.9,\;-5.9,\;7.5,\;18.9)\times10^{-4}
+\]
+at $\Lam=1/8$, $1/6$, $1/4$, and $0.35$. The bubble table's closure column is
+\[
+(-14.7,\;-5.6,\;8.1,\;19.4)\times10^{-4}.
+\]
+At the precision claimed in the text, those columns need one source or an explanation. The
+difference is a few times $10^{-5}$ at small~$\Lam$ and $0.6\times10^{-4}$ at $\Lam=1/4$.
+
+The identity $\afore+\nu m/\sigma\to0$ is in better shape with a quadratic extrapolation than
+the text suggests. The large-drop table's quadratic residuals~$\delta$ run from
+$+0.1\times10^{-4}$ down to $-1.5\times10^{-4}$ at $\Lam=0.35$. The sentence that places every
+extrapolation between $-2.6\times10^{-4}$ and $+0.1\times10^{-4}$, ``zero within the
+extrapolation,'' should quote the quadratic column as well.
+
+\section{Minor comments}
+
+\begin{enumerate}
+\item The sentence ``the feedback coefficient $\alpha\simeq5.4$--$5.6$ lattice units is too''
+is unfinished. The intended sense is that $\alpha$, like $qK$, hardly depends on~$\Lam$.
+The value itself checks: with $K\Lam\approx-0.26$, $c_s^2=1/3$, and
+$c_l^2=\mathrm{d}p/\mathrm{d}\rho\approx0.16$ in the liquid at $G=-5.5$, the formula
+\[
+\alpha=-\frac{10\,\nu\,q\,[K\cos4\theta]_4}{c_l^2}
+\]
+gives $\alpha\approx5.4$.
+
+\item The pointer ``(Sec.~V\,H)'' in the manuscript refers to a subsection that does not
+exist. The offset discussion is unnumbered.
+
+\item ``Doubling the anisotropy of the D2Q9 stencil relative to $\alpha=1/2$
+($\alpha=-1/2$)'' does not match the definition given two sentences earlier. The
+sixth-moment factor is $1-\alpha$, so $\alpha=-1/2$ is $1.5$ times the D2Q9 stencil and
+three times the $\alpha=1/2$ stencil. The reported jump of~$A$ from $0.043$ to $0.16$ can
+stand; the word ``doubling'' cannot.
+
+\item The sphere appendix says the two-dimensional axis--diagonal tension varies by $0.2\%$.
+The body has a static tension anisotropy $T_4=0.0014$--$0.0016$ and $\sigma=0.0636$, so
+$T_4/\sigma\approx0.024$, which is the ``about $0.025$'' in the discussion. The three-dimensional
+variation of $4\%$ can be checked against the same definition.
+
+\item In the large-drop table, ``all values $\times10^{4}$'' and the column header
+$A\times10^{-2}$ ask the reader to scale one column differently from the others. The entries
+$2.96$, $3.25$, $3.11$, and $3.73$ are $A\approx0.030$--$0.037$. Split that caption. The
+absolute figures later in the same caption ($0.007$--$0.026$ with a $1/R^2$ term,
+$0.023$--$0.030$ from $R=30$--$60$) are the decoded values.
+
+\item $\hat{\mathbf{J}}=\mathbf{j}/q$ and $\hat{J}=m/q$ are different objects set in almost
+the same notation. One is the reduced momentum and the other is the reduced mass flux.
+
+\item Tolman (1949) and Lulli, Biferale, Falcucci, Sbragaglia, and Shan (2022) are in the
+bibliography and never cited. The second is a pseudopotential measurement of the Tolman
+length. The measured
+$R\,\Delta p=0.0633$--$0.0638\mp(0.04$--$0.05)/R$
+should be compared with it. The surface of tension lies $1.19$ (axis) and $1.33$ (diagonal)
+lattice units inside the equimolar surface; that length and the fitted Tolman coefficient are
+not the same object, and the text should say so.
+
+\item The normal flux here is the part of the spurious current that crosses the interface.
+One paragraph relating $\mfour$ and the intrinsic tangential current~$\mathcal{Q}$ to that
+literature, and to the usual special values $\Lam=1/6$ and $\Lam=1/4$, would tell lattice
+Boltzmann readers where this sits. The practical statement already in the discussion is the
+right one: those values are $\Lam^\ast$ only by accident of~$G$. It should be easier to find.
+For $G=-5.5$ in two dimensions, $\tau=1$ gives $\Lam=1/4$, close to the zero; the zero runs
+from $0.14$ to $0.43$ across the models, and the sphere zero is near $0.30$.
+
+\item The exact theory is TRT with Guo forcing. The title and the stencil discussion read
+more broadly. One limitation sentence is enough: which conclusions use the Guo source, and
+which follow from the Shan--Chen force alone. The steady equations are linear in~$\mathbf{F}$
+at fixed velocity and contain no property of the force law; the force model enters only
+through $\mathbf{F}(\rho)$. That distinction is already in the text and should bound the claims.
+
+\item State the quadrature error of the fourteen-orientation projection. The $10^{-4}$ claim
+on~$\mfour$ needs that error bar. The second-order scan discusses angular resolution at length;
+the leading-order closure, which is the result, does not.
+
+\item For the bubbles at $\Lam=1/6$, $|B^{\rm b}/B^{\rm d}|=8.4/11.4=0.74$, against the
+$85$--$92\%$ quoted where $|B|$ is large. The bubble table already shows this. The sentence
+should include $\Lam=1/6$. Inversion predicts equal magnitudes at order one; the deficit is
+part of the same slow $1/R$ convergence, and it should be shown that way rather than trimmed
+by the phrase ``where $B$ is large.''
+
+\item The curved-interface appendix is written as a diary: ``the predictions above are
+superseded,'' ``both are now resolved,'' solves accepted when two machines agree to $0.1$.
+Rewrite it as a method: setup, cutoff, error, result. The near-axis wedge, the advective vapor
+mode $e^{u_n\varphi/\nu}$, and the mass-conservation split of the side fluxes are the pieces
+a reader needs. The sequence of abandoned fit windows is not.
+
+\item The acceptance criterion on a run, a change below $2\times10^{-3}$ in $\afore R$ over
+the last quarter, is a few times $10^{-5}$ in~$\afore$ at $R=40$. Say how many drops were
+excluded. With four initial radii, a bootstrap interval does not capture that selection.
+
+\item Figure~4 should say which radii enter~$B$. The five-model comparison reads as if it
+included the large drops ($R=20$--$60$, boxes of side $8R$). Those runs are $G=-5.5$ only.
+The small-drop intercept for that model is $-0.75\times10^{-3}$; the large-drop linear fits
+lie about $5\times10^{-4}$ below $B_{\rm flux}$. Both facts belong next to the figure.
+
+\item The asymptotic tension used in $B=-\nu\mfour/\sigma$ is the mean virial of axis-normal
+and diagonal flat states ($0.0636$ at $G=-5.5$). Large drops and bubbles confirm it for that
+model. For the other four models the text reports that a Laplace fit on small drops lies $7\%$
+low, and then uses the virial value. A $7\%$ tension error moves~$B$ by $7\%$, which is a
+substantial part of $1-s$ for slopes $0.86$--$0.97$. Say for which models the virial tension
+was confirmed on large drops.
+
+\item Data availability is ``from the author upon reasonable request.'' The paper is a
+computational theory with a reproduction path. Point to the code and the flat-interface
+solver, or to a deposited archive. The symbolic check of the steady-state proposition is
+part of the proof and should not live only in data available on request.
+\end{enumerate}
+
+\section{Suggested revision}
+
+Lead the abstract with four sentences. The collision produces a $\Lam$-dependent fourfold
+deformation. Its size-independent part is $-\nu\mfour/\sigma$. Flat interfaces predict
+$\mfour$, and the measured flux agrees to about $10^{-4}$, up to a scale factor $0.86$--$0.97$
+in~$B$. The displacement fitted on radii up to~$60$ is an effective coefficient. Then state
+the bubble inversion and the offset test. Leave the second-order layer out of the abstract.
+
+In the body, promote the fifth-order expansion to a short subsection, state the Stokes caveat
+beside the jump conditions, and give Proposition~2 the scope it actually has. Keep the
+pre-registered flat-interface predictions: they are a methodological strength, and the table
+should show the large-drop zero as the measurement they are tested against.
+
+The paper will then read as a completed theory with a clearly marked open extension, which is
+what the calculations support.
+
+\end{document}
