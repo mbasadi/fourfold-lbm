@@ -1239,3 +1239,13 @@ displacement range is across models; only Lambda 1/4 tightened); the liquid- vs 
 kinetic relation (need second-order pressures).
 Paper: App. F new paragraph "Split between the sides" (identity as an equation), open question, Sec. VII F sentence,
 conclusions updated.
+**Paper cleanup (Part 43 cont.):** App. F paragraph on the V1 response rewritten: removed the stale short-slab
+comparison ("the common part does not agree: -0.33 vs -0.06", Gamma2 +8.3 at 2 deg, R^-2 coefficients -0.17/-0.24,
+terrace-cut argument); kept the V1 sensitivities; Gamma2 quoted from the long slab; the second-order pressure jump's
+angle mean from the converged runs is -0.065 (drops and bubbles alike) vs measured Tolman terms -0.041/-0.047 --
+left open (40% larger).
+Not explained / not proved (list for the user): slopes 0.86-0.97 and model-dependent intercepts of B (slow 1/R
+convergence shown only for G=-5.5); bubbles' |B| 85-92% of drops'; spheres' zero 0.30 vs 0.26; band criterion is a
+heuristic; Tolman coefficient; liquid vs vapour forms (0.0060 vs 0.0069); common R^-2 part in the near-axis wedge;
+empirical: Stokes fits despite vapour inertia, no tangential effect on the kinetic relation, K across offsets;
+bubble 12-20 deg solve fragility.
