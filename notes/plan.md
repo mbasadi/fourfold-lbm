@@ -1249,3 +1249,24 @@ convergence shown only for G=-5.5); bubbles' |B| 85-92% of drops'; spheres' zero
 heuristic; Tolman coefficient; liquid vs vapour forms (0.0060 vs 0.0069); common R^-2 part in the near-axis wedge;
 empirical: Stokes fits despite vapour inertia, no tangential effect on the kinetic relation, K across offsets;
 bubble 12-20 deg solve fragility.
+
+## Part 44 (2026-12-05): revision after the Grok 4.7 review (steps 1-3 of 4)
+Review: `review/grok4point7extrahigh.tex` (on the author's Mac only). Step 4 (Appendix F as a method, trim conclusions) not done yet.
+New checks:
+- Prop 2(b) for every non-axis rational normal, D2Q9 and D3Q19 (`theory/prop2_general.py`). In Fourier along n, eliminating F
+  leaves rho (S - |P varsigma|^2) = 0 (projection in the h-weighted link space); rho_hat(k) != 0 only where at most one k N_alpha
+  is not in 2 pi Z (and all cos(k N_alpha/2) != 0) -> rho periodic in n, cannot join two phases. Checked for 12 normals x 5 Lambda.
+- Quadrature of the 14-orientation closure (`scripts/closure2_quadrature.py`): linear vs PCHIP vs clamped spline vs half sets:
+  spread <= 0.3e-4 in B for Lambda <= 0.35 (~1%), up to 0.8e-4 at Lambda = 1. Continuous family (feedback_predict B_closure) vs
+  rational (bigbox2 B_flux_pred): <= 0.6e-4 in B. Bubble table now uses B_flux (14.9, 5.9, -7.5, -18.9) like the large-drop table.
+- Vapour inertia on the large drops (`theory/inertia_scan.py` -> inertia_scan.json): fourfold inertia/viscous, annulus 6-15 lu:
+  1-6 % for R <= 40, Lambda <= 1/4; 12 % (1/4) and 17-23 % (0.35) at R = 60; Re_v = |u_r4| R/nu = 0.3-7. Full momentum flux minus
+  Stokes-fit stress, extrapolated to R: d a4 = -0.1 .. -1.3e-4, no clear trend in R (same size as the identity residual delta).
+- Run exclusions: 25 of 588 2D runs (2 at Lambda = 1, R 26, stencil6 + 1 at G-5.8), 0 of 56 3D runs.
+- 2D virial tension: axis/diagonal differ by ~5 % (eps = T4/sigma = 0.023); the sphere appendix's "0.2 %" was wrong.
+Manuscript: abstract rewritten (scale factor, 2D scope, effective A, spheres separate); Prop 2(b) general with proof; new Sec.
+III C (gradient expansion, fifth order); A vs A_inf separated (A_inf uncertainty 0.01-0.02, sign open: kinetic forms differ by
+0.008 in m1 = 0.02 in A); Stokes caveat + inertia numbers beside the jump conditions; jumps renamed N_4, S_4; Lambda* table uses the
+large-drop zero for G-5.5 + systematic note; Tolman/Lulli cited; spurious-current paragraph; TRT+Guo scope sentence; bubble ratios
+(0.85, 0.74, 0.61, 0.92) with sums; fig. closure caption radii; data statement points to the repository (currently PRIVATE:
+must be made public/archived before submission). App F: Q -> \mathcal Q (same object as the intrinsic current).
