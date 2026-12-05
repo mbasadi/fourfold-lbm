@@ -1270,3 +1270,14 @@ III C (gradient expansion, fifth order); A vs A_inf separated (A_inf uncertainty
 large-drop zero for G-5.5 + systematic note; Tolman/Lulli cited; spurious-current paragraph; TRT+Guo scope sentence; bubble ratios
 (0.85, 0.74, 0.61, 0.92) with sums; fig. closure caption radii; data statement points to the repository (currently PRIVATE:
 must be made public/archived before submission). App F: Q -> \mathcal Q (same object as the intrinsic current).
+
+## Part 45 (2026-12-05): revision step 4 -- Appendix F as a method, second order out of the narrative
+- App. F rewritten in five parts: order-one states (zero-shear family, why the third tangential force), first order
+  (operators, matching, checks), second order set-up (operators, inputs, bulk extraction with Oseen vapour basis and
+  mass-balance side fluxes, near-axis cutoff, conditioning/acceptance with the discarded 14/19 deg and 21 deg at
+  dtheta = 1e-2), accuracy, results (Gamma_2, V_1 and its sensitivity, deformation correction, common part, mass-
+  conservation split Eq. split, pressure-jump vs Laplace 1/R term open), bubbles/layer moment/projection.
+  Removed the history (short-slab values, "now resolved", "superseded", "had missed").
+- Main text: new subsection VII I "The remaining residual" (residuals, V sensitivity, what second order settles: split
+  and the 1/R flow sensitivity; what it does not: common part near axes). Discussion "Open questions" cut to three
+  items. Conclusions 805 -> 513 words, closed statements only, one sentence on the R^-2 status.
