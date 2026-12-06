@@ -1297,3 +1297,15 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
 - Abstract now gives A_inf = -0.015..-0.005 with uncertainty 0.01-0.02, sign open.
 - Not yet done (from review/recommendationforadditionalproofs.tex): link-spread stress lemma, Gauss-sum derivation of
   the R^-1/2 offset prefactor and the offset-average lemma, the last substitution of Prop 1 on the page.
+
+## Part 47 (2026-12-05): third-round review (review/grok4point7extrahighv3.tex)
+- The review's counterexample is right: rho_n = n, F = N/3 is an exact rest state for every normal and Lambda
+  (hydrostatic F = c_s^2 grad rho, exact on linear rho). The clauses "diagonal: only uniform" and "otherwise periodic"
+  were false (k = 0 carries polynomials, and double zeros give n e^{ikn}); the increment argument needed summable steps.
+- New Prop 2(b): a flat rest density with finite limits at both ends is uniform unless the normal is along an axis.
+  Proof: Fourier step shows the Schur complement is not identically zero for non-axis normals -> over C(z) the rho-column
+  is outside the span of the F-columns -> a Laurent polynomial q != 0 with q(E) rho = 0 for every rest density (after
+  clearing E^s + 1 and 1 - 4 Lambda T^2). Any solution sum p_j(n) lambda_j^n with two finite limits is constant
+  (dominant-modulus argument + mean square of almost-periodic sums). No root bookkeeping, no summability hypothesis.
+- Diagonal remark corrected: (2T1 - T2) r1 = 0 gives T1^3 r1 = 0, not r1 = 0; rho_n = n stated as the simplest
+  non-uniform rest state. Sphere reduction now carries T4/54 (20/1080 = 1/54).
