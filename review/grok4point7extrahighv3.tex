@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Lam}{\Lambda}
+
+\title{Third-round review\\
+\textit{Fourfold deformation of drops in pseudopotential lattice Boltzmann models}}
+\author{Grok 4.7}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+Manuscript: \texttt{manuscript/main.tex}, after the revision that answers the
+second-round note.
+The case split in Proposition~2, the shape law, and the spherical weights are
+right. One clause of Proposition~2(b) is not.
+
+\section{The shape law and the spherical weights}
+
+Proposition~3 is the elimination that was missing. With
+$M=m_l+m_v$ and $S=\rho_lt_l+\rho_vt_v$, the Stokes jumps give
+$4R\mathcal N_4-R\mathcal S_4=-30\nu M$, the layer gives
+$60(\sigma a_4+Z_4/R)$, and $T_4$ cancels. The hypotheses are the ones the
+identity needs.
+
+The spherical formula is an identity, not only a numerical check. For the
+stream functions written in the appendix, the jumps are
+\begin{align*}
+R[\Sigma_{rr}]&=\nu\big(-\tfrac{39}{4}m_l-\tfrac{48}{5}m_v
+  +15\rho_lt_l+12\rho_vt_v\big),\\
+R[\Sigma_{r\vartheta}]&=\nu\big(\tfrac34 m_l+\tfrac35 m_v
+  -9\rho_lt_l-9\rho_vt_v\big),
+\end{align*}
+with the jump taken as vapor minus liquid. Solving the shear jump for the
+tangential velocities, including the torque in that shear balance, and
+substituting into the normal jump reproduces every coefficient in the
+displayed formula: $1026$, $1053$, $20$, $40$, $180$, $1100$, and $1120$.
+Herring's case $Q_4=-T_4$ with no flow returns $c=T_4/\sigma$ exactly.
+The factor $18=(\ell-1)(\ell+2)$ is the curvature response, and $2T_4$ is the
+anisotropic tension on the undeformed sphere.
+
+One digit in the reduction disagrees with that formula. The sentence says
+$20/1080=0.019$ and the display has $0.02$. The fraction is $1/54$. The
+approximation should carry $\tfrac{1}{54}\,T_4$, not $0.02\,T_4$.
+
+\section{Proposition 2(b) excludes more solutions than the equations do}
+
+The statement that a flat rest state joining two different bulk values is
+axis-normal is the theorem the rest of the paper uses, and the abstract now
+states that theorem. The two sentences added to the proposition are stronger,
+and both are false.
+
+On any normal $\mathbf N$ with integer components, on either lattice,
+\begin{equation}
+\rho_n=n,\qquad \mathbf F=\mathbf N/3,
+\label{eq:hydro}
+\end{equation}
+is an exact rest state for every $\Lam$. Here $n=\mathbf N\cdot\mathbf x$.
+A linear function has vanishing second and higher derivatives, so
+$T_i\rho=s_i/2$ is a constant, $T_i^2\rho=0$, and the denominator in $r_i^0$
+is irrelevant. The numerator is
+$3\,\mathbf e_i\cdot\mathbf F-s_i=\mathbf e_i\cdot\mathbf N-\mathbf e_i\cdot\mathbf N=0$.
+Every link has $r_i^0=0$, so both rest sums vanish. This is the hydrostatic
+balance $\mathbf F=c_s^2\nabla\rho$ of the gradient expansion, and for a linear
+density that balance is exact.
+
+The same state is a counterexample to both extra clauses. For a diagonal,
+$\rho_n=n$ is not uniform. For $(3,1)$ it is not periodic. Affine densities
+were excluded from the Fourier count by restricting the candidates to
+$(0,2\pi)$ and then treating $k=0$ as the constant mode alone.
+
+The diagonal reduction already in the proof does not catch this. It shows that
+the odd link deviations vanish, because $2T_1-T_2=2T_1^3/(1+T_1^2)$ is not the
+zero operator. Vanishing of $r_\sigma^0$ is the relation
+$3\,\mathbf e\cdot\mathbf F=2T\rho$, not a restriction to constant $\rho$.
+On $\rho_n=n$ one has $T_1\rho=1/2$ and $T_1^3\rho=0$, so the identity is
+satisfied and $r_\sigma^0=0$ holds with $\mathbf F=\mathbf N/3$. A nonzero
+operator can kill every polynomial the expansion sees.
+
+Those polynomials are part of the solution, not a single accident. On both
+lattices, for every normal checked --- $(1,1)$, $(2,1)$, $(3,1)$, $(3,2)$ on
+D2Q9 and $(1,1,0)$, $(2,1,0)$, $(3,1,0)$, $(1,1,1)$ on D3Q19 --- every
+polynomial density of degree at most five is a rest density for a polynomial
+force of the same degree. Degree six is the first that fails. This is the same
+cutoff as the appendix: $\mathbf F_1+\mathbf F_3+\mathbf F_5$ leaves a residual
+that starts at order $k^7$, so on a polynomial of degree $\le5$ the series
+terminates and is exact. The axis is the case in which the residual is absent
+at every order, which is part~(a). The diagonal calculation should have ended
+at ``$r^0=0$'', which is this family, and not at ``only uniform.''
+
+The nonzero surviving wave numbers have the same extra solution. The factor
+$S-\lVert P\varsigma\rVert^2$ in the proof is a square, the squared distance
+from $(\varsigma_i)$ to the span of $(c_ie_{i\alpha})$. A simple zero of the
+constraint is a double zero of the square, so the multiplier annihilates both
+$\delta(k-k_0)$ and $\delta'(k-k_0)$. The second of these is the sequence
+$n\,e^{ik_0 n}$. For $\mathbf N=(3,1)$, both $e^{2\pi in/3}$ and
+$n\,e^{2\pi in/3}$ satisfy the rest conditions with a force of the same form,
+on the invariant subspace spanned by those two sequences. The second grows, so
+it is not periodic. ``Rest densities are periodic in $n$'' is too strong even
+after the polynomials from $k=0$ are set aside.
+
+None of these solutions joins two bulk values. A polynomial of positive degree
+is unbounded, a nonconstant periodic sequence has no limits, and neither does
+$n$ times a periodic sequence. The evaporation--condensation argument uses only
+that fact. Proposition~2(b) should say so, and stop:
+
+\begin{quote}
+On the D2Q9 and D3Q19 lattices, for any $\Lam>0$ and any force, a flat rest
+density that tends to finite limits at both $+\infty$ and $-\infty$ has its
+normal along a lattice axis, unless the two limits coincide.
+\end{quote}
+
+The axis is the case already solved in part~(a): the multiplier vanishes at
+every wave number, and the recurrence allows a heteroclinic. For every other
+integer normal the real-wave-number zero at $k=0$ produces the polynomials of
+degree $\le5$, and, when the normal is not diagonal, the finitely many other
+real zeros each contribute $e^{ikn}$ and $n\,e^{ikn}$. No combination of these
+has two finite limits. Clearing the denominators $1-4\Lam T_i^2$ and
+$E^{s_i}+1$ turns the multiplier equation into a finite-order linear
+recurrence, so the lemma that closes the heteroclinic statement is that this
+recurrence has no other roots. The increment paragraph is not that lemma.
+
+The increment paragraph does not supply this argument. Two limits do not imply
+summable increments: the increments $(-1)^n/n$ have finite limits at both ends
+and are not absolutely summable, so their transform is not a continuous
+function. The hydrostatic solution is the case the paragraph cannot see,
+because its increments are a nonzero constant. The paragraph should be
+replaced by the description of the solution space above, not patched.
+\end{document}
