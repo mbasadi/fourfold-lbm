@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Lam}{\Lambda}
+\newcommand{\afore}{a_4}
+
+\title{Second-round review\\
+\textit{Fourfold deformation of drops in pseudopotential lattice Boltzmann models}}
+\author{Grok 4.7}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+Manuscript: \texttt{manuscript/main.tex}, after the revision that answers
+\texttt{review/grok4point7extrahigh.tex}.
+The first-round comments are in the text. What follows is about the revised
+arguments, chiefly the new proof of Proposition~2(b).
+
+\section{Proposition 2(b) proves there is no static heteroclinic}
+
+The general argument is the right one, and the diagonal reduction with weights
+$1/9$ and $1/36$ checks. The step from the tangent condition to
+$\sin A_\alpha\sin A_\beta=0$ is also right, but it is not the step that is
+written down, and the proposition states a stronger theorem than the proof.
+
+The identity used in the proof is
+\[
+\tan(x\pm y)=\tan x\pm\tan y
+\]
+if and only if $\sin(x\pm y)=0$ or $\sin x\sin y=0$. The product
+$\sin(A_\alpha\pm A_\beta)\sin A_\alpha\sin A_\beta=0$ is that alternative.
+``For both signs, hence $\sin A_\alpha\sin A_\beta=0$'' is the case in which
+both sines of the sum and the difference vanish. That case forces
+$A_\alpha$ and $A_\beta$ to be integer multiples of $\pi/2$. The axis links
+have already required $\cos A_\alpha\neq0$ and $\cos A_\beta\neq0$, so those
+multiples of $\pi/2$ are integer multiples of $\pi$, and
+$\sin A_\alpha\sin A_\beta=0$ after all. Those two sentences should be in the
+proof. Without them the ``hence'' looks like a stronger condition than the
+identity.
+
+The same $\cos A_\alpha\neq0$ belongs in the description of the spectrum.
+``At most one of the $kN_\alpha$ is not a multiple of $2\pi$'' is necessary.
+It is not sufficient: $A_\alpha=\pi/2+n\pi$ satisfies that count and is
+excluded by the axis links. For $\mathbf N=(2,1)$ the exclusion removes every
+non-constant candidate, so the only rest density is uniform, as on the
+diagonal. For $\mathbf N=(3,1)$ the modes $k=2\pi/3$ and $k=4\pi/3$ survive.
+There $A_x=\pi$, $A_y=\pi/3$, both cosines are nonzero, and
+\[
+\tan(A_x\pm A_y)=\tan A_x\pm\tan A_y
+\]
+holds with $p_x=0$ and $p_y=\sqrt3$. On the integer line those modes are
+periodic of period~$3$. This is consistent with the numerical check already
+in the proof: the Schur complement vanishes at the predicted wave numbers, so
+those Fourier modes satisfy the homogeneous rest condition.
+
+What the argument rules out is a profile with two different limits at
+$\pm\infty$. A heteroclinic interface needs a continuum of wave numbers, and
+the allowed set is discrete, so $\rho_n$ is periodic and cannot join two bulk
+phases. A commensurate periodic density is not ruled out for every normal, and
+for an arbitrary force it is a rest state. Proposition~2(b), the abstract, and
+the introduction say that a non-axis interface ``cannot be at rest.'' The
+sentence already at the end of the proof is the theorem:
+\begin{quote}
+On D2Q9 and D3Q19, for $\Lam>0$ and any force, the only flat rest profile that
+joins two different bulk densities has its normal along a lattice axis.
+\end{quote}
+The evaporation--condensation mechanism uses this statement, not the stronger
+one. The diagonals are the special case in which the periodic spectrum is
+empty and $\rho$ is uniform.
+
+One cross-reference in the same paragraph points the wrong way. For an axis
+normal the argument excludes the Nyquist wave number. Part~(a) does not mention
+Nyquist. The recurrence itself forces that coefficient to vanish: at
+$k=\pi$, $\mathrm{e}^{\mathrm{i}k}=-1$ and
+$(\mathrm{e}^{\mathrm{i}k}-1)\hat\rho=\tfrac32(1+\mathrm{e}^{\mathrm{i}k})\hat F$
+becomes $-2\hat\rho=0$.
+
+\section{The shape identity is still off the page}
+
+Proposition~2 is now proved at a length a reader can check. The identity that
+the paper is about,
+\[
+\afore=-\frac{\nu(m_l+m_v)}{2\sigma}-\frac{Z_4}{\sigma R},
+\]
+is still ``eliminating the tangential velocities,'' with the appendix saying
+the elimination was checked symbolically. The hypotheses are a symmetric
+stress, a mode-4 Stokes field in each bulk, and a displacement small enough to
+linearize. They are what the introduction now calls exact in the layer width
+and Stokes in the bulk. The algebra is short enough for the appendix.
+
+Set $M=m_l+m_v$ and $S=\rho_l t_l+\rho_v t_v$. The Stokes jumps give
+$4\,RJ-RK=-30\nu M$, and the tangential velocities cancel. The layer moments
+on the fourfold amplitudes are
+$RJ=T_4+15\sigma\afore+16Z_4/R$ and $RK=4T_4+4Z_4/R$, so
+$4\,RJ-RK=60(\sigma\afore+Z_4/R)$. Equating the two combinations is the
+identity, and $T_4$ cancels in that step. The same lines give the two
+corollaries already stated in the text: $B=-\nu m_4/\sigma$ when
+$m_l=m_v=m_4$, and the Wulff result $\afore=T_4/\sigma$ when there is no flow
+and the stress carries Herring's torque.
+
+The spherical weights are in the same state. The appendix quotes
+$1026\rho_l+1053\rho_v$, $20\rho_l+40\rho_v$, and $180\rho_l\rho_v$, each over
+$1080(\rho_l+\rho_v)$, and then the limits $0.95$, $0.02$, and $1/6$. The
+limits are immediate. The matching that produces the numerators is not in the
+paper, and the projection over twelve or eighteen orientations tests the
+closure rather than these weights. The two-dimensional identity above is the
+template.
+
+\section{The abstract and the conclusions disagree on the asymptotic displacement}
+
+The conclusions give the asymptotic displacement as $-0.015$ to $-0.005$, with
+an uncertainty of $0.01$--$0.02$ that leaves the sign open. The abstract says
+the same calculation ``predicts the asymptotic displacement to be close to
+zero, where the flux part nearly cancels'' the surface-of-tension part. The
+body supports the conclusions: the two kinetic forms differ by up to $0.02$ in
+$A_\infty$. One clause in the abstract, with the range and the uncertainty,
+would match the theorem the paper is willing to state.
+
+\end{document}
