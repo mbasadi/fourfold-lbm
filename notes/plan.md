@@ -1281,3 +1281,19 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
 - Main text: new subsection VII I "The remaining residual" (residuals, V sensitivity, what second order settles: split
   and the 1/R flow sensitivity; what it does not: common part near axes). Discussion "Open questions" cut to three
   items. Conclusions 805 -> 513 words, closed statements only, one sentence on the R^-2 status.
+
+## Part 46 (2026-12-05): second-round review (review/grok4point7extrahighv2.tex)
+- Prop 2(b) restated: no flat rest state joining two bulk densities unless the normal is along an axis. Periodic rest
+  densities exist for some normals ((3,1): k = 2pi/3, 4pi/3, period 3; (2,1): none, k = pi killed by cos A_y = 0).
+  Proof now spells out the sin(A+B) = sin(A-B) = 0 case and the cos A != 0 condition; the heteroclinic step uses the
+  increments rho_{n+1} - rho_n (summable, continuous transform, vanishes off a finite set -> zero). Nyquist for the axis
+  shown from the recurrence (-2 rho_hat = 0). Abstract, intro, conclusions: "flat interface joining the two phases".
+- Shape law is now Proposition 3 with hypotheses (symmetric stress, mode-4 Stokes bulks, linear deformation) and a
+  four-line proof: 4RN - RS = -30 nu M (Stokes, eq:jumps) = 60 (sigma a4 + Z4/R) (layer). Verified with
+  theory/stokes_mode.py.
+- Sphere weights derived in App. D: degree-4 Stokes jumps (39/4, 48/5, 15, 12; 3/4, 3/5, 9, 9), layer 18 sigma c + 2T4 +
+  20 Q4 and -(T4 + Q4), slip closes the system -> 1026/1053/20/40/180 over 1080, plus (1100, 1120) Q4; Wulff check
+  Q4 = -T4 -> c = T4/sigma. Reproduced by theory/stokes_mode3d.py.
+- Abstract now gives A_inf = -0.015..-0.005 with uncertainty 0.01-0.02, sign open.
+- Not yet done (from review/recommendationforadditionalproofs.tex): link-spread stress lemma, Gauss-sum derivation of
+  the R^-1/2 offset prefactor and the offset-average lemma, the last substitution of Prop 1 on the page.

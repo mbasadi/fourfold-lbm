@@ -26,7 +26,7 @@ contributes a deformation of its own, which depends on the relaxation times and 
 sign, and we identify its mechanism. For the two-relaxation-time collision with the Guo forcing
 scheme, we derive the exact steady-state equations of the lattice scheme in closed form. They depend
 on the relaxation times only through Ginzburg's ``magic'' combination $\Lambda$, and they imply, on the
-D2Q9 and D3Q19 lattices, that a flat interface can be static only if it is normal to a lattice axis.
+D2Q9 and D3Q19 lattices, that a flat interface joining the two phases can be static only if it is normal to a lattice axis.
 Fitted on drops of radius $13$ to $60$, the deformation has two parts: a displacement of the interface,
 set mainly by the force stencil, and a shape anisotropy that does not decrease with the drop size, set
 by the collision. The second dominates large drops. It is driven by a steady evaporation--condensation
@@ -42,9 +42,9 @@ and a model-dependent offset. Flat interfaces also predict the anisotropy of sph
 anisotropy no longer cancels; the three-dimensional test is less precise. The displacement fitted on
 these radii is an effective coefficient. It contains the $1/R$ part of the flux, which acts back on
 itself through the fourfold pressure of the liquid, so the expansion in $1/R$ converges slowly. Solving
-the curved interface layer to first order in $1/R$ gives that flux and predicts the asymptotic
-displacement to be close to zero, where the flux part nearly cancels the orientation dependence of the
-position of the surface of tension. Lattice inversion relates drops to bubbles, which reverse the
+the curved interface layer to first order in $1/R$ gives that flux and predicts an asymptotic displacement
+between $-0.015$ and $-0.005$, with an uncertainty of $0.01$--$0.02$ that leaves its sign open: the flux part
+nearly cancels the orientation dependence of the position of the surface of tension. Lattice inversion relates drops to bubbles, which reverse the
 size-independent anisotropy. The offset of each drop from the lattice rows adds a correction of order
 $R^{-1/2}$, which the static states of axis-normal interfaces predict without a free parameter and
 which vanishes on average over offsets. A simpler criterion from the steady states of flat interfaces
@@ -86,8 +86,7 @@ states of TRT schemes are known to depend on the two relaxation rates only throu
 combination $\Lambda$~\cite{Ginzburg2008,dHumieres2009}; the closed form makes this explicit for
 forced two-phase states and allows exact statements about them.
 
-Second, we use these equations to show that, on the D2Q9 and D3Q19 lattices, a flat interface can be
-at rest only if it is normal to a lattice axis. An interface of any other orientation carries a steady flow, and its preferred
+Second, we use these equations to show that, on the D2Q9 and D3Q19 lattices, a flat interface joining the two phases can be at rest only if it is normal to a lattice axis. An interface of any other orientation carries a steady flow, and its preferred
 coexistence state depends on $\Lambda$, whereas that of an axis-normal interface does not.
 
 Third, simulations of drops over a range of radii, relaxation times, interaction strengths, and
@@ -258,8 +257,9 @@ one-dimensional relations that can be solved directly (Appendix~\ref{app:solver}
 \begin{proposition}\label{prop:flat}
 (a) An interface normal to a lattice axis is at rest if and only if
 $\rho_{n+1}-\rho_n=\tfrac32\,(F_n+F_{n+1})$ for all $n$; the condition does not involve $\Lambda$.
-(b) On the D2Q9 and D3Q19 lattices, an interface whose normal is not along a lattice axis cannot be at
-rest, for any $\Lambda>0$ and any force law.
+(b) On the D2Q9 and D3Q19 lattices, for any $\Lambda>0$ and any force field, a flat rest state whose
+density joins two different bulk values has its normal along a lattice axis. For a diagonal normal the only
+rest density is uniform; for other normals that are not along an axis, rest densities are periodic in $n$.
 \end{proposition}
 
 \begin{proof}
@@ -282,15 +282,25 @@ $\mathsf M$ is the Gram matrix of the vectors $(c_ie_{i\alpha})_i$, and $\mathbf
 products with $(\varsigma_i)_i$. Eliminating $\hat\F$ leaves $2\hat\rho\,(S-\|P\varsigma\|^2)=0$, where
 $P$ projects onto the span of the $(c_ie_{i\alpha})_i$. So $\hat\rho(k)\ne0$ requires
 $\varsigma_i=c_i\sum_\alpha p_\alpha e_{i\alpha}$ on every link, for some $p_\alpha$. With
-$A_\alpha=kN_\alpha/2$, the axis links require $\cos A_\alpha\ne0$ and $p_\alpha=\tan A_\alpha$; the
-links $\e_\alpha\pm\e_\beta$ then require $\tan(A_\alpha\pm A_\beta)=\tan A_\alpha\pm\tan A_\beta$,
-i.e., $\sin(A_\alpha\pm A_\beta)\sin A_\alpha\sin A_\beta=0$ for both signs, hence
-$\sin A_\alpha\sin A_\beta=0$. Both lattices contain the links $\e_\alpha\pm\e_\beta$ for every pair of
-axes, so $\hat\rho(k)\ne0$ only where at most one of the $kN_\alpha$ is not a multiple of $2\pi$. For
-an axis normal this holds at every $k$ except the Nyquist wave number, as in part (a). For any other
-normal it holds only at isolated wave numbers $2\pi j/N_\alpha$, so $\rho_n$ is periodic in $n$ and
-cannot join two bulk phases. For the diagonals, $(1,1)$ and $(1,1,1)$, there are none and $\rho$ is
-uniform.
+$A_\alpha=kN_\alpha/2$, the axis link $\e_\alpha$ requires $\sin A_\alpha=p_\alpha\cos A_\alpha$, hence
+$\cos A_\alpha\ne0$ and $p_\alpha=\tan A_\alpha$. The links $\e_\alpha\pm\e_\beta$ then require
+$\tan(A_\alpha\pm A_\beta)=\tan A_\alpha\pm\tan A_\beta$ with $\cos(A_\alpha\pm A_\beta)\ne0$; multiplying by
+$\cos A_\alpha\cos A_\beta\cos(A_\alpha\pm A_\beta)$, this is $\sin(A_\alpha\pm A_\beta)\sin A_\alpha\sin
+A_\beta=0$. If $\sin A_\alpha\sin A_\beta\ne0$, both $\sin(A_\alpha+A_\beta)$ and $\sin(A_\alpha-A_\beta)$
+vanish, so $A_\alpha$ and $A_\beta$ are multiples of $\pi/2$; with $\cos A_\alpha\cos A_\beta\ne0$ they are
+multiples of $\pi$, and $\sin A_\alpha\sin A_\beta=0$ after all. Both lattices contain the links
+$\e_\alpha\pm\e_\beta$ for every pair of axes, so $\hat\rho(k)\ne0$ requires $\cos A_\alpha\ne0$ for every
+$\alpha$ and $\sin A_\alpha\ne0$ for at most one $\alpha$. For an axis normal this holds at every $k$ except
+$k=\pi$, where $\cos A_1=0$; there the recurrence of part (a),
+$(\mathrm e^{\mathrm ik}-1)\hat\rho=\frac32(1+\mathrm e^{\mathrm ik})\hat F$, reads $-2\hat\rho=0$. For a normal
+with two or more nonzero components it holds at most at the finitely many $k=2\pi j/N_\alpha$ in $(0,2\pi)$. A
+rest density is then a finite sum of modes with these rational wave numbers, periodic in $n$. For a profile
+that joins two bulk values, apply the same argument to the increments $\rho_{n+1}-\rho_n$ and
+$\F_{n+1}-\F_n$, which satisfy the same linear, shift-invariant conditions and are summable: their transform
+is continuous, vanishes outside a finite set, and is therefore zero, so $\rho$ is uniform, a contradiction.
+For the diagonals, $(1,1)$ and $(1,1,1)$, there is no candidate in $(0,2\pi)$, so the only rest density is
+uniform. For $(2,1)$ the only candidate, $k=\pi$, has $\cos A_2=0$, and the same holds; for $(3,1)$ the
+modes $k=2\pi/3$ and $4\pi/3$ survive, with period $3$ in $n$.
 \end{proof}
 
 For the diagonal of D2Q9 the proof reduces to two scalar relations: with
@@ -558,10 +568,12 @@ small against $B$ except near its zero, and of the size of the residuals of the 
 In terms of the normal mass fluxes $m_l$, $m_v$ and tangential velocities $t_l$, $t_v$ extrapolated to the
 interface ($\cos4\theta$ and $\sin4\theta$ amplitudes), the jumps of normal and shear stress across the
 layer are then
+\begin{subequations}\label{eq:jumps}
 \begin{align}
 R\mathcal N_4&=-2\nu\big[4(m_l+m_v)+\rho_lt_l+\rho_vt_v\big],\\
 R\mathcal S_4&=-2\nu\big[(m_l+m_v)+4(\rho_lt_l+\rho_vt_v)\big],
 \end{align}
+\end{subequations}
 with the kinematic viscosity $\nu$ common to both phases (Appendix~\ref{app:outer}).
 
 The balance across the layer itself requires no approximation. Weighting the radial and tangential momentum
@@ -579,11 +591,27 @@ contributions along the links gives a symmetric stress whose divergence vanishes
 state. The shape enters through $\tilde T$ and $\tilde M$. An interface displaced from the circle by
 $a_4R\cos4\theta$, with tension $\sigma+T_4\cos4\theta$ and its surface of tension at a distance $z_s(\theta)$
 from its equimolar surface, has $\tilde T_4=T_4-\sigma a_4$ and $\tilde M=\sigma a_4R\cos4\theta+Z(\theta)$ with
-$Z=\sigma z_s$. Eliminating the tangential velocities,
+$Z=\sigma z_s$ (Appendix~\ref{app:outer}).
+
+\begin{proposition}[Shape law]\label{prop:shape}
+In two dimensions, assume that (i) the stress is symmetric, (ii) each bulk phase carries a mode-4 Stokes
+flow up to the circle $r=R$, and (iii) the deformation is small enough to be treated linearly. Then, at
+every order in the width of the layer,
 \begin{equation}
 a_4=-\frac{\nu\,(m_l+m_v)}{2\sigma}-\frac{Z_4}{\sigma R}.
 \label{eq:a4flux}
 \end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $M=m_l+m_v$ and $S=\rho_lt_l+\rho_vt_v$. By (ii), the jumps~\eqref{eq:jumps} of the outer flow are
+$R\mathcal N_4=-2\nu(4M+S)$ and $R\mathcal S_4=-2\nu(M+4S)$, so $4R\mathcal N_4-R\mathcal S_4=-30\nu M$; the
+tangential velocities drop out. By (i), $\tilde Q=\partial_\theta\tilde M/R$, whose $\sin4\theta$ amplitude is
+$\tilde Q_4=-4(\sigma a_4+Z_4/R)$. With $\tilde T_4=T_4-\sigma a_4$, Eq.~\eqref{eq:layer} gives
+$R\mathcal N_4=T_4+15\sigma a_4+16Z_4/R$ and $R\mathcal S_4=4T_4+4Z_4/R$, so
+$4R\mathcal N_4-R\mathcal S_4=60(\sigma a_4+Z_4/R)$; the tension anisotropy drops out. Equating the two
+expressions gives Eq.~\eqref{eq:a4flux}. Hypothesis (iii) enters only through $\tilde T_4$ and $\tilde M$.
+\end{proof}
 The tension anisotropy $T_4$ and the slip drop out, not only to leading order but at every order in the
 width of the layer: a tension
 that varies along the interface drives a tangential flow whose stresses cancel its effect on the shape.
@@ -1083,8 +1111,7 @@ The fourfold deformation of drops in pseudopotential lattice Boltzmann models ha
 of the interface, set mainly by the isotropy of the interaction stencil, and a shape anisotropy that does not
 decrease with the drop size, set by the collision. The second dominates large drops. For the two-relaxation-time
 collision with Guo forcing, the exact steady-state equations show that it depends on the relaxation times only
-through $\Lambda$ and originates in a structural property of the scheme: on the D2Q9 and D3Q19 lattices only
-axis-normal interfaces can be static, and the steady states of all other orientations move with $\Lambda$.
+through $\Lambda$ and originates in a structural property of the scheme: on the D2Q9 and D3Q19 lattices only axis-normal interfaces joining the two phases can be static, and the steady states of all other orientations move with $\Lambda$.
 
 On a drop these incompatible steady states drive a steady evaporation--condensation cycle through the interface.
 In two dimensions the balance across the interface layer, exact in its width and matched to a Stokes outer flow,
@@ -1239,9 +1266,8 @@ $\Lambda$-only limit.
 viscosity $\mu=\rho\nu$. For mode $4$ the stream function is $\psi=f(r)\sin4\theta$ with
 $f=Ar^4+Br^6$ in the liquid and $f=Cr^{-4}+Dr^{-2}$ in the vapor, so that
 $u_r=(4f/r)\cos4\theta$ and $u_\theta=-f'\sin4\theta$. The four constants follow from the normal mass
-fluxes and tangential velocities at $r=R$; the stresses $\Sigma_{rr}=-p+2\mu\partial_ru_r$ and
-$\Sigma_{r\theta}=\mu[r\partial_r(u_\theta/r)+r^{-1}\partial_\theta u_r]$ then give the jumps quoted in
-Sec.~\ref{sec:mechanism}. With no slip and equal fluxes they reduce to $a_4=-\nu m/\sigma$.
+fluxes and tangential velocities at $r=R$; the stresses $\Sigma_{rr}=-p+2\mu\partial_ru_r$ and $\Sigma_{r\theta}=\mu[r\partial_r(u_\theta/r)+r^{-1}\partial_\theta u_r]$,
+with the pressure from $\nabla p=\mu\nabla^2\mathbf u$, then give the jumps~\eqref{eq:jumps}. With no slip and equal fluxes they reduce to $a_4=-\nu m/\sigma$.
 
 \emph{Liquid pressure and a liquid-only form.} Solving the liquid constants for $u_r=U\cos4\theta$ and
 $u_\theta=V\sin4\theta$ at $r=R$ gives the pressure $p_l=P\,r^4\cos4\theta$ with $RPR^4=-10\mu_l(U+V)$,
@@ -1290,8 +1316,8 @@ R^2[\Sigma_{r\theta}]=-\partial_\theta(R\tilde T+\tilde M)\quad(\Sigma\ \text{sy
 with no approximation on the width of the layer. Comparing the last two gives $\tilde Q=\partial_\theta\tilde
 M/R$. For an interface displaced from the circle by $d(\theta)$, the bulk pressures are exchanged between $R$
 and $R+d$, which adds $-(p_l-p_v)d=-\sigma d/R$ to $\tilde T$, and the excess of the layer itself adds
-$\sigma(d+z_s)$ to $\tilde M$. With the jumps of the outer flow, the $\cos4\theta$ and $\sin4\theta$ parts give
-Eq.~\eqref{eq:a4flux}; the elimination is checked symbolically with the data. The only approximations
+$\sigma(d+z_s)$ to $\tilde M$. With the jumps of the outer flow, the $\cos4\theta$ and $\sin4\theta$ parts give Proposition~\ref{prop:shape}, whose
+proof carries out the elimination. The only approximations
 are linearity in the deformation and the Stokes form of the outer flow; the inertia of the vapor changes $a_4$ by
 $-0.1$ to $-1.3\times10^{-4}$ on the large drops (Sec.~\ref{sec:mechanism}).
 
@@ -1300,14 +1326,41 @@ carries momentum $\e_if_i^\ast$ from $\mathbf x$ to $\mathbf x+\e_i$, and each b
 $\frac G2W_k\psi(\mathbf x)\psi(\mathbf x+\e_k)\e_k\e_k$ along $\e_k$. Spread uniformly along the links, the
 first has divergence $\F$ and the second $-\F$, so their sum is a symmetric stress with zero divergence.
 
-\emph{Spheres.} The same calculation at leading order in $1/R$, for a degree-4 Stokes flow outside a spherical layer (the radial
-structure is the same for every harmonic of degree four, hence for the cubic harmonic) gives, for
-$\rho_v\ll\rho_l$, equal fluxes, and no layer excess other than the tension,
+\emph{Spheres.} The same matching for a sphere uses an axisymmetric Stokes flow of degree four. The radial
+structure is the same for every spherical harmonic of degree four, hence for the cubic harmonic, so we write
+it for $P_4(\cos\vartheta)$. The Stokes stream function is $\psi=f(r)\sin^2\!\vartheta\,P_4'(\cos\vartheta)$, with
+$f=Ar^5+Br^7$ inside and $f=Cr^{-4}+Dr^{-2}$ outside. In terms of the normal mass fluxes $m_l$, $m_v$
+($P_4$ amplitudes) and the tangential velocities $t_l$, $t_v$ ($\mathrm dP_4/\mathrm d\vartheta$ amplitudes) at
+$r=R$, the jumps of the outer flow are
+\begin{subequations}\label{eq:jumps3d}
+\begin{align}
+R[\Sigma_{rr}]&=\nu\big(-\tfrac{39}4m_l-\tfrac{48}5m_v+15\rho_lt_l+12\rho_vt_v\big),\\
+R[\Sigma_{r\vartheta}]&=\nu\big(\tfrac34m_l+\tfrac35m_v-9\rho_lt_l-9\rho_vt_v\big).
+\end{align}
+\end{subequations}
+At leading order in $1/R$ a layer with tension $\sigma+T_4P_4$, a shape $r=R(1+c\,P_4)$, and an excess $Q_4P_4'$
+of $\Sigma_{\vartheta r}$ (zero at this order for a symmetric stress) gives
 \begin{equation}
-c_4\simeq-\frac{0.95\,\nu m_4+0.02\,T_4+\tfrac16\nu\rho_vs_4}{\sigma},
+R[\Sigma_{rr}]=18\sigma c+2T_4+20Q_4,\qquad R[\Sigma_{r\vartheta}]=-(T_4+Q_4),
+\label{eq:layer3d}
 \end{equation}
-where $s_4$ is the slip (exact weights: $1026\rho_l+1053\rho_v$, $20\rho_l+40\rho_v$, and $180\rho_l\rho_v$
-over $1080(\rho_l+\rho_v)$). Unlike in two dimensions, the slip and the tension anisotropy do not cancel.
+where $18=(\ell-1)(\ell+2)$ is the response of the mean curvature to a degree-four shape and $2T_4$ the
+anisotropic tension times the mean curvature of the sphere. Unlike in two dimensions, the tangential velocities
+enter the two jumps in different proportions, $15\!:\!12$ and $9\!:\!9$, so no combination removes both. The slip
+$s_4=t_v-t_l$ of the flat states closes the system: the shear condition fixes $t_l$, and the normal condition then
+gives, for $m_l=m_v=m_4$,
+\begin{multline}
+1080\,(\rho_l+\rho_v)\,\sigma\,c=-(1026\rho_l+1053\rho_v)\,\nu m_4\\
+-(20\rho_l+40\rho_v)\,T_4-180\,\nu\rho_l\rho_v\,s_4\\
+-(1100\rho_l+1120\rho_v)\,Q_4.
+\end{multline}
+With Herring's torque, $Q_4=-T_4$, and no flow this returns the Wulff result $c=T_4/\sigma$, as in two
+dimensions. For a symmetric stress, $Q_4=0$, and for $\rho_v\ll\rho_l$,
+\begin{equation}
+c\simeq-\frac{0.95\,\nu m_4+0.02\,T_4+\tfrac16\nu\rho_vs_4}{\sigma},
+\end{equation}
+since $1026/1080=0.95$, $20/1080=0.019$, and $180\rho_l/[1080(\rho_l+\rho_v)]\to1/6$. Unlike in two dimensions,
+the slip and the tension anisotropy do not cancel.
 Their weights are small, but the tension anisotropy is not: the static tension of three-dimensional flat states
 ranges from $0.0626$ to $0.0651$ over orientations ($4\%$), as in two dimensions, where axis-normal and diagonal
 interfaces differ by about $5\%$ ($T_4/\sigma\approx0.024$). We
