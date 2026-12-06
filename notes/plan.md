@@ -1317,3 +1317,18 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
   r > 1, r < 1, and r = 1 with d >= 1; pure unimodular oscillations: zero mean -> limit 0 -> mean square 0.
 - Axis parenthetical corrected: the density is free and part (a) fixes the force from it.
 - Diagonal formula: r_sigma^0 = (3 sigma F - 2 T_sigma rho)/(1 - 4 Lambda T_sigma^2) (link (1,1) has e.F = 2F).
+
+## Part 49 (2026-12-06): fifth-round review (review/grok4point7extrahighv5.tex)
+- ERROR FIXED: delta column of the large-drop table used sigma = 0.059 (scripts/bigbox2_analyze.py) while B_flux used
+  0.0636. With 0.0636: delta lin (-3.2, -3.0, -2.2, -1.2), quad (-1.1, -1.2, -0.3, -0.2) x1e-4. Quadratic closes within
+  the vapour Stokes error (-0.1..-1.3, same sign); linear does not. Script fixed; summary updated by
+  scripts/bigbox2_sigma.py (no rerun needed: fits are linear). Table now shows B lin/quad.
+- Large drops: B = 0.970 B_flux - 5.36e-4; offset = delta + (Stokes flux excess) nu/sigma; ~3.5e-4 is the 1/R bias.
+  Small-drop slopes 0.86-0.97 labelled as such; offset grows as interface narrows; separated from 1/R only for G-5.5.
+- Conclusions: sphere fit with offset and zero 0.30 vs 0.26; bubbles as sign reversal (61-92 %); practical lead.
+- Abstract rebuilt (four core statements + effective A, bubbles, R^-1/2, spheres); A_inf removed from abstract.
+- Band criterion: upper edge stated; G-5.5 diagonal inside band from ~1/6 to 0.245; flux zero 0.203 is the definition.
+- Residual subsection cut to three facts; details moved to App. F "Residuals of the first-order flux".
+- Notation: flat normal is \mathbf n (was \bm\nu); proof uses chi and \mathcal E; m4 = (m_l + m_v)/2.
+- 3D per-side stresses added (39/4, 15; -3/4, 9 inside; -48/5, 12; 3/5, -9 outside) from theory/stokes_mode3d.py.
+- Guo-source sentence by the spurious-current paragraph; excluded runs: 7 at Lambda = 1; R 40:10, 26:7, 20:6, 13:2.

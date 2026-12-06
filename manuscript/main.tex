@@ -19,36 +19,26 @@ exact steady states and an evaporation--condensation mechanism}
 \date{\today}
 
 \begin{abstract}
-Drops simulated with pseudopotential lattice Boltzmann models are not exactly round: their shape
-carries a small fourfold deformation aligned with the lattice. This lattice artifact is usually
-attributed to the limited isotropy of the interaction force. We show that the collision step
-contributes a deformation of its own, which depends on the relaxation times and can have either
-sign, and we identify its mechanism. For the two-relaxation-time collision with the Guo forcing
-scheme, we derive the exact steady-state equations of the lattice scheme in closed form. They depend
-on the relaxation times only through Ginzburg's ``magic'' combination $\Lambda$, and they imply, on the
-D2Q9 and D3Q19 lattices, that a flat interface joining the two phases can be static only if it is normal to a lattice axis.
-Fitted on drops of radius $13$ to $60$, the deformation has two parts: a displacement of the interface,
-set mainly by the force stencil, and a shape anisotropy that does not decrease with the drop size, set
-by the collision. The second dominates large drops. It is driven by a steady evaporation--condensation
-cycle: because interfaces of different orientations have different steady states, mass crosses the
-interface of a drop with a fourfold pattern. In two dimensions, integrating the momentum balance across
-the interface layer and matching it to the slow flow of the bulk phases shows that the anisotropy
-equals minus the kinematic viscosity times the size-independent fourfold mass flux, divided by the
-surface tension; the tension anisotropy of the interface cancels. The flux follows from a kinetic
-relation of flat interfaces and a common bulk state, without adjustable parameters. On large drops the
-measured flux agrees with this prediction to about $10^{-4}$. The predicted anisotropy reproduces the
-dependence on $\Lambda$ in five two-dimensional models, up to a scale factor between $0.86$ and $0.97$
-and a model-dependent offset. Flat interfaces also predict the anisotropy of spheres, where the tension
-anisotropy no longer cancels; the three-dimensional test is less precise. The displacement fitted on
-these radii is an effective coefficient. It contains the $1/R$ part of the flux, which acts back on
-itself through the fourfold pressure of the liquid, so the expansion in $1/R$ converges slowly. Solving
-the curved interface layer to first order in $1/R$ gives that flux and predicts an asymptotic displacement
-between $-0.015$ and $-0.005$, with an uncertainty of $0.01$--$0.02$ that leaves its sign open: the flux part
-nearly cancels the orientation dependence of the position of the surface of tension. Lattice inversion relates drops to bubbles, which reverse the
-size-independent anisotropy. The offset of each drop from the lattice rows adds a correction of order
-$R^{-1/2}$, which the static states of axis-normal interfaces predict without a free parameter and
-which vanishes on average over offsets. A simpler criterion from the steady states of flat interfaces
-predicts where the anisotropy vanishes.
+Drops simulated with pseudopotential lattice Boltzmann models carry a small fourfold deformation aligned with the
+lattice, usually attributed to the limited isotropy of the interaction force. For the two-relaxation-time collision
+with the Guo forcing scheme we show that the deformation has two parts: a displacement of the interface, set mainly
+by the force stencil, and a shape anisotropy that does not decrease with the drop size and is controlled by
+Ginzburg's ``magic'' parameter $\Lambda$. From the exact steady-state equations of the scheme, which depend on the
+relaxation times only through $\Lambda$, we prove that on the D2Q9 and D3Q19 lattices a flat interface joining the
+two phases can be static only if it is normal to a lattice axis. Interfaces of other orientations have different
+steady states, so mass crosses the interface of a drop in a steady fourfold evaporation--condensation cycle. In two
+dimensions the momentum balance across the interface layer, matched to the slow flow of the bulk phases, shows that
+the anisotropy equals $-\nu m_4/\sigma$, with $\nu$ the kinematic viscosity, $\sigma$ the surface tension, and $m_4$
+the size-independent fourfold mass flux; the tension anisotropy cancels, and $m_4$ follows from flat interfaces
+without adjustable parameters. On large drops the measured flux agrees with this prediction to about $10^{-4}$, and
+in five two-dimensional models the predicted anisotropy follows the measured dependence on $\Lambda$ up to a scale
+factor of $0.86$--$0.97$ and a model-dependent offset. The zero of the anisotropy, between $\Lambda=0.14$ and $0.43$
+across these models, can therefore be estimated from flat interfaces before any drop is simulated. The displacement
+fitted on drops of radius up to $60$ is an effective coefficient: the flux acts back on itself through the fourfold
+pressure of the liquid, so the expansion in $1/R$ converges slowly. Bubbles reverse the sign of the size-independent
+anisotropy, as lattice inversion requires; the lattice offset of each drop adds a parameter-free correction of order
+$R^{-1/2}$ that vanishes on average; and flat interfaces also account for the anisotropy of spheres, in a less
+precise test.
 \end{abstract}
 
 \maketitle
@@ -250,8 +240,8 @@ conditions retain, and not by the first terms of the expansion.
 %======================================================================
 \section{Flat interfaces}\label{sec:flat}
 
-For a flat interface with normal $\bm\nu$ the fields depend on $n=\e\cdot\bm\nu$ only, and link $i$
-shifts $n$ by $\sigma_i=\e_i\cdot\bm\nu$. Equation~\eqref{eq:steady} then becomes a set of
+For a flat interface with normal $\mathbf n$ the fields depend on $n=\mathbf x\cdot\mathbf n$ only, and link $i$
+shifts $n$ by $\sigma_i=\e_i\cdot\mathbf n$. Equation~\eqref{eq:steady} then becomes a set of
 one-dimensional relations that can be solved directly (Appendix~\ref{app:solver}).
 
 \begin{proposition}\label{prop:flat}
@@ -262,7 +252,7 @@ to finite limits as $n\to+\infty$ and $n\to-\infty$ is uniform unless its normal
 \end{proposition}
 
 \begin{proof}
-(a) For $\bm\nu=(1,0)$ the links with $\sigma_i=\pm1$ carry total weight $1/6$ each and $r_i^0$ is
+(a) For $\mathbf n=(1,0)$ the links with $\sigma_i=\pm1$ carry total weight $1/6$ each and $r_i^0$ is
 odd in $\sigma_i$. Both conditions in Eq.~\eqref{eq:rest} reduce to $r^0=0$ and $T\,r^0=0$ with
 $T=\tanh(\partial_n/2)$, which together require $3\cosh(\partial_n/2)F=2\sinh(\partial_n/2)\rho$,
 the stated recurrence. (b) Let $\mathbf N$ be the normal with coprime integer components, so that
@@ -293,15 +283,15 @@ $\alpha$ and $\sin A_\alpha\ne0$ for at most one $\alpha$. For an axis normal th
 $k=\pi$, as part (a) allows. For a normal with two or more nonzero components it holds in $0<k<2\pi$ at most at
 the finitely many $k=2\pi j/N_\alpha$, so $S-\|P\varsigma\|^2$ does not vanish identically.
 
-Now pass from Fourier modes to sequences. With $E$ the unit shift in $n$, $T_i=(E^{s_i}-1)/(E^{s_i}+1)$; clearing the
-denominators $E^{s_i}+1$ and $1-4\Lambda T_i^2$ turns Eq.~\eqref{eq:rest} into a system of linear recurrences with
-constant coefficients, $\mathsf P(E)\,(\rho,\F)=0$, which every rest state satisfies. For a non-axis normal $S-\|P\varsigma\|^2$ is not identically zero, and multiplying by the cleared factors, which
+Now pass from Fourier modes to sequences. With $\mathcal E$ the unit shift in $n$, $T_i=(\mathcal E^{s_i}-1)/(\mathcal E^{s_i}+1)$; clearing the
+denominators $\mathcal E^{s_i}+1$ and $1-4\Lambda T_i^2$ turns Eq.~\eqref{eq:rest} into a system of linear recurrences with
+constant coefficients, $\mathsf P(\mathcal E)\,(\rho,\F)=0$, which every rest state satisfies. For a non-axis normal $S-\|P\varsigma\|^2$ is not identically zero, and multiplying by the cleared factors, which
 are not identically zero either, preserves that: the $\rho$-column of $\mathsf P(z)$ is not in the span of its
 $\F$-columns over the field of rational functions of $z$. There is therefore a row vector $y(z)$ of
-Laurent polynomials with $y\mathsf P=(q,0,\dots,0)$ and $q\not\equiv0$, and every rest density satisfies the scalar
-recurrence $q(E)\rho=0$. (For an axis normal the Schur complement vanishes at every $k$ except $k=\pi$, so no such $q$ exists: the density
-is free, and part (a) fixes the force from it, which is why an interface is possible.) The solutions of $q(E)\rho=0$ on the integers are finite sums $\rho_n=\sum_jp_j(n)\lambda_j^n$, with
-$\lambda_j\ne0$ the roots of $q$ and $p_j$ polynomials. Suppose $\rho_n$ has finite limits at both ends. We use one fact: a nontrivial sum
+Laurent polynomials with $y\mathsf P=(\chi,0,\dots,0)$ and $\chi\not\equiv0$, and every rest density satisfies the scalar
+recurrence $\chi(\mathcal E)\rho=0$. (For an axis normal the Schur complement vanishes at every $k$ except $k=\pi$, so no such $\chi$ exists: the density
+is free, and part (a) fixes the force from it, which is why an interface is possible.) The solutions of $\chi(\mathcal E)\rho=0$ on the integers are finite sums $\rho_n=\sum_jp_j(n)\lambda_j^n$, with
+$\lambda_j\ne0$ the roots of $\chi$ and $p_j$ polynomials. Suppose $\rho_n$ has finite limits at both ends. We use one fact: a nontrivial sum
 $\sum_jc_j\mathrm e^{\mathrm i\theta_jn}$ with distinct phases has Ces\`aro mean square $\sum_j|c_j|^2>0$, so it does not
 tend to zero. If some term with $|\lambda_j|>1$ were present, let $r>1$ be the largest such modulus and $d$ the largest
 degree of the $p_j$ with $|\lambda_j|=r$, and write $\lambda_j=r\,\mathrm e^{\mathrm i\theta_j}$ and $c_j$ for the
@@ -381,9 +371,9 @@ interface relative to the lattice planes, with period one lattice unit in $R$; w
 oscillation by averaging over four initial radii a quarter unit apart. A run is accepted when its
 amplitude changed by less than $2\times10^{-3}$ in $a_4R$ over the last quarter of the run. This
 excluded $25$ of the $588$ two-dimensional runs, which were still drifting, and none of the $56$
-three-dimensional ones; except for two radii of the sixth-order stencil at $\Lambda=1$ and $R\approx26$, at
-most one of the four initial radii was excluded at any $\Lambda$ and $R$, and the average then uses the
-others. We use the TRT collision with $\tau_+=1$ and vary
+three-dimensional ones; except for two radii of the sixth-order stencil at $\Lambda=1$ and $R\approx26$, at most one of the four initial radii was excluded at any $\Lambda$ and $R$, and the average then uses the others.
+The excluded runs are spread over $\Lambda$, with seven at $\Lambda=1$, and lean toward large drops: $10$ at
+$R\approx40$, $7$ at $26$, $6$ at $20$, and $2$ at $13$. We use the TRT collision with $\tau_+=1$ and vary
 $\Lambda$ through $\tau_-$.
 
 \subsection{Two contributions}
@@ -460,7 +450,12 @@ $0.245$ at which the steady state of the diagonal interface crosses the upper ed
 (Fig.~\ref{fig:flat}). Over the six values of $\Lambda$ at which both are available, $B$ is
 proportional to the difference between the two vapor densities, with correlation $0.99$. This
 suggests a prediction without adjustable parameters: the zero of $B$, $\Lambda^\ast$, is where the
-preferred state of the non-axis orientations enters the band of the axis-normal interface.
+preferred state of the non-axis orientations enters the band of the axis-normal interface. We use the upper
+edge of the band, which the diagonal state crosses from below as $\Lambda$ grows. For $G=-5.5$ the diagonal state
+lies inside the band from $\Lambda\approx1/6$, where it meets the lower edge, to $0.245$, where it crosses the upper
+edge, and the zero measured on large drops, $0.22$--$0.24$, lies in that interval. Where the band is narrow the
+choice of edge hardly matters; where it is wide the edge is a convention, and the zero of the closure flux of
+Sec.~\ref{sec:mechanism}, $0.203$ for $G=-5.5$, is the definition the mechanism supplies.
 
 To test it we computed $\Lambda^\ast$ from flat interfaces for four further models, before
 simulating any drops: two interaction strengths, $G=-5.0$ and $G=-5.8$, and the two force stencils
@@ -568,7 +563,7 @@ $b=-0.75\times10^{-3}$, and the large-drop values lie about $5\times10^{-4}$ bel
 \label{fig:closure}
 \end{figure*}
 
-\subsection{Outer flow and jump conditions}
+\subsection{Outer flow and jump conditions}\label{sec:outerflow}
 Outside the interface layer we treat the circulation as a mode-4 Stokes flow in each phase. This is
 the one approximation of the derivation below, and it holds best in the liquid, where inertia is $10^{-3}$
 of the viscous force. In the vapor, the ratio of the fourfold parts of the inertial and viscous forces,
@@ -639,7 +634,8 @@ $R\to\infty$, with $m_l=m_v$ at that order, only the flux remains:
 B=-\frac{\nu\,m_4}{\sigma}=-\frac{\Lambda\,\hat J_4}{3\sigma},
 \label{eq:Bflux}
 \end{equation}
-where $m_4$ is the size-independent part of the fourfold flux and $\hat J_4=m_4/q$ is the same part of
+where $m_4$ is the size-independent part of the fourfold flux, the average $(m_l+m_v)/2$ of the two sides (equal at
+order one), and $\hat J_4=m_4/q$ is the same part of
 the reduced normal flux $\hat J=\J\cdot\mathbf n=m/q$; the last form is a function of $\Lambda$ alone, as
 Proposition~\ref{prop:steady} requires. The terms of order $1/R$ give the asymptotic displacement,
 \begin{equation}
@@ -683,8 +679,8 @@ Shan--Chen drops and bubbles in three dimensions, at the surface of tension; the
 compared directly.
 
 \subsection{Comparison with drops}
-Figure~\ref{fig:closure} compares $B_{\rm flux}$ with the values of $B$ measured on drops in the five
-two-dimensional models. The prediction reproduces the dependence on $\Lambda$ in every model: the
+Figure~\ref{fig:closure} compares $B_{\rm flux}$ with the values of $B$ measured on the small drops of the maps
+($R\approx13$--$40$ for $G=-5.5$, $13$--$26$ otherwise) in the five two-dimensional models. The prediction reproduces the dependence on $\Lambda$ in every model: the
 measured $B$ is an affine function of the predicted one, $B=s\,B_{\rm flux}+b$, with root-mean-square
 residuals between $2\times10^{-5}$ and $2\times10^{-4}$ over $\Lambda=0.06$--$1$. The slopes lie between
 $0.86$ and $0.97$, so the prediction reproduces the dependence on $\Lambda$ up to a scale factor, and the
@@ -705,25 +701,24 @@ small two-dimensional drops.
 
 
 \begin{table}
-\caption{Large drops ($G=-5.5$, $R=20$--$60$, boxes of side $8R$, four initial radii each). $B$ from
-$a_4=B+A/R$; $m_4$: size-independent fourfold flux, from the outer Stokes fit (linear and quadratic
+\caption{Large drops ($G=-5.5$, $R=20$--$60$, boxes of side $8R$, four initial radii each). $B$ from $a_4=B+A/R$ and from a fit with a $1/R^2$ term; $m_4$: size-independent fourfold flux, from the outer Stokes fit (linear and quadratic
 extrapolation in $1/R$) and from the mass flux through a circle three lattice units inside the interface
-(pointwise extrapolation from $R=40$ and $60$); $\delta$: limit of $a_4+\nu m/\sigma$ with the Stokes-fit
-flux (linear, quadratic). Predictions from flat interfaces. $B$, $B_{\rm flux}$, the fluxes, and $\delta$ are in
+(pointwise extrapolation from $R=40$ and $60$); $\delta$: limit of $a_4+\nu m/\sigma$ with the Stokes-fit flux (linear, quadratic). Predictions from flat interfaces.
+$\sigma=0.0636$ (asymptotic tension) throughout. $B$, $B_{\rm flux}$, the fluxes, and $\delta$ are in
 units of $10^{-4}$; the effective displacement $A$, from linear fits of $a_4R$ over $R=20$--$60$, is in units of
 $10^{-2}$. With a $1/R^2$ term the fitted $A$ is $0.007$--$0.026$, and from $R=30$--$60$ only
 $0.023$--$0.030$ (Table~\ref{tab:inner}).}
 \label{tab:large}
-\footnotesize\setlength{\tabcolsep}{1.6pt}
+\footnotesize\setlength{\tabcolsep}{0.9pt}
 \begin{ruledtabular}
 \begin{tabular}{lccccccc}
 $\Lambda$ & $B$ & $B_{\rm flux}$ & $m_4^{\rm Stokes}$ & $m_4^{\rm flux}$ & $m_4^{\rm pred}$ & $\delta$ & $A$\\
  & \multicolumn{6}{c}{(units of $10^{-4}$)} & ($10^{-2}$)\\
 \hline
-$1/8$ & $-19.7$ & $-14.9$ & $6.3$, $5.9$ & $5.6$ & $5.7$ & $-1.9$, $0.1$ & $2.96$\\
-$1/6$ & $-11.4$ & $-5.9$ & $3.2$, $3.4$ & $2.8$ & $2.3$ & $-2.3$, $-0.5$ & $3.25$\\
-$1/4$ & $2.3$ & $7.5$ & $-1.7$, $-2.1$ & $-2.5$ & $-2.9$ & $-2.6$, $-0.8$ & $3.11$\\
-$0.35$ & $12.8$ & $18.9$ & $-5.3$, $-6.2$ & $-8.0$ & $-7.2$ & $-2.3$, $-1.5$ & $3.73$\\
+$1/8$ & $-19.7, -16.4$ & $-14.9$ & $6.3, 5.9$ & $5.6$ & $5.7$ & $-3.2, -1.1$ & $2.96$\\
+$1/6$ & $-11.4, -10.0$ & $-5.9$ & $3.2, 3.4$ & $2.8$ & $2.3$ & $-3.0, -1.2$ & $3.25$\\
+$1/4$ & $2.3, 5.3$ & $7.5$ & $-1.7, -2.1$ & $-2.5$ & $-2.9$ & $-2.2, -0.3$ & $3.11$\\
+$0.35$ & $12.8, 16.0$ & $18.9$ & $-5.3, -6.2$ & $-8.0$ & $-7.2$ & $-1.2, -0.2$ & $3.73$\\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
@@ -733,10 +728,13 @@ $20$, $30$, $40$, and $60$ in boxes of side $8R$, each averaged over four initia
 deformation is linear in $1/R$ to within $7\times10^{-5}$, and the larger box changes $B$ by at most
 $2.5\times10^{-4}$, so the intercept is not an artifact of the box. (The slow convergence in $1/R$, discussed
 below, is a separate effect.) Two checks locate it.
-First, the identity \eqref{eq:Bflux} holds on these drops: the combination $a_4+\nu m/\sigma$, computed
-from the measured flux, extrapolates to between $-2.6\times10^{-4}$ and $0.1\times10^{-4}$ linearly in $1/R$
-and between $-1.5\times10^{-4}$ and $0.1\times10^{-4}$ quadratically, zero within the extrapolation and the
-Stokes error of the vapor (up to $1.3\times10^{-4}$), as Eq.~\eqref{eq:a4flux} requires. Second, the flux itself is predicted without a
+First, the identity \eqref{eq:Bflux} holds on these drops once the expansion in $1/R$ is carried to second order.
+With the flux of the outer Stokes fit and the asymptotic tension, the combination $a_4+\nu m/\sigma$ extrapolates
+quadratically in $1/R$ to between $-1.2\times10^{-4}$ and $-0.2\times10^{-4}$, within the Stokes error of the vapor
+($-0.1$ to $-1.3\times10^{-4}$, Sec.~\ref{sec:outerflow}) and of the same sign, as Eq.~\eqref{eq:a4flux} requires.
+Extrapolated linearly it lies between $-3.2\times10^{-4}$ and $-1.2\times10^{-4}$, outside that error for three of the
+four values of $\Lambda$; the linear and quadratic fits of $a_4$ differ by $1.4$--$3.3\times10^{-4}$, the slow
+convergence discussed below. Second, the flux itself is predicted without a
 systematic deficit. Measured directly as the mass flux through a circle three lattice units inside the
 interface, whose mean vanishes to $4\times10^{-5}$ as mass conservation requires, and extrapolated pointwise
 in $1/R$, the size-independent flux follows the predicted angular profile $J(\theta)$, and its fourfold
@@ -745,7 +743,12 @@ $\Lambda=0.211$, against $0.203$ predicted. The outer Stokes fit, which is the f
 amplitudes $0.2$--$1.1\times10^{-4}$ above the prediction and vanishes at $0.218$--$0.221$; the zero of $B$
 lies at $0.221$--$0.236$. The flux construction is therefore accurate to about $10^{-4}$ in $m_4$, and
 this, together with the difference between linear and quadratic extrapolation of $a_4$ (up to
-$3\times10^{-4}$), is the uncertainty of the intercept. Locally, the largest
+$3.3\times10^{-4}$), is the uncertainty of the intercept. On these drops $B=0.97\,B_{\rm flux}-5.4\times10^{-4}$: the
+offset $B-B_{\rm flux}$, $-4.8$ to $-6.1\times10^{-4}$, is the residual $\delta$ of the identity plus the excess of the
+Stokes-fit flux over the prediction, converted by $\nu/\sigma$, and about $3.5\times10^{-4}$ of it is the slow
+convergence in $1/R$ estimated in Sec.~\ref{sec:feedback}. In the small-drop maps the offset grows as the interface
+narrows, from $-0.05\times10^{-3}$ ($G=-5.0$) to $-1.6\times10^{-3}$ ($G=-5.8$); only for $G=-5.5$, the one model with
+large drops, has it been separated from the $1/R$ contamination. Locally, the largest
 departures from the predicted profile, up to $4\times10^{-4}$ within a few degrees of the axis, change
 sign with $\Lambda$. They come from the lattice offset of each drop near the axes, which an average over four
 initial radii does not fully remove (Sec.~\ref{sec:symmetry}).
@@ -888,7 +891,7 @@ $m_1=q[K(p_{v1}+Rp_{4,v}\cos4\theta-\pi)]_4/c_l^2$, the relation gives $-0.009$ 
 differ by the mismatch between the fourfold normal-stress jumps of the inner problem and of the drops: at
 $\Lambda=1/4$, $c_l^2\Gamma_4-\pi_4=0.0060$ against $R(p_{4,l}-p_{4,v})=0.0069$.
 
-\subsection{Convergence in $1/R$}
+\subsection{Convergence in $1/R$}\label{sec:feedback}
 The feedback has a second consequence. Beyond first order, $U=m_l/\rho_l$ also carries the $1/R$ part of the flux.
 The fourfold flux then solves
 \begin{equation}
@@ -1027,44 +1030,17 @@ unequal numbers. The incomplete average leaves up to $0.7\times10^{-4}$ in the m
 ($0.8\times10^{-4}$ for bubbles), which we subtract with Eq.~\eqref{eq:offset}.
 
 \subsection{The remaining residual}\label{sec:residual}
-We compared each side's $1/R$ flux with the inner prediction at every radius, holding the order-one flux at the
-closure value and using the measured liquid pressure. After the offset correction the liquid side of the drops
-differs from the prediction by $-0.004$, $-0.004$, $-0.0025$, and $+0.0013$, against predicted values of
-$0.007$--$0.026$; the difference is constant in $R$ to $2\times10^{-4}$ for $\Lambda\ge1/4$ and drifts by
-$0.0015$--$0.002$ for $\Lambda\le1/6$. The vapor side, where the measured flux is conserved only to
-$(1$--$2.5)\times10^{-4}$, drifts with $R$. The bubbles carry a large term of order $R^{-2}$, $0.25$--$0.59$ in units of
-$R^{-2}$, growing with $\Lambda$; it does not depend on the fit window of the exterior flow or on the few bubbles still
-moving.
-
-These residuals trace back to the liquid tangential velocity $V$. The first-order prediction is linear in $V$ and
-steep: $\partial(Rm)/\partial V=-8.4$ to $-9.8$ for drops and $+8.6$ to $+9.7$ for bubbles ($\Lambda=1/4$), so $10^{-4}$
-in $V$ moves it by $0.001$. The tangential flow $V\sin4\theta$ along the curved interface has a normal strain
-$-4\kappa V\cos4\theta$, hence a liquid viscous normal stress, which barely moves the zero-flux vapor pressure
-(App.~\ref{app:inner}). The liquid density at zero flux absorbs it,
-$\partial\Gamma/\partial V=-8\rho_l\nu\cos4\theta/c_l^2=-18.7\cos4\theta$, and
-$\partial(Rm)/\partial V=q[K\,8\rho_l\nu\cos4\theta]_4/c_l^2=-9.9$. With the order-one $V_0$ of flat interfaces in
-place of the drops' linear extrapolation, which is $14\%$ larger, the drop residual at $\Lambda=1/4$ vanishes at every
-radius ($|{\rm resid}|\le10^{-4}$), and the others move by $+0.002$ to $+0.0025$, to between $-0.0024$ ($\Lambda=1/8$)
-and $+0.0037$ ($0.35$). For bubbles the same Marangoni construction, with the liquid outside, gives $V_0=-0.0015$,
-$-0.0021$, $-0.0029$, and $-0.0036$, within $4\%$ of the bubbles' quadratic extrapolation. Their liquid velocity
-converges slowly, from $-0.0018$ at $R=18$ to $-0.0026$ at $R=59$ ($\Lambda=1/4$), and evaluating the family with the
-bubble's velocity at each radius removes the $R^{-2}$ term of the vapor side ($|{\rm resid}|\le6\times10^{-4}$) and half
-of that of the liquid side. The $1/R$ part of the tangential flow therefore enters the flux at order $R^{-2}$ with a
-large coefficient. Without an account of it, the $1/R$ flux is tested to about $0.003$ in $Rm$, and the parity of the
-first-order error cannot be measured on bubbles of radius up to $60$. That parity is fixed by symmetry: the
-first-order inner problem is linear in $\kappa$ and invariant under inversion, so an error of the first-order theory
-changes sign between a drop and a bubble, along the liquid-to-vapor normal.
-
-The inner problem at second order in $\kappa$ carries that flow. We computed it at $\Lambda=1/4$ for drops and bubbles
-(Appendix~\ref{app:inner}). Two of its results are firm. The $1/R$ flow enters the flux one order later as the
-order-one flow does at first order, with the same sensitivity ($-9.5$ and $-8.9$ per unit $1/R$ liquid velocity on
-the two sides, against $-9.8$ and $-8.6$). And mass conservation across the layer, which is exact at every order,
-fixes how the $R^{-2}$ flux splits between the two sides, including the contribution of the orientations near the
-axes, where the flat-state expansion fails. The predicted side coefficients agree with the drops and bubbles within
-the $0.1$--$0.15$ to which the data fix each side, and with them subtracted the $1/R$ flux at $\Lambda=1/4$ is confirmed
-to $0.001$ in $Rm$ on each side. The common $R^{-2}$ coefficient is weaker: the layer gives $-0.23$ for drops and $+0.12$
-for bubbles, consistent with the measured $-0.18$ to $-0.25$ and $+0.06$ to $+0.20$, but no conservation law fixes the
-near-axis contribution to the common part, and the cutoff alone spreads the drops' value from $-0.26$ to $-0.13$.
+Beyond the $1/R$ flux the residuals are of order $R^{-2}$ and do not affect $B$; Appendix~\ref{app:inner} gives the
+details. Compared side by side with drops and bubbles at every radius, the first-order flux is tested to about
+$0.003$ in $Rm$. What limits the test is the $1/R$ part of the liquid tangential velocity: the first-order prediction
+is steep in that velocity, $\partial(Rm)/\partial V\simeq-9.9$, so its $1/R$ part enters the flux at order $R^{-2}$ with
+a large coefficient. The inner problem at second order, computed at $\Lambda=1/4$, carries that flow and establishes
+three facts. Mass conservation across the layer, exact at every order, fixes how the $R^{-2}$ flux splits between the
+two sides, including the orientations near the axes; with the predicted side coefficients subtracted, the $1/R$ flux
+is confirmed to $0.001$ in $Rm$ on each side. The common $R^{-2}$ part is not fixed: near the axes the flat-state
+expansion fails and no conservation law applies, and the cutoff alone moves the drops' coefficient from $-0.26$ to
+$-0.13$ (measured: $-0.18$ to $-0.25$). And the second-order pressure jump is about $40\%$ larger than the measured
+$1/R$ term of the Laplace law.
 
 %======================================================================
 \section{Discussion}\label{sec:discussion}
@@ -1088,7 +1064,9 @@ isotropic stencils; the first deforms the drop, by $B=-\nu m_4/\sigma$, and the 
 the two sides. Values of $\Lambda$ chosen for other reasons, such as $3/16$ and $1/4$ for the wall position of
 the bounce-back rule or for stability~\cite{Ginzburg2008}, coincide with $\Lambda^\ast$ only by accident of the
 model: for $G=-5.5$ in two dimensions $\Lambda^\ast$ is close to $1/4$, but across the models it runs from $0.14$
-to $0.43$, and for spheres it is about $0.30$.
+to $0.43$, and for spheres it is about $0.30$. Proposition~\ref{prop:flat} and the values of $\Lambda^\ast$ are
+properties of the Guo source term; another forcing scheme needs the steady-state condition derived again, whereas the
+stencil comparison concerns only the force $\F(\rho)$ and carries over.
 
 \emph{Relation to gradient expansions and to the tension of flat interfaces.} The gradient expansion
 (Sec.~\ref{sec:gradexp}) explains why a third-order analysis~\cite{HuangWu2016} finds no
@@ -1132,29 +1110,33 @@ On a drop these incompatible steady states drive a steady evaporation--condensat
 In two dimensions the balance across the interface layer, exact in its width and matched to a Stokes outer flow,
 gives $B=-\nu m_4/\sigma$: the tension anisotropy and the slip cancel, and only the size-independent fourfold mass
 flux $m_4$ remains. That flux follows, with no adjustable parameter, from a kinetic relation of flat interfaces and a
-common bulk state. On large drops the measured flux agrees with it to about $10^{-4}$, which places the zero of $B$
-within $0.02$, and across five two-dimensional models the predicted $B$ reproduces the dependence on $\Lambda$ up to a
-scale factor of $0.86$--$0.97$ and a model-dependent offset. In three dimensions the tension anisotropy no longer
-cancels; flat interfaces give it too, and the predicted anisotropy of spheres accounts for $97\%$ of the measured one,
-in a less precise test.
+common bulk state. On large drops the measured flux agrees with it to about $10^{-4}$, which places the zero of $B$ within $0.02$; the
+anisotropy itself follows $B=0.97\,B_{\rm flux}-5.4\times10^{-4}$, an offset of which about $3.5\times10^{-4}$ is the slow
+convergence in $1/R$. On the smaller drops of five two-dimensional models the prediction reproduces the dependence
+on $\Lambda$ with slopes of $0.86$--$0.97$ and an offset that grows as the interface narrows. In three dimensions the
+tension anisotropy no longer cancels; flat interfaces give it too, and spheres of radius $13$ and $20$ follow
+$c_4=0.97\,c_{4,\rm pred}-1.3\times10^{-4}$, with the zero at $0.30$ against a predicted $0.26$, a less precise test.
 
 The displacement of about $0.03$ fitted on drops of radius up to $60$ is an effective coefficient. Its asymptotic value
 is the sum of a flux part, which the curved interface layer gives together with the pressure of the slow liquid
 flow, and a part from the orientation dependence of the position of the surface of tension, which flat interfaces
 give and the interaction stencil sets. The two nearly cancel, which is why the displacement hardly depends on the
-relaxation; the asymptotic displacement is predicted to be $-0.015$ to $-0.005$, with an uncertainty of
-$0.01$--$0.02$. Because the flux acts back on itself through the liquid pressure, with a coefficient of about $5.5$
+relaxation; the asymptotic displacement is predicted to be $-0.015$ to $-0.005$, with an uncertainty of $0.01$--$0.02$ that
+leaves its sign open. Because the flux acts back on itself through the liquid pressure, with a coefficient of about $5.5$
 lattice units, the expansion in $1/R$ converges slowly, which is what makes the fitted value effective.
 
-Lattice inversion maps a drop onto a bubble, which reverses the size-independent anisotropy and the
-surface-of-tension term, as bubbles confirm. The position of a drop relative to the lattice rows adds a correction
+Lattice inversion maps a drop onto a bubble and reverses the size-independent anisotropy and the
+surface-of-tension term. Bubbles reverse the sign of $B$ at every $\Lambda$; their magnitudes are $61$--$92\%$ of the
+drops', and the sums $B^{\rm b}+B^{\rm d}$ are of the size of the $1/R$ bias of a fitted $B$. The position of a drop relative to the lattice rows adds a correction
 of order $R^{-1/2}$, which follows without a free parameter from the band of static axis-normal interfaces and
 vanishes on average over offsets. At order $R^{-2}$, the second-order interface layer accounts for how the flux splits
 between the two sides, but not yet for the common part near the axes.
 
-In practice, the zero of the size-independent anisotropy, between $0.14$ and $0.43$ across the models, can be
-estimated before any drop is simulated, from the entry of the diagonal steady state into the band of axis-normal
-states, and a TRT scheme can be run at that $\Lambda$ at any viscosity.
+In practice, no single relaxation time makes drops of every radius round. A higher-order force stencil controls the
+displacement fitted at the radii usually simulated, and the collision controls the size-independent anisotropy. Its
+zero, between $0.14$ and $0.43$ across the models, can be estimated before any drop is simulated, from the entry of
+the diagonal steady state into the band of axis-normal states, and a TRT scheme can be run at that $\Lambda$ at any
+viscosity.
 
 \begin{acknowledgments}
 The author used Claude (Anthropic), an AI assistant, in the derivations, the code, and the
@@ -1266,8 +1248,8 @@ operator, which the flat-interface steady states capture exactly.
 %======================================================================
 \section{One-dimensional solver}\label{app:solver}
 
-For a flat interface with rational normal $\bm\nu$, the unknowns are $\rho_n$ and $\J_n$ on the lines
-$n=\e\cdot\bm\nu$ of a periodic slab. The conditions~\eqref{eq:steady} are evaluated exactly in
+For a flat interface with rational normal $\mathbf n$, the unknowns are $\rho_n$ and $\J_n$ on the lines
+$n=\mathbf x\cdot\mathbf n$ of a periodic slab. The conditions~\eqref{eq:steady} are evaluated exactly in
 Fourier space along $n$; their $k=0$ components vanish identically and are replaced by the total mass
 and zero mean momentum. The system is solved by Newton's method from a $\tanh$ profile. The band of
 steady states is traced by changing the mass, which moves the interface relative to the lattice
@@ -1282,7 +1264,9 @@ viscosity $\mu=\rho\nu$. For mode $4$ the stream function is $\psi=f(r)\sin4\the
 $f=Ar^4+Br^6$ in the liquid and $f=Cr^{-4}+Dr^{-2}$ in the vapor, so that
 $u_r=(4f/r)\cos4\theta$ and $u_\theta=-f'\sin4\theta$. The four constants follow from the normal mass
 fluxes and tangential velocities at $r=R$; the stresses $\Sigma_{rr}=-p+2\mu\partial_ru_r$ and $\Sigma_{r\theta}=\mu[r\partial_r(u_\theta/r)+r^{-1}\partial_\theta u_r]$,
-with the pressure from $\nabla p=\mu\nabla^2\mathbf u$, then give the jumps~\eqref{eq:jumps}. With no slip and equal fluxes they reduce to $a_4=-\nu m/\sigma$.
+with the pressure from $\nabla p=\mu\nabla^2\mathbf u$, then give the jumps~\eqref{eq:jumps}. In the combination $4R\mathcal N_4-R\mathcal S_4$ the tangential velocities, and
+with them the slip, drop out; with equal fluxes $m_l=m_v=m$ Proposition~\ref{prop:shape} reads
+$a_4=-\nu m/\sigma-Z_4/(\sigma R)$.
 
 \emph{Liquid pressure and a liquid-only form.} Solving the liquid constants for $u_r=U\cos4\theta$ and
 $u_\theta=V\sin4\theta$ at $r=R$ gives the pressure $p_l=P\,r^4\cos4\theta$ with $RPR^4=-10\mu_l(U+V)$,
@@ -1345,8 +1329,10 @@ first has divergence $\F$ and the second $-\F$, so their sum is a symmetric stre
 structure is the same for every spherical harmonic of degree four, hence for the cubic harmonic, so we write
 it for $P_4(\cos\vartheta)$. The Stokes stream function is $\psi=f(r)\sin^2\!\vartheta\,P_4'(\cos\vartheta)$, with
 $f=Ar^5+Br^7$ inside and $f=Cr^{-4}+Dr^{-2}$ outside. In terms of the normal mass fluxes $m_l$, $m_v$
-($P_4$ amplitudes) and the tangential velocities $t_l$, $t_v$ ($\mathrm dP_4/\mathrm d\vartheta$ amplitudes) at
-$r=R$, the jumps of the outer flow are
+($P_4$ amplitudes) and the tangential velocities $t_l$, $t_v$ ($\mathrm dP_4/\mathrm d\vartheta$ amplitudes) at $r=R$, the stresses, with the pressure from
+$\nabla p=\mu\nabla^2\mathbf u$, are $R\Sigma_{rr}=\nu(\frac{39}4m_l-15\rho_lt_l)$ and
+$R\Sigma_{r\vartheta}=\nu(-\frac34m_l+9\rho_lt_l)$ inside, and $R\Sigma_{rr}=\nu(-\frac{48}5m_v+12\rho_vt_v)$ and
+$R\Sigma_{r\vartheta}=\nu(\frac35m_v-9\rho_vt_v)$ outside, so the jumps of the outer flow are
 \begin{subequations}\label{eq:jumps3d}
 \begin{align}
 R[\Sigma_{rr}]&=\nu\big(-\tfrac{39}4m_l-\tfrac{48}5m_v+15\rho_lt_l+12\rho_vt_v\big),\\
@@ -1392,9 +1378,9 @@ less than $6\%$.
 %======================================================================
 \section{Kinetic relation of flat interfaces}\label{app:kinetic}
 
-A periodic slab holds two interfaces of normal $\bm\nu$, one evaporating and one condensing when a
+A periodic slab holds two interfaces of normal $\mathbf n$, one evaporating and one condensing when a
 mean normal flux $\hat J$ is imposed. A steady state requires different pressures at the two
-interfaces; it is supplied by the force $A\,[\phi_l(n)-\phi_v(n)]\,\hat{\bm\nu}$, with $\phi_l$ and
+interfaces; it is supplied by the force $A\,[\phi_l(n)-\phi_v(n)]\,\mathbf n$, with $\phi_l$ and
 $\phi_v$ normalized Gaussians of width three lattice units in the middle of the liquid and of the
 vapor, whose sum vanishes. The unknowns are $\rho_n$, $\J_n$, and $A$; the equations are those of
 Appendix~\ref{app:solver} with the $k=0$ momentum rows set to the imposed mean flux, plus one condition
@@ -1431,7 +1417,7 @@ plateau. The third force matters little at first order (the $\cos4\theta$ projec
 $5\times10^{-4}$), but at second order the $\theta$-derivative of the residual shear would act as a mass source
 linear in $\varphi$; with it the first-order liquid flux is linear in $\varphi$ to $10^{-11}$.
 
-\subsection{First order}
+\subsection{First order}\label{app:firstorder}
 
 \emph{Operators.} Write $\rho=\rho_0(\varphi;\theta)+\kappa\rho_1$ and $\J=\J_0+\kappa\J_1$. On the line through
 a point $(\varphi,\theta)$ along $\e$, the $j$th lattice point lies at
@@ -1465,6 +1451,38 @@ $\theta\to\pi/2-\theta$ instead. The response to the near-interface flow is not 
 $\tau$ supplied on one side only, by mass sources that reach the interface, shifts the zero-flux vapor pressure by
 $-0.15\tau$ from the liquid side and by $-0.84\tau$ from the vapor side. The order-one state must therefore carry
 the drop's own flows, which is why the family above carries $V_0$ and is shear-free.
+
+\subsection{Residuals of the first-order flux}\label{app:residuals}
+
+We compared each side's $1/R$ flux with the inner prediction at every radius, holding the order-one flux at the
+closure value and using the measured liquid pressure. After the offset correction the liquid side of the drops
+differs from the prediction by $-0.004$, $-0.004$, $-0.0025$, and $+0.0013$, against predicted values of
+$0.007$--$0.026$; the difference is constant in $R$ to $2\times10^{-4}$ for $\Lambda\ge1/4$ and drifts by
+$0.0015$--$0.002$ for $\Lambda\le1/6$. The vapor side, where the measured flux is conserved only to
+$(1$--$2.5)\times10^{-4}$, drifts with $R$. The bubbles carry a large term of order $R^{-2}$, $0.25$--$0.59$ in units of
+$R^{-2}$, growing with $\Lambda$; it does not depend on the fit window of the exterior flow or on the few bubbles still
+moving.
+
+These residuals trace back to the liquid tangential velocity $V$. The first-order prediction is linear in $V$ and
+steep: $\partial(Rm)/\partial V=-8.4$ to $-9.8$ for drops and $+8.6$ to $+9.7$ for bubbles ($\Lambda=1/4$), so $10^{-4}$
+in $V$ moves it by $0.001$. The tangential flow $V\sin4\theta$ along the curved interface has a normal strain
+$-4\kappa V\cos4\theta$, hence a liquid viscous normal stress, which barely moves the zero-flux vapor pressure
+(Appendix~\ref{app:firstorder}). The liquid density at zero flux absorbs it,
+$\partial\Gamma/\partial V=-8\rho_l\nu\cos4\theta/c_l^2=-18.7\cos4\theta$, and
+$\partial(Rm)/\partial V=q[K\,8\rho_l\nu\cos4\theta]_4/c_l^2=-9.9$. With the order-one $V_0$ of flat interfaces in
+place of the drops' linear extrapolation, which is $14\%$ larger, the drop residual at $\Lambda=1/4$ vanishes at every
+radius ($|{\rm resid}|\le10^{-4}$), and the others move by $+0.002$ to $+0.0025$, to between $-0.0024$ ($\Lambda=1/8$)
+and $+0.0037$ ($0.35$). For bubbles the same Marangoni construction, with the liquid outside, gives $V_0=-0.0015$,
+$-0.0021$, $-0.0029$, and $-0.0036$, within $4\%$ of the bubbles' quadratic extrapolation. Their liquid velocity
+converges slowly, from $-0.0018$ at $R=18$ to $-0.0026$ at $R=59$ ($\Lambda=1/4$), and evaluating the family with the
+bubble's velocity at each radius removes the $R^{-2}$ term of the vapor side ($|{\rm resid}|\le6\times10^{-4}$) and half
+of that of the liquid side. The $1/R$ part of the tangential flow therefore enters the flux at order $R^{-2}$ with a
+large coefficient. Without an account of it, the $1/R$ flux is tested to about $0.003$ in $Rm$, and the parity of the
+first-order error cannot be measured on bubbles of radius up to $60$. That parity is fixed by symmetry: the
+first-order inner problem is linear in $\kappa$ and invariant under inversion, so an error of the first-order theory
+changes sign between a drop and a bubble, along the liquid-to-vapor normal.
+
+The second order, below, carries the $1/R$ tangential flow.
 
 \subsection{Second order: set-up}
 
