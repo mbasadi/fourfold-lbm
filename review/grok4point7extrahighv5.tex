@@ -1,0 +1,303 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,bm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Lam}{\Lambda}
+\newcommand{\afore}{a_4}
+\newcommand{\mfour}{m_4}
+
+\title{Fifth-round review\\
+\textit{Fourfold deformation of drops in pseudopotential lattice Boltzmann models}}
+\author{Grok 4.7}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+Manuscript: \texttt{manuscript/main.tex}, as it stands after the fourth-round note.
+The Schur complement is now what makes the density column independent, the
+Ces\`aro comparison is written out, the axis density is the free variable, and
+the diagonal numerator is \(3\sigma F\).
+This note is a reading of that text.
+The steady-state theorem, the flat-interface argument, and the two-dimensional
+shape law hold, and the mode-4 stresses used in the shape law were recomputed
+from the stream function.
+One column of the large-drop table does not close with the tension used for
+the prediction, and the abstract and the conclusions state several comparisons
+more sharply than that table.
+
+\section{What holds}
+
+The steady-state proposition is the right object.
+For the two-relaxation-time collision with the Guo source, the fields are
+steady if and only if the two link sums in the proposition vanish, the rates
+enter only through \(\Lam\) once \(E_i\) is dropped, and both conditions hold
+to \(2\times10^{-15}\) on a converged drop.
+Proposition~2 is the structural result.
+On D2Q9 and D3Q19 a flat density with finite limits at both ends is at rest
+only for an axis normal, for an arbitrary force field.
+The tangent-addition step gives
+\(\sin(A_\alpha\pm A_\beta)\sin A_\alpha\sin A_\beta=0\), the diagonal reduction
+\(2T_1-T_2=2T_1^3/(1+T_1^2)\) is right, and \(\rho_n=n\) with
+\(\mathbf F=\mathbf N/3\) is an exact rest state with no finite limits.
+The fifth-order symbol is right as well.
+\(S_6\) is \(1/3\) on an axis and \(1/2\) on a diagonal, so the
+relaxation-dependent anisotropy of the rest condition vanishes at
+\(\Lam=1/10\), which is not the zero of \(B\).
+
+The shape law is in the same state.
+For the interior stream function \(Ar^4+Br^6\),
+\[
+R\Sigma_{rr}=\mu(8U+2V),\qquad
+R\Sigma_{r\theta}=\mu(2U+8V),
+\]
+and the pressure amplitude in \(p=Pr^4\cos4\theta\) satisfies
+\(R^5P=-10\mu(U+V)\).
+For the exterior stream function \(Cr^{-4}+Dr^{-2}\),
+\[
+R\Sigma_{rr}=\mu(-8U-2V),\qquad Rp=6\mu(U-V),
+\]
+which is the exterior-liquid pair used for bubbles.
+With the same kinematic viscosity in both phases, \(\mu=\rho\nu\), the jumps
+are the ones in the manuscript.
+Eliminating the tension anisotropy and the slip gives
+\begin{equation}
+\afore=-\frac{\nu(m_l+m_v)}{2\sigma}-\frac{Z_4}{\sigma R},
+\label{eq:a4}
+\end{equation}
+and \(B=-\nu\mfour/\sigma\) when \(m_l=m_v=\mfour\) at order one.
+With Herring's torque and no flow the same elimination returns
+\(\afore=T_4/\sigma\), the weak-anisotropy Wulff result for a radial graph.
+The integration across the layer was not rederived from the curvilinear
+divergences.
+Its Wulff reduction is the equilibrium answer, and the Stokes side matches
+this calculation, so the two-dimensional mechanism is on firm ground.
+
+The numerical design matches the claim.
+\(\Lam\) is varied at fixed \(\tau_+=1\), the stencil and \(G\) are varied
+separately, the zero is estimated from flat interfaces before the drop runs,
+and bubbles are the sign check.
+The practical conclusion is the one to lead with.
+No single relaxation time makes drops of every radius round, a higher-order
+stencil controls the displacement fitted at the radii usually simulated, and a
+TRT scheme can sit at the zero of \(B\) at any viscosity.
+
+\section{The identity column uses another tension}
+
+For the large drops, \(\tau_+=1\), so \(\nu=1/6\).
+The prediction is closed with the virial tension \(\sigma=0.0636\):
+\[
+B_{\rm flux}=-\frac{\nu\,\mfour^{\rm pred}}{0.0636},
+\]
+and \(\mfour^{\rm pred}=5.7\times10^{-4}\) at \(\Lam=1/8\) gives
+\(-14.9\times10^{-4}\), as in the large-drop table.
+The column \(\delta\) does not close with that tension.
+
+Take the linear Stokes flux, the first entry of each pair, and the linear
+\(B\) from \(\afore=B+A/R\).
+In units of \(10^{-4}\),
+\[
+B+\frac{\nu\,\mfour^{\rm Stokes}}{0.0636}
+=(-3.19,\,-3.01,\,-2.15,\,-1.09)
+\]
+at \(\Lam=1/8\), \(1/6\), \(1/4\), and \(0.35\).
+The table lists the linear \(\delta\) as
+\((-1.9,\,-2.3,\,-2.6,\,-2.3)\).
+The tension that reproduces those four entries is
+\[
+\sigma=(0.0590,\,0.0586,\,0.0578,\,0.0585).
+\]
+That is the small-drop Laplace value.
+The manuscript says the Laplace tension fitted on small drops lies \(7\%\)
+below the virial mean, and \(0.93\times0.0636=0.0591\).
+At \(\Lam=1/8\) the flux is large enough that moving \(\delta\) or \(\mfour\) by
+half the reported digit, \(0.05\times10^{-4}\), moves the implied tension by
+\(0.0003\).
+It does not move it to \(0.0636\).
+At \(\Lam=1/4\) the flux is small and the same half-digit moves the implied
+tension by about \(0.002\); that row does not pin \(\sigma\), and it is
+consistent with \(0.059\).
+
+The sentence attached to the table does not match the column.
+It says the combination extrapolates to between \(-2.6\times10^{-4}\) and
+\(0.1\times10^{-4}\) linearly, and between \(-1.5\times10^{-4}\) and
+\(0.1\times10^{-4}\) quadratically, zero within the vapor Stokes error of
+\(1.3\times10^{-4}\).
+The linear entries run from \(-2.6\times10^{-4}\) to \(-1.9\times10^{-4}\).
+The value \(+0.1\times10^{-4}\) is the quadratic entry at \(\Lam=1/8\).
+The linear column itself lies outside \(1.3\times10^{-4}\) of zero.
+With \(\sigma=0.0636\) the linear residuals are
+\((-3.2,\,-3.0,\,-2.2,\,-1.1)\times10^{-4}\), still the same sign, and the
+first three are outside that error.
+
+These residuals are the offset between \(B\) and \(B_{\rm flux}\), split in
+two.
+In the same units,
+\[
+B-B_{\rm flux}=(-4.8,\,-5.5,\,-5.2,\,-6.1).
+\]
+The linear Stokes flux sits above the prediction by
+\((0.6,\,0.9,\,1.2,\,1.9)\), and \(\nu/\sigma=1/(6\times0.0636)\) converts that
+excess into
+\((-1.6,\,-2.4,\,-3.1,\,-5.0)\).
+Added to the virial residuals, this is the offset, up to the \(0.1\) rounding
+of \(B_{\rm flux}\) against \(\nu\mfour^{\rm pred}/\sigma\).
+A fit of the four large-drop points is
+\[
+B=0.97\,B_{\rm flux}-5.4\times10^{-4}.
+\]
+The circle flux, three lattice units inside the interface, is a different
+measurement.
+It is the one that tracks \(\mfour^{\rm pred}\) at the level of \(10^{-4}\),
+and it is the flux in the closure test.
+The flux in the identity is the outer Stokes fit.
+The two sentences, that the identity holds and that the flux agrees to
+\(10^{-4}\), join those measurements and a tension \(7\%\) below the one used
+to predict \(B_{\rm flux}\).
+
+The quadratic column cannot be rebuilt from the single \(B\) in the table.
+The text says linear and quadratic extrapolation of \(\afore\) differ by up to
+\(3\times10^{-4}\).
+That shift has to be shown beside \(\delta\).
+Recompute both columns with \(\sigma=0.0636\), state the tension in the
+caption, and replace the range in the sentence with the range of the column
+it names.
+The comparison of \(R(\afore+\nu m/\sigma)\) at \(R=60\), which already uses
+the Laplace coefficient of that radius, can stay.
+
+\section{What the large drops support}
+
+The abstract's scale factors \(0.86\)--\(0.97\) are the slopes of the small-drop
+maps, \(R\approx13\)--\(40\) for \(G=-5.5\) and \(13\)--\(26\) otherwise.
+On the large drops the relation is the slope \(0.97\) and the intercept
+\(-5.4\times10^{-4}\) above.
+About \(3.5\times10^{-4}\) of the \(G=-5.5\) intercept is the slow convergence
+in \(1/R\) estimated in the text.
+For \(G=-5.8\) the small-drop intercept is \(-1.6\times10^{-3}\), the
+bootstrap interval on the zero is \(0.35\)--\(0.46\), and there is no series at
+\(R=60\).
+State the large-drop result as an offset of that size, and say that the
+offset grows as the interface narrows and has been separated from the \(1/R\)
+contamination only for \(G=-5.5\).
+
+The sphere sentence in the conclusions is the slope with the offset omitted.
+The fit on radii \(13\) and \(20\) is
+\(c_4=0.97\,c_{4,\rm pred}-1.3\times10^{-4}\), and the zero is \(0.30\) against
+a predicted \(0.26\).
+The abstract's wording, that the three-dimensional test is less precise, is
+the accurate one.
+
+Bubbles reverse the sign of \(B\) at every \(\Lam\), and the
+surface-of-tension term approaches the predicted value.
+The magnitudes stand in the ratios \(85\%\), \(74\%\), \(61\%\), and \(92\%\).
+At \(\Lam=1/4\) the two values are \(+2.3\times10^{-4}\) and
+\(-1.4\times10^{-4}\), against a flux prediction of \(7.5\times10^{-4}\).
+The sums \(B^{\rm b}+B^{\rm d}\) are
+\((-2.9,\,-3.0,\,+0.9,\,+1.0)\times10^{-4}\), the size of the \(1/R\) bias
+already estimated for a fitted \(B\).
+The sign reversal is the result the conclusion can state.
+
+The asymptotic displacement should leave the abstract.
+Across \(\Lam\) the central estimates run from \(-0.015\) to \(-0.005\), and
+the uncertainty quoted in the body is \(0.01\)--\(0.02\), from the liquid- and
+vapor-pressure forms of the kinetic relation, the gap between
+\(A_{\rm fit}^{\rm pred}\) and \(A_{\rm fit}\), and the iso-density offset
+\(0.004\).
+That band includes both signs.
+What belongs in the abstract is that the coefficient fitted on \(R\le60\) is
+effective: the flux feeds back through the fourfold liquid pressure with
+\(\alpha\simeq5.5\), so a linear fit over a factor of three in radius does
+not return the asymptotic displacement.
+The cancellation of the flux part against the surface-of-tension part is the
+robust statement.
+The third digit of \(A_\infty\) is not.
+
+The band criterion needs one sentence on which edge is meant.
+For \(G=-5.5\) the \((1,1)\) vapor density lies inside the axis band from
+about \(\Lam=1/6\), where it meets the lower edge \(0.0556\), to \(0.245\),
+where it crosses the upper edge.
+The measured large-drop zero, \(0.22\)--\(0.24\), sits in that interval.
+The flux construction, which uses the offset-averaged plateau, gives
+\(0.203\).
+The upper edge locates the zero when the band is narrow, which is where the
+agreement is within \(0.01\) (\(G=-5.0\), and the sixth- and eighth-order
+stencils).
+When the band has width, that edge is a convention, and the zero of the flux
+is the definition.
+
+\section{What to shorten}
+
+The paper runs through the shape law, the flat-interface closure, and the
+feedback.
+From the \(1/R\) flux onward the text is a survey of residuals: discarded
+angles, a solve whose outcome depends on floating-point details, a near-axis
+cutoff that moves the common \(R^{-2}\) coefficient from \(-0.26\) to
+\(-0.13\), and a second-order pressure jump of \(-0.065\) against a measured
+Laplace term of \(-0.041\) to \(-0.047\).
+The discussion already says that none of this affects \(B\).
+Keep, in the main text, the feedback and the statement that \(A_\infty\) is
+unresolved in sign.
+Replace the residual subsection with the three facts that are stable.
+Mass conservation fixes the split of the \(R^{-2}\) flux between the two
+sides.
+The common part near the axes is not fixed.
+The second-order pressure jump remains about \(40\%\) larger than the
+measured \(1/R\) term.
+The second-order half of the inner appendix is the place for the rest.
+
+The abstract can carry four statements.
+The deformation splits into a stencil-dependent displacement and a
+size-independent anisotropy controlled by \(\Lam\).
+Only an axis-normal interface can be static.
+In two dimensions that anisotropy equals \(-\nu\mfour/\sigma\), with
+\(\mfour\) fixed by flat interfaces.
+The zero can be estimated from those interfaces before any drop is run.
+The effective character of the fitted displacement, the bubble sign reversal,
+and the three-dimensional test then take two further sentences.
+
+\section{Smaller points}
+
+The flat-interface normal is \(\bm\nu\) in that section and \(\mathbf n\) in
+the gradient expansion, while \(\nu\) is the viscosity from the model section
+on.
+Use \(\mathbf n\) for the normal throughout.
+
+In the proof of Proposition~2 the scalar recurrence is called \(q\).
+Everywhere else \(q=1/\omega_--1/2\).
+The shift in that proof is called \(E\), which is also the quadratic
+equilibrium.
+Give the polynomial another letter.
+
+Equation~\eqref{eq:a4} defines the flux through \((m_l+m_v)/2\), and \(B\) is
+\(-\nu\mfour/\sigma\) for that average.
+The abstract's fourfold mass flux is this \(\mfour\).
+Say so where \(\mfour\) is introduced.
+The appendix sentence that no slip and equal fluxes reduce to
+\(\afore=-\nu m/\sigma\) is the same identity.
+Equal order-one fluxes are the assumption; the slip drops out of the
+combination \(4\mathcal N_4-\mathcal S_4\).
+
+The three-dimensional Stokes fractions \(39/4\), \(48/5\), \(15\), and \(12\)
+were not recomputed here.
+The Wulff reduction \(c=T_4/\sigma\) checks the layer side only: with
+\(Q_4=-T_4\) and no flow, the coefficients \(20\) and \(1100\) are what make
+\(1080\) appear, whether or not the outer jumps are right.
+A pure mode-4 field, with the stresses read off, would put those fractions on
+the same footing as the two-dimensional ones.
+
+Proposition~2 and the value of \(\Lam^\ast\) are properties of the Guo source.
+The force law enters the steady conditions only through \(\mathbf F(\rho)\),
+so the stencil comparison is on a different footing.
+Say once, next to the spurious-current paragraph, that another forcing scheme
+needs the steady-state condition again.
+
+The acceptance cut is \(2\times10^{-3}\) in \(\afore R\), about \(10^{-4}\) in
+\(\afore\) at \(R=20\), which is the size of the residuals in the mechanism
+section.
+Twenty-five of the \(588\) two-dimensional runs were dropped.
+One sentence on whether those runs sit at particular \(\Lam\) or radii would
+close it.
+\end{document}
