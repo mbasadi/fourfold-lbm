@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Lam}{\Lambda}
+
+\title{Sixth-round review\\
+\textit{Fourfold deformation of drops in pseudopotential lattice Boltzmann models}}
+\author{Grok 4.7}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+Manuscript: \texttt{manuscript/main.tex}, after the revision that answers the
+fifth-round note.
+The identity column is now at the asymptotic tension.
+With \(\sigma=0.0636\) and \(\nu=1/6\), \(\delta=B+\nu m/\sigma\) for both fit
+orders, the quadratic values are
+\((-1.10,\,-1.19,\,-0.33,\,-0.22)\times10^{-4}\), and the sentence's range
+\(-1.2\) to \(-0.2\times10^{-4}\) is that column.
+The degree-4 stresses on each side of a sphere were recomputed from
+\(\psi=f(r)\sin^2\vartheta\,P_4'(\cos\vartheta)\).
+They are the per-phase formulae now in the appendix, and the jumps and the
+Wulff reduction are unchanged.
+The band, the bubbles, the sphere fit, and the Guo caveat are stated as in
+the fifth-round note.
+
+\section{The conclusions quote the linear intercept}
+
+The identity that lies inside the vapor correction is the quadratic
+extrapolation.
+Its intercepts, from the stored fits, are
+\[
+B=(0.984)\,B_{\rm flux}-2.7\times10^{-4},
+\]
+and \(B-B_{\rm flux}\) is \((-1.5,\,-4.1,\,-2.3,\,-3.0)\times10^{-4}\).
+Of that remainder, \(\delta\) is only \(-0.2\) to \(-1.2\times10^{-4}\).
+The rest is the quadratic Stokes flux sitting above the prediction, by
+\(0.16\) to \(1.12\times10^{-4}\), converted by \(\nu/\sigma\).
+
+The conclusions, and the caption of the closure figure, quote the linear
+relation \(B=0.97\,B_{\rm flux}-5.4\times10^{-4}\).
+That is the fit whose \(\delta\) is \(-3.2\) to \(-1.2\times10^{-4}\), outside
+the vapor correction at three of the four values of \(\Lam\).
+The \(3.5\)--\(3.9\times10^{-4}\) called the slow-convergence piece is a
+different number: it is how far a linear fit of the \emph{predicted}
+\(a_4(R)\) misses the closure value of \(B\).
+The measured gap between the two intercepts is
+\[
+B_{\rm lin}-B_{\rm quad}=(-3.3,\,-1.4,\,-2.9,\,-3.2)\times10^{-4}.
+\]
+At \(\Lam=1/6\) that gap is \(1.4\times10^{-4}\) and the linear offset is
+\(5.6\times10^{-4}\).
+Subtracting \(3.5\times10^{-4}\) there leaves \(-2.1\times10^{-4}\), while the
+quadratic offset is \(-4.1\times10^{-4}\).
+The two estimates are not interchangeable.
+
+Quote the quadratic intercepts where the identity is said to hold, and keep
+the linear relation as the effective coefficient on \(R=20\)--\(60\).
+The same split belongs in the figure caption, which still says that the large
+drops lie about \(5\times10^{-4}\) below \(B_{\rm flux}\).
+\end{document}
