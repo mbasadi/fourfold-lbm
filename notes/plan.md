@@ -1332,3 +1332,10 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
 - Notation: flat normal is \mathbf n (was \bm\nu); proof uses chi and \mathcal E; m4 = (m_l + m_v)/2.
 - 3D per-side stresses added (39/4, 15; -3/4, 9 inside; -48/5, 12; 3/5, -9 outside) from theory/stokes_mode3d.py.
 - Guo-source sentence by the spurious-current paragraph; excluded runs: 7 at Lambda = 1; R 40:10, 26:7, 20:6, 13:2.
+
+## Part 50 (2026-12-06): sixth-round review (review/grok4point7extrahighv6.tex)
+- Large-drop relation now quoted with the quadratic extrapolation where the identity holds: B = 0.98 B_flux - 2.7e-4
+  (B - B_flux = -1.5, -4.1, -2.3, -3.0e-4 = delta + quadratic Stokes-flux excess 0.16..1.12e-4 x nu/sigma). Linear
+  0.97 B_flux - 5.4e-4 kept as the effective coefficient on R = 20-60. Removed "3.5e-4 of it is slow convergence"
+  (that number is the linear fit of the *predicted* a4(R)); the measured lin - quad gap is 1.4-3.3e-4.
+  Same split in the conclusions and the closure-figure caption.
