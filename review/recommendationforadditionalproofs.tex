@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Lam}{\Lambda}
+\newcommand{\mfour}{m_4}
+\newcommand{\afore}{a_4}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\bnu}{\boldsymbol{\nu}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bF}{\mathbf{F}}
+\newcommand{\bx}{\mathbf{x}}
+
+\title{Recommendations for additional proofs\\
+\textit{Fourfold deformation of drops in pseudopotential lattice Boltzmann models}}
+\author{Grok 4.7}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+Manuscript: \texttt{manuscript/main.tex}.
+Companion note: \texttt{review/grok4point7extrahigh.tex}.
+
+Four arguments in the manuscript are theorems that are only sketched. Writing them out
+would fix claims the abstract already makes. The flat-interface kinetic closure, the curved
+inner problem, and the second-order scan are solutions of linear systems; an extra formal
+proof there would restate the discretization. Those parts need the error bars they already
+lack, namely the quadrature over the fourteen orientations and the near-axis cutoff.
+
+\section{Rest states of flat interfaces}
+
+Proposition~2 proves that an axis-normal interface can be at rest, with a recurrence that
+does not involve~$\Lam$, and that a diagonal interface cannot be at rest, for any~$\Lam$
+and any force law. The abstract and the introduction state the second fact for every normal
+that is not a lattice axis. The $(2,1)$ and $(1,1,1)$ cases are outputs of the
+one-dimensional solver.
+
+On D2Q9 and D3Q19 the missing statement is a linear-algebra fact about link classes.
+
+\begin{quote}
+\emph{Proposed theorem.}
+Let the fields of a flat interface depend only on \(n=\bx\cdot\bnu\), and write
+\(\sigma=\be_i\cdot\bnu\) for the normal shift of each link. In a rest state the unknowns
+are one value \(r_\sigma\) for each link class. If every link with \(\sigma\neq 0\) lies in
+a single class \(|\sigma|=1\), the momentum and mass conditions reduce to the axis-normal
+recurrence
+\[
+\rho_{n+1}-\rho_n=\tfrac32\bigl(F_n+F_{n+1}\bigr).
+\]
+If two or more distinct positive values of \(|\sigma|\) occur, the rest conditions are a
+homogeneous system in the corresponding \(r_\sigma\). Whenever the symbol of that system
+is invertible at every nonzero wave number, \(r_\sigma=0\) in each class, and the
+reconstructions of the normal force from \(\rho\) disagree unless \(\rho\) is uniform.
+\end{quote}
+
+The axis normal is the first case: every nonzero D2Q9 or D3Q19 link has \(|\sigma|=1\).
+The diagonal is the second. Its classes are \(|\sigma|=1\) and \(|\sigma|=2\), the system is
+\(4r_1^0+r_2^0=0\) and \(8T_1 r_1^0+T_2 r_2^0=0\), and
+\[
+2T_1-T_2=\frac{2T_1^3}{1+T_1^2}\neq 0
+\]
+at every nonzero wave number, with \(T_\sigma=\tanh(\sigma\partial_n/2)\). The same
+determinant, written for a general integer normal and for the \((1,1,1)\) class of D3Q19,
+is the proof the introduction cites.
+
+The weights behind \(4r_1^0+r_2^0=0\) and \(8T_1 r_1^0+T_2 r_2^0=0\) should appear in the
+appendix. They are not recoverable from the present proof of Proposition~2(b).
+
+The calculation is also the place a special normal could still be static. If the symbol
+drops rank at an isolated wave number, the theorem needs an exception, and only the general
+determinant will show it. The one-dimensional solver cannot replace that check: a failed
+Newton iteration is not a non-existence proof.
+
+\section{The shape law}
+
+The identity
+\begin{equation}
+\afore=-\frac{\nu(m_l+m_v)}{2\sigma}-\frac{Z_4}{\sigma R}
+\label{eq:a4}
+\end{equation}
+is the result of the paper. The outer-flow appendix says the elimination was checked
+symbolically and supplied with the data. The algebra is short enough to be a proposition,
+and the hypotheses should be part of the statement. Those hypotheses are a symmetric
+stress, a mode-4 Stokes field in each bulk, and a displacement small enough to linearize.
+They are what the abstract currently calls exact.
+
+Set \(M=m_l+m_v\) and \(S=\rho_l t_l+\rho_v t_v\). The mode-4 Stokes jumps of normal and
+shear stress are
+\begin{align}
+RJ&=-2\nu(4M+S),&
+RK&=-2\nu(M+4S),
+\end{align}
+and the combination that removes the tangential velocities is
+\begin{equation}
+4\,RJ-RK=-30\nu M.
+\label{eq:stokescomb}
+\end{equation}
+For a symmetric stress the integrated layer balances are
+\(R[\Sigma_{rr}]=\tilde T-\partial_\theta\tilde Q\) and
+\(R[\Sigma_{r\theta}]=-\partial_\theta\tilde T-\tilde Q\), with
+\(\tilde Q=\partial_\theta\tilde M/R\). On the fourfold amplitudes, an interface displaced
+from the circle by \(\afore R\cos 4\theta\), with tension anisotropy \(T_4\cos 4\theta\) and
+surface-of-tension moment \(Z_4\cos 4\theta\), gives
+\begin{align}
+RJ&=T_4+15\sigma\afore+16 Z_4/R,\\
+RK&=4T_4+4 Z_4/R.
+\end{align}
+The same combination as in~\eqref{eq:stokescomb} cancels \(T_4\):
+\begin{equation}
+4\,RJ-RK=60\bigl(\sigma\afore+Z_4/R\bigr).
+\label{eq:layercomb}
+\end{equation}
+Equating~\eqref{eq:stokescomb} and~\eqref{eq:layercomb} is~\eqref{eq:a4}.
+
+Two corollaries belong on the same page. If \(m_l=m_v=\mfour\), then
+\(B=-\nu\mfour/\sigma\). If there is no flow and the stress carries Herring's torque
+\(Q=-\sigma'\), the same elimination returns the Wulff result \(\afore=T_4/\sigma\).
+For \(\sigma=T_4\cos 4\theta\) one has \(Q_4=4T_4\), and the factor \(Q_4/(4\sigma)\) is
+\(T_4/\sigma\).
+
+In three dimensions the slip and the tension anisotropy remain in the shape law. The
+abstract should say that the cancellation is two-dimensional. The sphere formula is a
+separate derivation, taken up below.
+
+\subsection{Link-spread stress}
+
+The step \(\tilde Q=\partial_\theta\tilde M/R\) uses symmetry of the stress. The manuscript's
+reason is one paragraph: every post-collision population and every Shan--Chen bond carries
+momentum along its link, and spreading those contributions uniformly along the links
+produces a symmetric stress whose divergence vanishes in a steady state. That construction
+should be a lemma, placed before the shape proposition.
+
+\begin{quote}
+\emph{Proposed lemma.}
+In a steady state, define the link-spread stress by distributing
+\(\be_i f_i^\ast(\bx)\) uniformly along the segment from \(\bx\) to \(\bx+\be_i\), and
+\(\tfrac12 G W_k\psi(\bx)\psi(\bx+\be_k)\,\be_k\be_k\) uniformly along the bond. The resulting
+tensor is symmetric. Its divergence equals the force imbalance of the streaming step and
+therefore vanishes when the steady momentum condition holds. The excess moments of
+\(P_{nn}-P_{tt}\) across a flat interface equal the lattice virial used for \(\sigma\) and
+for the surface of tension.
+\end{quote}
+
+The last clause is now a numerical agreement of \(0.1\%\) between the link-spread moments
+and the lattice values. If the identification fails for a curved interface, the
+cancellation of \(T_4\) is a property of the continuum extrapolation rather than of the
+lattice scheme. The lemma is what decides which of those readings is true.
+
+\section{Offset correction}
+
+The \(R^{-1/2}\) law is the cleanest parameter-free test in the manuscript, and its
+prefactor is asserted. A drop centred so that the interface crosses the row \(y=0\) at
+offset \(s_0\) crosses the row \(y\) near the \(+x\) axis at
+\[
+s(y)=s_0-\frac{y^2}{2R}.
+\]
+The row responds, at long wavelength along the interface, as the static axis-normal state
+at that offset. The added normal flux on the row is \(-K_{\rm ax} g\bigl(s(y)\bigr)\), where
+\(g(s)=\rho^\ast(s)-\langle\rho^\ast\rangle\) is the offset dependence of the static liquid
+density. The manuscript then quotes a Fresnel sum for the fourfold amplitude.
+
+The sum should be a lemma. With \(g(s)=\sum_{m\ge 1} g_m e^{2\pi i m s}\),
+\begin{equation}
+\sum_{y\in\mathbb{Z}}
+\exp\Bigl(2\pi i m\bigl(s_0-y^2/(2R)\bigr)\Bigr)
+=\mathrm{e}^{2\pi i m s_0}
+\sum_{y\in\mathbb{Z}}
+\exp\bigl(-i\pi m y^2/R\bigr).
+\label{eq:gauss}
+\end{equation}
+The inner sum is a quadratic Gauss sum. Poisson summation gives the leading term
+\[
+\sum_{y\in\mathbb{Z}}\exp\bigl(-i\pi m y^2/R\bigr)
+\sim\sqrt{\frac{R}{m}}\,\mathrm{e}^{-i\pi/4},
+\]
+with an error controlled by the next images of the dual lattice. The fourfold amplitude is
+the angular projection of four such end-cap contributions. Because \(\mathrm{d}\theta=\mathrm{d}y/R\),
+the factor \(\sqrt{R}\) becomes \(R^{-1/2}\). Carrying the projection through to the
+coefficient \(8q K_{\rm ax}/\pi\) is the proof of
+\begin{equation}
+\delta m=-\frac{8q K_{\rm ax}}{\pi\sqrt{R}}
+\sum_{m\ge 1}
+\frac{\operatorname{Re}\bigl[g_m\mathrm{e}^{2\pi i m s_0-i\pi/4}\bigr]}{\sqrt{m}},
+\label{eq:offset}
+\end{equation}
+averaged over the four axes. The measured slope \(0.99\) then tests this identity. Until
+the prefactor is derived, that slope also tests the normalization chosen for the projection.
+
+The bubble phase follows from the same sum. The rows of a bubble curve the other way, which
+sends \(-i\pi/4\to +i\pi/4\) and \(s_0\to -s_0\), and the outward flux changes sign.
+
+\subsection{Averages over offsets}
+
+The manuscript concludes that an average over the central offset \(s_0\) removes the
+\(R^{-1/2}\) term, and that the lattice therefore adds nothing to the expansion in \(1/R\)
+beyond what flat interfaces already give. The argument is the softest mathematical step in
+the paper, and it is a finite Fourier calculation.
+
+\begin{quote}
+\emph{Proposed lemma.}
+Average~\eqref{eq:offset} over \(s_0\in[0,1)\). The first-order term vanishes. At second
+order in the band amplitude \(g\), a bilinear response
+\(\sum_{y,y'} B(y-y')\,g\bigl(s(y)\bigr)g\bigl(s(y')\bigr)\), averaged over \(s_0\), depends
+on the rows only through
+\[
+s(y)-s(y')=-(y-y')(y+y')/(2R).
+\]
+That difference is the offset difference of a flat vicinal interface whose normal is the
+tangent at the midpoint. The averaged second-order flux is therefore the integral, over
+orientation, of quantities the flat-interface family already contains.
+\end{quote}
+
+The incomplete average actually used in the runs, nodes and plaquette centres in unequal
+numbers, is then a corollary: the residual mean is the unevaluated part of~\eqref{eq:offset},
+which the paper subtracts and finds to be at most \(0.7\times 10^{-4}\) in the flux at
+\(R=20\).
+
+\section{Three-dimensional weights}
+
+The sphere formula in the outer-flow appendix,
+\begin{equation}
+c_4\simeq-\frac{0.95\,\nu\mfour+0.02\,T_4+\tfrac16\nu\rho_v s_4}{\sigma},
+\label{eq:c4}
+\end{equation}
+is quoted from the exact weights
+\[
+\frac{1026\rho_l+1053\rho_v}{1080(\rho_l+\rho_v)},\qquad
+\frac{20\rho_l+40\rho_v}{1080(\rho_l+\rho_v)},\qquad
+\frac{180\rho_l\rho_v}{1080(\rho_l+\rho_v)}
+\]
+on \(\nu\mfour\), \(T_4\), and \(\nu\rho_v s_4\). The two-dimensional cancellation is a
+derivation. These rationals are the result of one. The same Stokes matching that produces
+\eqref{eq:stokescomb}, carried out for a degree-4 field outside a spherical layer and then
+reduced at \(\rho_v\ll\rho_l\), should produce them in the appendix.
+
+The reductions themselves are immediate once the rationals are in hand, and they are worth
+one displayed line so the coefficients \(0.95\), \(0.02\), and \(1/6\) can be audited:
+\(1026/1080=0.95\), \(20/1080\approx 0.0185\), and
+\(180\rho_l/(1080(\rho_l+\rho_v))\to 1/6\). The derivation that is missing is the matching
+that produces \(1026\), \(1053\), \(20\), \(40\), and \(180\).
+
+Until that matching is written, the three-dimensional extension is less established than
+the two-dimensional theorem it is being compared with. The numerical projection onto twelve
+or eighteen orientations tests the closure, not these weights.
+
+\section{Completing the steady-state proposition}
+
+Proposition~1 is the existing proof to finish rather than replace. The derivation appendix
+already eliminates the symmetric and antisymmetric populations on each link pair and shows
+that \(q\) factors out of both solvability conditions. It then stops with the sentence that
+the symbolic computation is provided with the data.
+
+The last substitution should be on the page. After
+\(T=\tanh(D_i/2)\), \(c=\cosh D_i\), and \(s=\sinh D_i\), the antisymmetric population is
+\[
+m=\bigl(q+\tfrac12\bigr) w_i r_i-\tfrac32 w_i\,\be_i\cdot(\bF+\mathbf{J}),
+\]
+with \(r_i\) the closed form in the proposition, and the mass combination on the pair is
+\((c-1)p+sm=2q\,T_i w_i r_i\). Summing over links, \(\sum_i 3w_i\be_i\be_i=\mathbf{I}\)
+turns the momentum condition into
+\[
+\bigl(q+\tfrac12\bigr)\Bigl(\sum_i w_i\be_i r_i-\mathbf{J}\Bigr)=0,
+\]
+and the mass condition into \(2q\sum_i w_i T_i r_i=0\). For \(q\neq 0\) these are the two
+equations of the proposition. The only term that still carries a relaxation parameter other
+than \(\Lam\) is the quadratic equilibrium inside \(r_i\), which is \(O(u^2)\).
+
+That page makes the proposition independent of the symbolic file. The numerical check to
+\(2\times 10^{-15}\) on a converged drop remains a verification, not the proof.
+
+\section{What these proofs change}
+
+The rest-state theorem brings the abstract's claim on flat interfaces into line with
+Proposition~2, and it will show whether any integer normal is an exception. The shape
+proposition makes~\eqref{eq:a4} a theorem with named hypotheses, and the stress lemma
+decides whether the cancellation of the tension anisotropy belongs to the lattice scheme.
+The Gauss-sum lemma turns the offset figure from a fit with slope \(0.99\) into a test of a
+derived prefactor, and the averaging lemma is the justification for treating the
+\(1/R\) expansion as a continuum expansion in the flat-interface data. The spherical
+matching puts the weights in~\eqref{eq:c4} on the same footing as~\eqref{eq:stokescomb}.
+Completing Proposition~1 removes the dependence on a calculation that the paper currently
+offers only with the data.
+
+\end{document}
