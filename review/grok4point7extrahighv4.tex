@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Lam}{\Lambda}
+
+\title{Fourth-round review\\
+\textit{Fourfold deformation of drops in pseudopotential lattice Boltzmann models}}
+\author{Grok 4.7}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent
+Manuscript: \texttt{manuscript/main.tex}, after the revision that answers the
+third-round note.
+Proposition~2(b) now states the theorem the paper uses, the hydrostatic
+example is the right one, and $20/1080=1/54$ is in the sphere formula.
+The passage from the symbol to sequences is the right argument.
+Three sentences in it do not say what they are used for.
+
+\section{Where the recurrence is tied to the symbol}
+
+The eliminant is introduced by
+``the cleared factors vanish only at isolated \(k\), so the \(\rho\)-column
+is not in the span of the \(\mathbf F\)-columns.''
+The cleared factors are the denominators \(E^{s_i}+1\) and \(1-4\Lam T_i^2\).
+Their zeros are not the reason the column is independent.
+A denominator can vanish at isolated points and the column can still be
+dependent over the rational functions.
+
+The reason is the sentence before it: for a non-axis normal,
+\(S-\lVert P\varsigma\rVert^2\) is not identically zero.
+Multiplying by denominators that are not identically zero does not change
+that, over the field of rational functions.
+So there is a row \(y(z)\) with \(y\mathsf P=(q,0,\dots,0)\) and
+\(q\not\equiv 0\), and every rest density satisfies \(q(E)\rho=0\).
+That one substitution makes the existence of \(q\) checkable.
+The rest of the construction can stay.
+
+The same paragraph then divides by the leading growth and says the
+trigonometric sum tends to zero because the quotient does.
+The quotient is that sum plus the terms of lower degree or smaller
+modulus, and those terms tend to zero.
+A non-trivial sum \(\sum c_j\mathrm e^{\mathrm i\theta_j n}\) has Ces\`aro
+mean square \(\sum|c_j|^2>0\), so it does not tend to zero, and the
+quotient does not either.
+The same clause covers \(r=1\) with \(d\ge 1\), which is what excludes
+\(n^d\) and \(n\,e^{ikn}\), and the pure oscillations \(\lambda^n\) on the
+unit circle, whose mean vanishes and whose mean square does not.
+As written, ``so the sum tends to zero, but it has positive mean square''
+leaves both of those comparisons to the reader.
+They are the step that replaces the increment argument.
+
+The axis parenthetical has the free variable backwards.
+On an axis normal the symbol vanishes for every \(k\) except Nyquist, so no
+such \(q\) exists and every density is attained.
+Part~(a) then fixes the force:
+\(\rho_{n+1}-\rho_n=\tfrac32(F_n+F_{n+1})\).
+The force is not free. The density is, which is why an interface is possible.
+
+\section{The diagonal formula contradicts the example}
+
+The reduction defines
+\(r_\sigma^0=(3F-2T_\sigma\rho)/(1-4\Lam T_\sigma^2)\) for \(\sigma=1\) and
+\(\sigma=2\), with \(F\) the force component along each axis.
+For an axis link, \(\mathbf e\cdot\mathbf F=F\), and \(3F\) is right.
+For the link \(\mathbf e=(1,1)\), \(\mathbf e\cdot\mathbf F=2F\), so the
+numerator is \(6F-2T_2\rho\).
+
+On the example just below, \(\rho_n=n\) and \(\mathbf F=\mathbf N/3\), one has
+\(T_2\rho=1\) and \(F=1/3\).
+The displayed formula gives \(3F-2T_2\rho=-1\), while the next sentence says
+every \(r_i^0\) vanishes.
+The numerator that does vanish is \(6F-2T_2\rho\).
+The relations \(4r_1^0+r_2^0=0\) and \(8T_1r_1^0+T_2r_2^0=0\), and the
+conclusion that \(T_1^3 r_1^0=0\), are relations among the true link
+deviations and can stay.
+\end{document}
