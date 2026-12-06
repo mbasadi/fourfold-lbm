@@ -1309,3 +1309,11 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
   (dominant-modulus argument + mean square of almost-periodic sums). No root bookkeeping, no summability hypothesis.
 - Diagonal remark corrected: (2T1 - T2) r1 = 0 gives T1^3 r1 = 0, not r1 = 0; rho_n = n stated as the simplest
   non-uniform rest state. Sphere reduction now carries T4/54 (20/1080 = 1/54).
+
+## Part 48 (2026-12-05): fourth-round review (review/grok4point7extrahighv4.tex)
+- Eliminant now justified by S - |P varsigma|^2 not identically zero (cleared factors not identically zero), not by the
+  isolated zeros of the cleared factors.
+- Limit step written out: quotient = leading trigonometric sum + o(1); Cesaro mean square sum |c_j|^2 > 0 rules out
+  r > 1, r < 1, and r = 1 with d >= 1; pure unimodular oscillations: zero mean -> limit 0 -> mean square 0.
+- Axis parenthetical corrected: the density is free and part (a) fixes the force from it.
+- Diagonal formula: r_sigma^0 = (3 sigma F - 2 T_sigma rho)/(1 - 4 Lambda T_sigma^2) (link (1,1) has e.F = 2F).

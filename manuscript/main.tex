@@ -295,24 +295,27 @@ the finitely many $k=2\pi j/N_\alpha$, so $S-\|P\varsigma\|^2$ does not vanish i
 
 Now pass from Fourier modes to sequences. With $E$ the unit shift in $n$, $T_i=(E^{s_i}-1)/(E^{s_i}+1)$; clearing the
 denominators $E^{s_i}+1$ and $1-4\Lambda T_i^2$ turns Eq.~\eqref{eq:rest} into a system of linear recurrences with
-constant coefficients, $\mathsf P(E)\,(\rho,\F)=0$, which every rest state satisfies. At $E=\mathrm e^{\mathrm ik}$ the
-cleared factors vanish only at isolated $k$, so for a non-axis normal the $\rho$-column of $\mathsf P(z)$ is not in the
-span of its $\F$-columns over the field of rational functions of $z$. There is therefore a row vector $y(z)$ of
+constant coefficients, $\mathsf P(E)\,(\rho,\F)=0$, which every rest state satisfies. For a non-axis normal $S-\|P\varsigma\|^2$ is not identically zero, and multiplying by the cleared factors, which
+are not identically zero either, preserves that: the $\rho$-column of $\mathsf P(z)$ is not in the span of its
+$\F$-columns over the field of rational functions of $z$. There is therefore a row vector $y(z)$ of
 Laurent polynomials with $y\mathsf P=(q,0,\dots,0)$ and $q\not\equiv0$, and every rest density satisfies the scalar
-recurrence $q(E)\rho=0$. (For an axis normal no such $q$ exists: the force stays free, which is why part (a) allows
-an interface.) The solutions of $q(E)\rho=0$ on the integers are finite sums $\rho_n=\sum_jp_j(n)\lambda_j^n$, with
-$\lambda_j\ne0$ the roots of $q$ and $p_j$ polynomials. Suppose $\rho_n$ has finite limits at both ends. If some
-term with $|\lambda_j|>1$ were present, let $r>1$ be the largest such modulus and $d$ the largest degree of the
-$p_j$ with $|\lambda_j|=r$; then $\rho_n/(n^dr^n)\to0$ as $n\to+\infty$, so $\sum c_j\mathrm e^{\mathrm i\theta_jn}\to0$, where
-$\lambda_j=r\,\mathrm e^{\mathrm i\theta_j}$ and $c_j$ is the coefficient of $n^d$ in $p_j$; but this sum has mean square
-$\sum|c_j|^2>0$. Hence no root with $|\lambda_j|>1$ contributes, and, by the same argument at $-\infty$, none with
-$|\lambda_j|<1$. The same argument with $r=1$ and $d\ge1$ removes every non-constant $p_j$ on the unit circle, and a
-sum $\sum c_j\lambda_j^n$ over distinct unimodular $\lambda_j\ne1$ converges only if every $c_j$ vanishes, since its
-mean is zero and its mean square is $\sum|c_j|^2$. So $\rho$ is constant.
+recurrence $q(E)\rho=0$. (For an axis normal the Schur complement vanishes at every $k$ except $k=\pi$, so no such $q$ exists: the density
+is free, and part (a) fixes the force from it, which is why an interface is possible.) The solutions of $q(E)\rho=0$ on the integers are finite sums $\rho_n=\sum_jp_j(n)\lambda_j^n$, with
+$\lambda_j\ne0$ the roots of $q$ and $p_j$ polynomials. Suppose $\rho_n$ has finite limits at both ends. We use one fact: a nontrivial sum
+$\sum_jc_j\mathrm e^{\mathrm i\theta_jn}$ with distinct phases has Ces\`aro mean square $\sum_j|c_j|^2>0$, so it does not
+tend to zero. If some term with $|\lambda_j|>1$ were present, let $r>1$ be the largest such modulus and $d$ the largest
+degree of the $p_j$ with $|\lambda_j|=r$, and write $\lambda_j=r\,\mathrm e^{\mathrm i\theta_j}$ and $c_j$ for the
+coefficient of $n^d$ in $p_j$. The quotient $\rho_n/(n^dr^n)$ equals $\sum c_j\mathrm e^{\mathrm i\theta_jn}$ plus terms of
+lower degree or smaller modulus, which tend to zero as $n\to+\infty$; the quotient itself tends to zero because $\rho_n$
+is bounded, so the sum would tend to zero, which it does not. Hence no root with $|\lambda_j|>1$ contributes, and, by
+the same argument as $n\to-\infty$, none with $|\lambda_j|<1$. On the unit circle the same comparison with $r=1$ and
+$d\ge1$ excludes every non-constant $p_j$, such as $n$ or $n\,\mathrm e^{\mathrm ikn}$. What remains is
+$\rho_n=c_1+\sum_jc_j\lambda_j^n$ over distinct unimodular $\lambda_j\ne1$. Its oscillating part $\sum_jc_j\lambda_j^n$ converges to $L-c_1$, where $L$ is the
+limit of $\rho_n$; its Ces\`aro mean is zero, so the limit is zero, and then its mean square, $\sum_j|c_j|^2$, must vanish. So $\rho$ is constant.
 \end{proof}
 
 For the diagonal of D2Q9 the proof reduces to two scalar relations: with
-$r_\sigma^0=(3F-2T_\sigma\rho)/(1-4\Lambda T_\sigma^2)$ for $\sigma=1,2$, where
+$r_\sigma^0=(3\sigma F-2T_\sigma\rho)/(1-4\Lambda T_\sigma^2)$ for $\sigma=1,2$ (the link $(1,1)$ has $\e\cdot\F=2F$), where
 $T_\sigma=\tanh(\sigma\partial_n/2)$ and $F$ is the force component along each axis, the momentum condition gives $4r_1^0+r_2^0=0$ (weights $1/9$ on the four links with $\sigma=\pm1$, $1/36$ on the two
 with $\sigma=\pm2$) and the mass condition $8T_1r_1^0+T_2r_2^0=0$. Together they give $(2T_1-T_2)\,r_1^0=0$ with
 $2T_1-T_2=2T_1^3/(1+T_1^2)$, so $T_1^3r_1^0=0$: the link deviations are low-degree polynomials in $n$, not zero.
