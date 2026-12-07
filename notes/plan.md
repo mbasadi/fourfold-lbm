@@ -1352,3 +1352,17 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
   (c) Four-step chain with references in the caption (Sec. IV, Sec. VII, Prop. 3, Secs. VII C-G).
 - Reduced fields committed as data/mechanism/fields.npz (155 kB); raw fields not committed.
 - Added label sec:fluxflat. Paper now 23 pages.
+
+## Part 52 - Three explanatory figures
+
+- `scripts/layer_figure.py` -> figs/layer.pdf (Fig. 9, Sec. VII B): schematic of the matching behind Prop. 3 -
+  straightened period axis-to-axis with Stokes flows, m cos4, t sin4, circle r = R, displaced equimolar surface
+  (drawn for m > 0, a4 < 0; liquid moves toward the axes, vapor away, as mass balance requires); free-body piece of
+  the layer (faces: N4, S4; ends: T, Q, M); the two evaluations of 4RN4 - RS4.
+- `scripts/large_drop_figures.py` -> figs/flux_radius.pdf (Fig. 8, Sec. VII A/D): m vs 1/R with lin/quad fits and
+  m4_pred stars; angular profile of the size-independent flux (liquid circle, R = 40, 60 pointwise) vs J(theta).
+  -> figs/large_drops.pdf (Fig. 10, after Table II): a4 vs 1/R with fits and B_flux stars; a4 + nu m/sigma vs 1/R
+  (intercept delta, Stokes-error band) with the predicted layer part -Z4/(sigma R) dotted.
+- Plotting the profile showed the text's "departures up to 4e-4 within a few degrees of the axis" was wrong for
+  Lambda = 0.35 (8.9e-4 at 1 deg). Now: within 7 deg, up to 3e-4 for Lambda <= 1/4 and 9e-4 at 0.35.
+- Paper 24 pages.

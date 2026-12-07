@@ -555,7 +555,7 @@ Steady drops are not at rest. Mass crosses the interface with a $\cos4\theta$ pa
 through both phases. Its amplitude has a part that does not decrease with the radius and a part
 proportional to $1/R$: for $\Lambda=1/8$ the flux extrapolated to the interface is $-1.6\times10^{-4}$ at
 $R=20$ and $+3.6\times10^{-4}$ at $R=60$, tending to $+6\times10^{-4}$, i.e., evaporation along the axes
-for large drops. At moderate radii the $1/R$ part dominates, so the circulation feeds both $A$ and $B$.
+for large drops [Fig.~\ref{fig:fluxR}(a)]. At moderate radii the $1/R$ part dominates, so the circulation feeds both $A$ and $B$.
 At fixed $\Lambda$ the flux scales inversely with the viscosity, as Proposition~\ref{prop:steady}
 requires: doubling $\tau_+$ divides it by $3.03$, against $3$ for $1/\nu$, and leaves the shape unchanged.
 The interface layer also carries a tangential mass current, so that the normal fluxes
@@ -579,6 +579,19 @@ Table~\ref{tab:large}, which exist for $G=-5.5$ only. For that model the small-d
 $b=-0.75\times10^{-3}$, and the large-drop values lie $1.5$--$4.1\times10^{-4}$ below $B_{\rm flux}$ when extrapolated quadratically in $1/R$
 ($4.8$--$6.2\times10^{-4}$ with the linear fit).}
 \label{fig:closure}
+\end{figure*}
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/flux_radius}
+\caption{Fourfold mass flux through the interface of large drops ($G=-5.5$, $R=20$--$60$, boxes of side $8R$,
+four initial radii each). (a) Amplitude $m=(m_l+m_v)/2$ of the outer Stokes fit versus $1/R$, with linear (solid)
+and quadratic (dashed) fits; stars: the size-independent flux $m_4^{\rm pred}$ predicted from flat interfaces
+(Sec.~\ref{sec:fluxflat}). The $1/R$ part dominates at these radii: at $\Lambda=1/8$ the flux changes sign between
+$R=20$ and $30$, and at $\Lambda=1/6$ near $R=60$. (b) Angular profile of the size-independent flux, from axis to
+diagonal. Symbols: mass flux through a circle three lattice units inside the interface at $R=40$ and $60$,
+extrapolated pointwise in $1/R$; lines: the profile $J(\theta)$ of flat interfaces. Positive values are
+evaporation.}
+\label{fig:fluxR}
 \end{figure*}
 
 \subsection{Outer flow and jump conditions}\label{sec:outerflow}
@@ -619,7 +632,22 @@ contributions along the links gives a symmetric stress whose divergence vanishes
 state. The shape enters through $\tilde T$ and $\tilde M$. An interface displaced from the circle by
 $a_4R\cos4\theta$, with tension $\sigma+T_4\cos4\theta$ and its surface of tension at a distance $z_s(\theta)$
 from its equimolar surface, has $\tilde T_4=T_4-\sigma a_4$ and $\tilde M=\sigma a_4R\cos4\theta+Z(\theta)$ with
-$Z=\sigma z_s$ (Appendix~\ref{app:outer}).
+$Z=\sigma z_s$ (Appendix~\ref{app:outer}). Figure~\ref{fig:layer} sketches the two sides of the matching.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/layer}
+\caption{The matching behind Proposition~\ref{prop:shape} (schematic; the deformation is exaggerated).
+(a) One period of the fourfold pattern, from one lattice axis to the next, with the interface straightened.
+Each phase carries a mode-4 Stokes flow up to the circle $r=R$ (dashed), where its normal mass flux is
+$m\cos4\theta$ and its tangential velocity $t\sin4\theta$. Drawn for $m>0$, evaporation along the axes, for
+which the equimolar surface lies inside the circle on the axes ($a_4<0$). (b) A piece of the interface layer.
+Its faces carry the jumps $\mathcal N_4$, $\mathcal S_4$ of the outer normal and shear stresses; its ends carry
+the excesses of $\Sigma_{\theta\theta}$ and $\Sigma_{\theta r}$ integrated across the layer, $\tilde T$ and
+$\tilde Q$, and the first moment $\tilde M$ of the former about the circle. (c) The combination
+$4R\mathcal N_4-R\mathcal S_4$ evaluated from both sides, Eqs.~\eqref{eq:jumps} and \eqref{eq:layer}: the slip
+drops out of the outer flow and the tension anisotropy out of the layer.}
+\label{fig:layer}
+\end{figure*}
 
 \begin{proposition}[Shape law]\label{prop:shape}
 In two dimensions, assume that (i) the stress is symmetric, (ii) each bulk phase carries a mode-4 Stokes
@@ -741,7 +769,20 @@ $0.35$ & $12.8, 16.0$ & $18.9$ & $-5.3, -6.2$ & $-8.0$ & $-7.2$ & $-1.2, -0.2$ &
 \end{ruledtabular}
 \end{table}
 
-Larger drops locate the intercept (Table~\ref{tab:large}). For $G=-5.5$ we simulated drops of radius
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/large_drops}
+\caption{Shape of the large drops of Table~\ref{tab:large}. (a) $a_4$ versus $1/R$ with linear (solid) and
+quadratic (dashed) fits; stars: $B_{\rm flux}$ from flat interfaces. The slopes of the linear fits are the
+effective displacement $A\approx0.03$. Both fits end below the stars, the quadratic ones closer, by
+$1.5$--$4.1\times10^{-4}$. (b) The shape identity of Proposition~\ref{prop:shape}: $a_4+\nu m/\sigma$, with the
+Stokes-fit flux $m$ of Fig.~\ref{fig:fluxR}(a) and $\sigma=0.0636$. Its limit at $1/R=0$ is the residual
+$\delta$ of Table~\ref{tab:large}; with the quadratic fits it lies within the Stokes error of the vapor (grey,
+Sec.~\ref{sec:outerflow}). Dotted: the layer part $-Z_4/\sigma R$ alone, predicted from flat interfaces with no
+adjustable parameter (Sec.~\ref{sec:displacement}).}
+\label{fig:large}
+\end{figure*}
+
+Larger drops locate the intercept (Table~\ref{tab:large} and Fig.~\ref{fig:large}). For $G=-5.5$ we simulated drops of radius
 $20$, $30$, $40$, and $60$ in boxes of side $8R$, each averaged over four initial radii. Up to $R=60$ the
 deformation is linear in $1/R$ to within $7\times10^{-5}$, and the larger box changes $B$ by at most
 $2.5\times10^{-4}$, so the intercept is not an artifact of the box. (The slow convergence in $1/R$, discussed
@@ -755,7 +796,7 @@ four values of $\Lambda$; the linear and quadratic fits of $a_4$ differ by $1.4$
 convergence discussed below. Second, the flux itself is predicted without a
 systematic deficit. Measured directly as the mass flux through a circle three lattice units inside the
 interface, whose mean vanishes to $4\times10^{-5}$ as mass conservation requires, and extrapolated pointwise
-in $1/R$, the size-independent flux follows the predicted angular profile $J(\theta)$, and its fourfold
+in $1/R$, the size-independent flux follows the predicted angular profile $J(\theta)$ [Fig.~\ref{fig:fluxR}(b)], and its fourfold
 amplitude equals $1.06\,m_4^{\rm pred}+0.06\times10^{-4}$ (Table~\ref{tab:large}). It vanishes at
 $\Lambda=0.211$, against $0.203$ predicted. The outer Stokes fit, which is the flux that enters Eq.~\eqref{eq:Bflux}, gives
 amplitudes $0.2$--$1.1\times10^{-4}$ above the prediction and vanishes at $0.218$--$0.221$; the zero of $B$
@@ -769,8 +810,8 @@ $B=0.97\,B_{\rm flux}-5.4\times10^{-4}$; the two intercepts differ by $1.4$--$3.
 convergence in $1/R$ on these drops (Sec.~\ref{sec:feedback}). In the small-drop maps the offset grows as the interface
 narrows, from $-0.05\times10^{-3}$ ($G=-5.0$) to $-1.6\times10^{-3}$ ($G=-5.8$); only for $G=-5.5$, the one model with
 large drops, has it been separated from the $1/R$ contamination. Locally, the largest
-departures from the predicted profile, up to $4\times10^{-4}$ within a few degrees of the axis, change
-sign with $\Lambda$. They come from the lattice offset of each drop near the axes, which an average over four
+departures from the predicted profile lie within $7^\circ$ of the axis, up to $3\times10^{-4}$ for $\Lambda\le1/4$ and
+$9\times10^{-4}$ at $\Lambda=0.35$ [Fig.~\ref{fig:fluxR}(b)], and change sign with $\Lambda$. They come from the lattice offset of each drop near the axes, which an average over four
 initial radii does not fully remove (Sec.~\ref{sec:symmetry}).
 
 \subsection{The displacement}\label{sec:displacement}
