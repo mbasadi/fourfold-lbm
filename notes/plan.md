@@ -1393,3 +1393,12 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
   Gamma_2(theta) at Lambda = 1/4, drops and bubbles, fit starts 16/20/24 lu (inner2_scan_final_0.25.json), wedge
   < 5 deg shaded (2-3 deg diverge, 4 deg drifts).
 - Paper 26 pages.
+
+## Part 55 - Graphical abstract (not in the paper)
+
+- `scripts/graphical_abstract.py` -> manuscript/figs/graphical_abstract.{png,pdf} (2400x990 px), data
+  data/mechanism/abstract.npz. Measured steady drops, same magnification and color scale within each pair:
+  3D D3Q19 R = 13: Lambda = 1/2 (c4R 0.0268) -> Lambda = 0.3, the measured zero of B on spheres (c4R 0.0177; new run
+  converged by 5000 steps, equals map3d r0 = 13.3). The 3D solver has no higher-order force stencil, so only Lambda.
+  2D D2Q9 R = 20: BGK tau = 1, D2Q9 force (a4R 0.0452) -> TRT Lambda = 1/6, eighth-order stencil (a4R 0.0077); both
+  equal the committed map runs (0.0452, 0.0077).
