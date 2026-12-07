@@ -1366,3 +1366,19 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
 - Plotting the profile showed the text's "departures up to 4e-4 within a few degrees of the axis" was wrong for
   Lambda = 0.35 (8.9e-4 at 1 deg). Now: within 7 deg, up to 3e-4 for Lambda <= 1/4 and 9e-4 at 0.35.
 - Paper 24 pages.
+
+## Part 53 - Three more figures (lattice sketches, convergence)
+
+- `scripts/lattice_sketches.py`: figs/flat_links.pdf (Fig. 2, Sec. IV): D2Q9 links and lattice lines for N = (1,0),
+  (1,1), (2,1) with shifts s_i = e_i.N; figs/curved_step.pdf (Fig. 12, Sec. VII "flux at order 1/R"): a diagonal step
+  of j = 2 links from P at distance phi outside r = R = 4; flat levels phi, phi + jc; curvature term
+  (1/2) j^2 kappa (t.e)^2; normal turn j kappa (t.e). At R = 4 the first-order values (2.95, 28.6 deg) exceed the
+  exact ones (2.75, 17.2 deg); caption says drawn much more curved than the drops.
+- `scripts/convergence_figure.py` -> figs/convergence.pdf (Fig. 13, Sec. VII G), data/closure/convergence_figure.json:
+  a4R - B_cl R vs 1/R per Lambda: drops; inner problem with measured liquid pressure (fixedB_compare x 0.928);
+  Eq. (mR) with drops' V(R) (quadratic in 1/R beyond R = 60, band to linear); stars A_closed x 0.928.
+  Limits of the quadratic curves -0.0128/-0.0124/-0.0133/-0.0057 = Table III "A_inf with drops' V0".
+  Errors at R = 20-60: self-consistent <= 0.0145, measured pressure <= 0.0102 (text: 0.016, 0.015).
+- Correction: the R = 120-240 prediction in the text (-0.007..+0.006) used the linear V extrapolation only; with the
+  quadratic one (the one behind A_inf) it is -0.011..+0.001. Text now -0.011..+0.006 depending on the extrapolation.
+- Paper 26 pages.

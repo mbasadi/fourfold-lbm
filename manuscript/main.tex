@@ -258,8 +258,21 @@ conditions retain, and not by the first terms of the expansion.
 \section{Flat interfaces}\label{sec:flat}
 
 For a flat interface with normal $\mathbf n$ the fields depend on $n=\mathbf x\cdot\mathbf n$ only, and link $i$
-shifts $n$ by $\sigma_i=\e_i\cdot\mathbf n$. Equation~\eqref{eq:steady} then becomes a set of
+shifts $n$ by $\sigma_i=\e_i\cdot\mathbf n$ (Fig.~\ref{fig:links}). Equation~\eqref{eq:steady} then becomes a set of
 one-dimensional relations that can be solved directly (Appendix~\ref{app:solver}).
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/flat_links}
+\caption{D2Q9 links and lattice lines for flat interfaces of three orientations; the lines are shaded by an
+interface density profile, liquid dark. Each link shifts the line index $n=\mathbf N\cdot\mathbf x$ by
+$s_i=\e_i\cdot\mathbf N$ (labels). (a) Axis normal: every link moves by at most one line, the links with
+$s_i=\pm1$ carry the same total weight, and the two rest conditions, Eq.~\eqref{eq:rest}, reduce to the
+recurrence of Proposition~\ref{prop:flat}(a), which fixes the force for any density profile. (b), (c) Normals
+with two nonzero components: the momentum and mass conditions are independent, and a rest density with finite
+limits at both ends is uniform [Proposition~\ref{prop:flat}(b)]. Such interfaces carry a steady flow
+(Fig.~\ref{fig:slab}).}
+\label{fig:links}
+\end{figure*}
 
 \begin{proposition}\label{prop:flat}
 (a) An interface normal to a lattice axis is at rest if and only if
@@ -840,12 +853,21 @@ The $1/R$ part of the flux is the response of the interface layer to its curvatu
 inner problem: a flat steady interface of orientation $\theta$, bent to the curvature $\kappa=1/R$, to first
 order in $\kappa$ (Appendix~\ref{app:inner}). A step of $j$ links along $\e$ from a point at distance $\varphi$
 from the circle moves it to $\varphi+jc+\frac12j^2\kappa(\mathbf t\cdot\e)^2$ and turns the local orientation
-by $j\kappa(\mathbf t\cdot\e)$, with $c=\e\cdot\mathbf n$ and $\mathbf t$ the tangent. Every operator
+by $j\kappa(\mathbf t\cdot\e)$, with $c=\e\cdot\mathbf n$ and $\mathbf t$ the tangent (Fig.~\ref{fig:step}). Every operator
 $f(D)$ of Eq.~\eqref{eq:ri} therefore acquires the correction
 \begin{equation}
 \kappa\Big[\tfrac12(\mathbf t\cdot\e)^2f''(D)\,\partial_\varphi+(\mathbf t\cdot\e)\,f'(D)\,\partial_\theta\Big],
 \label{eq:curvop}
 \end{equation}
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/curved_step}
+\caption{A step of $j$ links along $\e$ from a point $P$ at distance $\varphi$ outside the circle $r=R$. Next to a
+flat interface the distance would become $\varphi+jc$, with $c=\e\cdot\mathbf n$. The circle bends away from its
+tangent, which adds $\frac12j^2\kappa(\mathbf t\cdot\e)^2$ (green) to first order in $\kappa=1/R$, and the normal
+turns by $j\kappa(\mathbf t\cdot\e)$. These two terms give the correction~\eqref{eq:curvop}. Drawn for $R=4$,
+$j=2$ and a diagonal link, much more strongly curved than the drops.}
+\label{fig:step}
+\end{figure}
 acting on the flat fields, and the force stencil acquires the same correction. The first-order fields solve a
 linear problem whose operator is the Jacobian of the flat steady equations. The expansion is exact: for a
 lattice field bent onto a circle, it reproduces the residual of the full lattice equations to $1\%$ at
@@ -953,6 +975,17 @@ differ by the mismatch between the fourfold normal-stress jumps of the inner pro
 $\Lambda=1/4$, $c_l^2\Gamma_4-\pi_4=0.0060$ against $R(p_{4,l}-p_{4,v})=0.0069$.
 
 \subsection{Convergence in $1/R$}\label{sec:feedback}
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/convergence}
+\caption{Convergence in $1/R$. Plotted is $a_4R-BR$ with $B$ fixed at its closure value, which tends to the
+asymptotic displacement $A_\infty$ as $1/R\to0$. Symbols: the drops of Table~\ref{tab:large}. Crosses: the inner
+problem with the drops' measured liquid pressure at each radius. Lines: Eq.~\eqref{eq:mR} with the drops' liquid
+tangential velocity as the only drop input; beyond $R=60$ that velocity is extrapolated quadratically in $1/R$
+(line) or linearly (other edge of the shaded band). Stars: $A_\infty$ predicted with no drop input. Grey: radii
+$120$--$240$. A straight-line fit in $R$ through the drops returns instead the effective $A\approx0.03$.
+All quantities with $\sigma=0.0636$.}
+\label{fig:convergence}
+\end{figure*}
 The feedback has a second consequence. Beyond first order, $U=m_l/\rho_l$ also carries the $1/R$ part of the flux.
 The fourfold flux then solves
 \begin{equation}
@@ -961,7 +994,7 @@ m\Big(1-\frac{\alpha}{R}\Big)=m_4+\frac{m_1^\Gamma+\alpha\rho_lV}{R}+O(R^{-2}),
 \end{equation}
 so it is amplified by $1/(1-\alpha/R)$: by $38\%$ at $R=20$ and $10\%$ at $R=60$. A dependence on $R$ that looks
 linear over a factor of three in radius therefore does not return the asymptotic coefficients. Four comparisons
-at finite radius make this quantitative.
+at finite radius make this quantitative (Fig.~\ref{fig:convergence}).
 \begin{itemize}
 \item \emph{Fit with the predicted structure.} With $\alpha$ fixed at its computed value,
 $z=m-\alpha m_l/R-\alpha\rho_lV/R$ should equal $m_4+m_1^\Gamma/R$. A linear fit of $z$ in $1/R$ has two free
@@ -991,7 +1024,8 @@ by $0.007$--$0.015$; and the iso-density contour itself carries a fourfold offse
 $A_\infty$ as predicted to be small compared with the fitted $0.03$, with an uncertainty of $0.01$--$0.02$ that
 leaves its sign open. The cancellation between the flux and layer parts is robust; the third digit of $A_\infty$ is
 not. For drops of radius $120$--$240$,
-Eq.~\eqref{eq:mR} predicts $a_4R-BR$ between $-0.007$ and $+0.006$. The fitted $B$ is affected too: the same
+Eq.~\eqref{eq:mR} predicts $a_4R-BR$ between $-0.011$ and $+0.006$, depending on whether the drops' liquid
+velocity is extrapolated quadratically or linearly in $1/R$. The fitted $B$ is affected too: the same
 linear fit applied to the predictions lowers $B$ by $(3.5$--$3.9)\times10^{-4}$ at every $\Lambda$. That moves the
 zero of the closure flux of the inner family from $0.20$ to $0.22$, at the lower end of the range
 $0.221$--$0.236$ fitted on the drops. Part of the difference between the closure and the large drops in
