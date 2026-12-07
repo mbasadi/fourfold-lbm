@@ -55,7 +55,7 @@ state~\cite{Yuan2006,Li2013,Sbragaglia2011}, the forcing scheme~\cite{Guo2002,Li
 tensor~\cite{Shan2008}, and the spurious currents near curved interfaces~\cite{Shan2006}.
 
 A drop simulated with this model is not exactly round. Its shape follows the lattice: on a square
-lattice the radius varies as $\cos4\theta$, on a cubic lattice as the cubic harmonic. The amplitude
+lattice the radius varies as $\cos4\theta$, on a cubic lattice as the cubic harmonic [Fig.~\ref{fig:overview}(a)]. The amplitude
 is small, a few parts in $10^3$ of the radius in typical simulations, but it is systematic, and it
 bears directly on any measurement that depends on shape or isotropy, such as contact angles,
 coalescence, and the Laplace law at small radii. The standard explanation is that the interaction
@@ -65,6 +65,23 @@ third-order Chapman--Enskog analysis of the full scheme~\cite{HuangWu2016} ident
 anisotropic term in the macroscopic equations that depends on the equilibrium distribution and
 vanishes for its classical form. That analysis stops one order too early: the first anisotropic term that
 depends on the relaxation appears at fifth order (Sec.~\ref{sec:gradexp}).
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/mechanism}
+\caption{Overview. (a) Interface of a steady D3Q19 drop ($R=13$, $\Lambda=1/2$, $\tau_+=1$, $G=-5.5$), located
+along rays as in Sec.~\ref{sec:drops} and colored by the deviation $\delta r/\bar r$ of the radius from its mean,
+after removing the translation; the relief is magnified $\times31$. The drop bulges along the lattice axes
+($c_4R=0.027$). The finer relief has the same cubic symmetry and comes from higher cubic harmonics (rms
+$1.5\times10^{-3}$, against $2.6\times10^{-3}$ for the whole deviation).
+(b) Steady flow of a D2Q9 drop of the same model ($R=20$): streamlines of the mass flux $\rho\mathbf u$. The
+ring shows the sign of the $\cos4\theta$ part of the normal mass flux just outside the interface: mass condenses
+along the axes (blue), crosses the liquid toward the diagonals, evaporates there (red), and returns through the
+vapor. Dashed: the measured $\cos4\theta$ deformation ($a_4R=0.099$), magnified $\times14$. (c) The argument:
+step~1, Sec.~\ref{sec:flat}; step~2, Sec.~\ref{sec:mechanism}; step~3, Proposition~\ref{prop:shape};
+step~4, Secs.~\ref{sec:fluxflat}--\ref{sec:feedback}. In three dimensions the tension anisotropy does not
+drop out of step~3 (Appendix~\ref{app:outer}).}
+\label{fig:overview}
+\end{figure*}
 
 Here we show that the collision step itself produces a fourfold deformation that depends on the
 relaxation times, and we identify its mechanism. Four results support this.
@@ -88,7 +105,7 @@ interfaces alone, before any drop is simulated.
 
 Fourth, we explain the size-independent anisotropy. A large drop is not at rest: because its
 interface passes through orientations with different steady states, mass evaporates along some
-directions and condenses along others. The momentum balance can be integrated across the interface
+directions and condenses along others [Fig.~\ref{fig:overview}(b)]. The momentum balance can be integrated across the interface
 layer exactly, at every order in its width. Matched to the slow flow of the two phases, which we treat
 as Stokes flow, it shows that in two dimensions the tension anisotropy cancels: the size-independent
 anisotropy is set by the fourfold mass flux alone, which a kinetic relation of flat interfaces carrying
@@ -97,7 +114,7 @@ of tension. We obtain the $1/R$ flux from the exact
 steady equations expanded along each lattice line of a curved interface, together with the pressure of the
 slow flow in the liquid. This explains why the displacement is nearly independent of the relaxation, and shows
 that the flux acts back on itself through that pressure, so that the coefficients fitted on drops of moderate
-size are effective values.
+size are effective values. Figure~\ref{fig:overview}(c) summarizes the argument.
 
 Section~\ref{sec:model} defines the model. Section~\ref{sec:steady} derives the steady-state
 equations and Sec.~\ref{sec:flat} applies them to flat interfaces. Section~\ref{sec:drops}
@@ -645,7 +662,7 @@ A_\infty=-\frac{\nu\,m_1}{\sigma}-\frac{Z_4}{\sigma},
 \end{equation}
 with $m_1$ the $1/R$ part of $m=(m_l+m_v)/2$.
 
-\subsection{The flux from flat interfaces}
+\subsection{The flux from flat interfaces}\label{sec:fluxflat}
 The flux follows from flat interfaces carrying a through-flow. We hold two interfaces of one
 orientation in a periodic slab at an imposed mean normal flux, with a pressure difference supplied by
 force fields of zero sum placed in the bulk phases, and solve the exact steady equations with the force

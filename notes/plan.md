@@ -1339,3 +1339,16 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
   0.97 B_flux - 5.4e-4 kept as the effective coefficient on R = 20-60. Removed "3.5e-4 of it is slow convergence"
   (that number is the linear fit of the *predicted* a4(R)); the measured lin - quad gap is 1.4-3.3e-4.
   Same split in the conclusions and the closure-figure caption.
+
+## Part 51 - Overview figure (Fig. 1)
+
+- New `scripts/mechanism_figure.py` -> `manuscript/figs/mechanism.pdf`, placed in the introduction.
+  (a) Measured interface of a D3Q19 drop (R = 13, Lambda = 1/2, tau+ = 1, G = -5.5, box 64, 40000 steps; the
+  same run as data/map3d r0 = 13.3, c4R = 0.0268), deviation x31. Residual after K4 (rms 1.5e-3 of 2.6e-3) is
+  exactly cubic-symmetric (48-image average: antisymmetric part 1e-15), so it is higher cubic harmonics.
+  (b) D2Q9 drop, R = 20, same model (box 96, 80000 steps, a4R = 0.099): mass-flux streamlines; ring = sign of the
+  cos4 normal flux at R+3 (m < 0: condensation on the axes, evaporation on the diagonals, consistent with
+  a4 = -nu m/sigma > 0); liquid flows axis -> diagonal (jt sin4 > 0 inside, < 0 outside).
+  (c) Four-step chain with references in the caption (Sec. IV, Sec. VII, Prop. 3, Secs. VII C-G).
+- Reduced fields committed as data/mechanism/fields.npz (155 kB); raw fields not committed.
+- Added label sec:fluxflat. Paper now 23 pages.
