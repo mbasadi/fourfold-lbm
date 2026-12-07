@@ -1483,7 +1483,18 @@ that pins the interface relative to the lattice. Newton's method converges to ma
 the axis and the diagonal, whose static states form bands, a least-squares solver is used. The liquid
 plateaus next to the two interfaces give $\rho^\ast$ and $1/K=(\rho_{l1}-\rho_{l2})/2\hat J$; the result
 is independent of the slab length (above 64 lattice units) and of the depth at which the plateau is
-read to $0.1\%$.
+read to $0.1\%$. Figure~\ref{fig:kslab} shows one such slab.
+
+\begin{figure}
+\includegraphics[width=\columnwidth]{figs/kinetic_slab}
+\caption{A slab of normal $(2,1)$ carrying the imposed flux $\hat J=2\times10^{-4}$ ($\Lambda=1/4$, $G=-5.5$,
+period $96$ lattice units). (a) Density along the normal. Mass crosses the liquid, evaporates at the right
+interface, crosses the vapor, and condenses at the left one; the fans in the middle of the liquid and of the
+vapor (shaded, shape only) supply the pressure difference. (b) The change of density caused by the flux. The
+liquid next to the evaporating interface differs from that next to the condensing one by $2\hat J/K$, here
+$-3.8\times10^{-4}$; the plateaus are read $8$--$12$ lattice units from each interface (grey).}
+\label{fig:kslab}
+\end{figure}
 
 %======================================================================
 \section{Curved inner problem}\label{app:inner}
@@ -1546,6 +1557,20 @@ $\theta\to\pi/2-\theta$ instead. The response to the near-interface flow is not 
 $\tau$ supplied on one side only, by mass sources that reach the interface, shifts the zero-flux vapor pressure by
 $-0.15\tau$ from the liquid side and by $-0.84\tau$ from the vapor side. The order-one state must therefore carry
 the drop's own flows, which is why the family above carries $V_0$ and is shear-free.
+
+Figure~\ref{fig:inner}(a,b) shows the two first-order outputs that enter the kinetic relation, Eq.~\eqref{eq:m1}.
+
+\begin{figure*}
+\includegraphics[width=\textwidth]{figs/inner_problem}
+\caption{Outputs of the curved inner problem ($G=-5.5$). (a) Kinetic coefficient $qK(\theta)$ of the order-one
+family and (b) the shift $\Gamma(\theta)$ of the liquid density at zero flux per unit curvature, for the four
+values of $\Lambda$. (c) The second-order $\Gamma_2(\theta)$ at $\Lambda=1/4$ for drops (blue) and bubbles (red),
+from bulk fits starting $16$, $20$, and $24$ lattice units from the interface (symbols; the line follows the
+middle one). From $5^\circ$ to $41^\circ$ the three agree. Below $5^\circ$ (grey) the flat-state expansion fails:
+the values drift with the fit window at $4^\circ$ and diverge at $2^\circ$--$3^\circ$, so the wedge is treated
+separately.}
+\label{fig:inner}
+\end{figure*}
 
 \subsection{Residuals of the first-order flux}\label{app:residuals}
 
@@ -1649,7 +1674,7 @@ two vapor bases (with and without the advective mode), and $\theta_{\min}$; the 
 
 \subsection{Second order: results}
 
-\emph{Curvature response and the $1/R$ flow.} $\Gamma_2$ is smooth from $5^\circ$ to $41^\circ$; for drops at
+\emph{Curvature response and the $1/R$ flow.} $\Gamma_2$ is smooth from $5^\circ$ to $41^\circ$ [Fig.~\ref{fig:inner}(c)]; for drops at
 $\Lambda=1/4$ it is $-0.44$, $-1.13$, $-0.02$, and $-0.52$ at $5^\circ$, $12.5^\circ$, $25^\circ$, and $41^\circ$. The
 tangential excess of the second-order source gives the $1/R$ part of the tangential stress jump, $R[\Sigma]_1=0.081$
 (drops: $0.092$). With the first-order slip, $-0.42$ (drops: $-0.45$), and the first-order flux, it drives the $1/R$

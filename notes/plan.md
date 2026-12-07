@@ -1382,3 +1382,14 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
 - Correction: the R = 120-240 prediction in the text (-0.007..+0.006) used the linear V extrapolation only; with the
   quadratic one (the one behind A_inf) it is -0.011..+0.001. Text now -0.011..+0.006 depending on the extrapolation.
 - Paper 26 pages.
+
+## Part 54 - Appendix figures
+
+- `theory/kinetic_slab_profile.py` -> data/closure/kinetic_slab_21.npz: one through-flux slab, normal (2,1),
+  Lambda = 1/4, 96 lu, J = 2e-4 (err 8e-16; rho_l1 - rho_l2 = -3.76e-4, K = -1.063, rho* = 2.24833).
+- `scripts/appendix_figures.py`: figs/kinetic_slab.pdf (Fig. 15, App. E): density with the two interfaces, flux
+  direction and fan shapes; rho - rho_static with the 8-12 lu reading windows and 2J/K.
+  figs/inner_problem.pdf (Fig. 16, App. F): qK(theta) and Gamma(theta) for four Lambda (curved2_*.json);
+  Gamma_2(theta) at Lambda = 1/4, drops and bubbles, fit starts 16/20/24 lu (inner2_scan_final_0.25.json), wedge
+  < 5 deg shaded (2-3 deg diverge, 4 deg drifts).
+- Paper 26 pages.
