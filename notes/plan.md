@@ -1461,3 +1461,10 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
   title, upload_type software, HTML description with the dual-license note, creator with ORCID and affiliation,
   license "mit", keywords, version 1.0.1. CITATION.cff license now single MIT (data license stated in LICENSE-DATA,
   README, the paper). Reference note "Version 1.0.1". User to publish release v1.0.1.
+
+## Part 61 - DOI and arXiv package
+
+- Zenodo v1.0.1 published: DOI 10.5281/zenodo.24982016 (v1.0 failed on the license list). Reference
+  AsadiData2026 now Zenodo with DOI, version 1.0.1, source URL; CITATION.cff doi; README DOI badge and citation line.
+- scripts/make_arxiv.sh builds fourfold-lbm-arxiv.tar.gz (main.tex, main.bbl, 16 figure PDFs, 0.6 MB) and checks
+  that it compiles on its own; output text identical to the repository PDF. Tarball git-ignored.

@@ -13,3 +13,4 @@ manuscript/*.fdb_latexmk
 manuscript/*Notes.bib
 lean/.lake/
 .pytest_cache/
+fourfold-lbm-arxiv.tar.gz

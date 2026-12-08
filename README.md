@@ -1,5 +1,7 @@
 # Fourfold deformation of drops in forced lattice Boltzmann models
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24982016.svg)](https://doi.org/10.5281/zenodo.24982016)
+
 A theory paper, split off from `torus-isoperimetric-lbm`. Question: why are drops in
 pseudopotential lattice Boltzmann simulations not round, and how does the deformation depend
 on the relaxation time?
@@ -75,4 +77,4 @@ A is mostly a force-stencil effect (0.03 with the D2Q9 stencil, 0-0.01 with sten
 
 Code is released under the MIT License (`LICENSE`). Data and figures (`data/`, `manuscript/figs/`) are released
 under CC BY 4.0 (`LICENSE-DATA`). The manuscript text and the `review/` and `notes/` directories are not covered by
-either license. To cite the code or data, see `CITATION.cff`.
+either license. To cite the code or data, use DOI [10.5281/zenodo.24982016](https://doi.org/10.5281/zenodo.24982016) (version 1.0.1) or see `CITATION.cff`.
