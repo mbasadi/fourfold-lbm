@@ -1,0 +1,22 @@
+Data license
+
+Copyright (c) 2026 Mohammad Asadi
+
+The data in this repository (the data/ directory and the figure files in
+manuscript/figs/) are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
+
+    https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt the data for any purpose, provided you give
+appropriate credit, by citing the repository (see CITATION.cff) or the
+associated article, and indicate if changes were made.
+
+Scope of the licenses in this repository
+
+- Code (solver/, theory/, scripts/, analysis/, tests/, cloud/, lean/, Makefile):
+  MIT License, see LICENSE.
+- Data and figures (data/, manuscript/figs/): CC BY 4.0, as above.
+- The manuscript text (manuscript/main.tex, manuscript/main.pdf, manuscript/refs.bib)
+  and the review/ and notes/ directories are not covered by either license;
+  all rights reserved.

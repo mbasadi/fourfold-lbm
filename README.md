@@ -70,3 +70,9 @@ A is mostly a force-stencil effect (0.03 with the D2Q9 stencil, 0-0.01 with sten
 
 - All compute so far is CPU; ask before any GPU job over 2 GPU-hours.
 - The manuscript is an academic paper: no run logs, dates or costs in the text.
+
+## License
+
+Code is released under the MIT License (`LICENSE`). Data and figures (`data/`, `manuscript/figs/`) are released
+under CC BY 4.0 (`LICENSE-DATA`). The manuscript text and the `review/` and `notes/` directories are not covered by
+either license. To cite the code or data, see `CITATION.cff`.

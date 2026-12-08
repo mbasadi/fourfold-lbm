@@ -1444,3 +1444,12 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
   and analysis, drafting/revising claims), that figures are script-drawn data plots and schematics (no AI imagery),
   and how the author directed and verified. APS also requires research use in the methods: one sentence at the
   end of Sec. II points to the disclosure.
+
+## Part 59 - License and release v1.0
+
+- LICENSE (MIT) for code; LICENSE-DATA (CC BY 4.0) for data/ and manuscript/figs/; manuscript text, review/,
+  notes/ excluded (all rights reserved, pending journal copyright). README License section; CITATION.cff version 1.0
+  with both licenses; data availability statement names the licenses; reference note "Version 1.0".
+- GitHub release v1.0 created through the API. The Zenodo webhook could not be checked from here (hooks API not
+  permitted through the proxy); if the Zenodo integration was not on before the release, a new release is needed
+  for a DOI.
