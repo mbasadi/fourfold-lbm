@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "fourfold-lbm: Lattice Boltzmann code and data for the fourfold deformation of drops"
+authors:
+  - family-names: Asadi
+    given-names: Mohammad
+    orcid: "https://orcid.org/0000-0002-2167-0906"
+repository-code: "https://github.com/mbasadi/fourfold-lbm"
+date-released: 2026-12-08
+type: software

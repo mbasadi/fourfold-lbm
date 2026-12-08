@@ -154,6 +154,9 @@ the bulk the model has the equation of state $p=c_s^2\rho+Gc_s^2\psi^2/2$. We us
 stated otherwise, for which the coexisting densities of a flat axis-normal interface are close to
 $2.25$ and $0.056$ and the interface is about three lattice units wide.
 
+The derivations, solvers, simulations, and analyses of this work were carried out with the assistance of an AI
+tool, as described in the AI Use Disclosure at the end of the main text.
+
 %======================================================================
 \section{Exact steady-state equations}\label{sec:steady}
 
@@ -1252,18 +1255,25 @@ between $0.14$ and $0.43$ across the models, can be estimated before any drop is
 diagonal steady state into the band of axis-normal states, and a TRT scheme can be run at that $\Lambda$ at any
 viscosity.
 
-\begin{acknowledgments}
-The author used Claude (Anthropic), an AI assistant, in the derivations, the code, and the
-preparation of this article. All results, derivations, and text were reviewed and verified by the
-author.
-\end{acknowledgments}
-
 \section*{Data availability}
-The data that support the findings of this article are openly available at
-\url{https://github.com/mbasadi/fourfold-lbm}, together with the code that produced them: the lattice Boltzmann
-solver, the one-dimensional flat-interface solver, the kinetic-relation and inner-problem solvers, the symbolic check
-of Proposition~\ref{prop:steady}, and the numerical check of Proposition~\ref{prop:flat}. The repository will be
-archived with a persistent identifier on publication.
+The data that support the findings of this article are openly available~\cite{AsadiData2026}. The repository also
+contains the code that produced them: the lattice Boltzmann solver, the one-dimensional flat-interface solver, the
+kinetic-relation and inner-problem solvers, the symbolic check of Proposition~\ref{prop:steady}, the numerical check
+of Proposition~\ref{prop:flat}, and the scripts that produce every figure and table.
+
+\section*{AI Use Disclosure}
+This work used Claude Opus 5.5 (Anthropic) as a research and writing assistant, under the author's direction. It
+assisted with (i) derivations, including the steady-state conditions of Proposition~\ref{prop:steady}, the proof of
+Proposition~\ref{prop:flat}, the matching behind Proposition~\ref{prop:shape}, and the gradient and curvature
+expansions; (ii) code generation and debugging for the lattice Boltzmann, flat-interface, kinetic-relation, and
+inner-problem solvers and for the analysis and plotting scripts; (iii) running the simulations and the numerical
+analysis; and (iv) drafting and revising the text, including its scientific claims and explanations. The figures are
+plots of simulation data and schematics drawn by these scripts; none contains AI-generated imagery. Drafts of the
+manuscript were also reviewed with Grok 4.7 (xAI), whose comments were checked against the derivations and data
+before any change was made. The author directed the work and reviewed and verified all derivations, results, and text.
+The checks include symbolic and numerical verification of the derivations (Secs.~\ref{sec:steady}
+and~\ref{sec:flat}), comparison of the solvers with converged lattice Boltzmann simulations (Sec.~\ref{sec:flat} and
+Appendix~\ref{app:inner}), and comparison of the numbers in the text with the data of Ref.~\cite{AsadiData2026}.
 
 \appendix
 

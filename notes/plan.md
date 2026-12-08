@@ -1431,3 +1431,16 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
 - Table I notes converted from manual superscripts to REVTeX table footnotes; general note moved into the caption.
 - Still to do before submission: archive the repository with a DOI and cite it (APS asks for a persistent
   identifier in the data availability reference); repository is currently private.
+
+## Part 58 - Citable data and AI Use Disclosure (APS policy)
+
+- Repository confirmed public (GitHub API: visibility public). No LICENSE file yet.
+- Data availability statement now cites the repository as Ref. AsadiData2026 (refs.bib @misc, version of
+  8 Dec 2026); added CITATION.cff. A DOI still needs Zenodo (user enables the GitHub integration, then makes a
+  release); then add doi to AsadiData2026 and CITATION.cff.
+- AI disclosure moved out of the Acknowledgments (now removed: it held only the AI sentence) into an unnumbered
+  "AI Use Disclosure" section after the Data availability statement (no conflicts-of-interest statement exists),
+  stating tool and version (Claude Opus 5.5; Grok 4.7 for reviews), what it did (derivations, code, simulations
+  and analysis, drafting/revising claims), that figures are script-drawn data plots and schematics (no AI imagery),
+  and how the author directed and verified. APS also requires research use in the methods: one sentence at the
+  end of Sec. II points to the disclosure.
