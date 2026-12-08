@@ -12,8 +12,7 @@
 exact steady states and an evaporation--condensation mechanism}
 
 \author{Mohammad Asadi}
-\email{asadi.mohammadbagher@gmail.com}
-\homepage{https://orcid.org/0000-0002-2167-0906}
+\email[Contact author: ]{asadi.mohammadbagher@gmail.com}
 \affiliation{Independent Researcher, Montreal, QC, Canada}
 
 \date{\today}
@@ -107,29 +106,6 @@ anisotropy is set by the fourfold mass flux alone. That flux follows from a kine
 interfaces that carry a flow through them. Beyond leading order, the same approach explains why the
 displacement hardly depends on the relaxation, and why coefficients fitted on drops of moderate size are
 only effective values. Figure~\ref{fig:overview}(c) summarizes the argument.
-
-\begin{figure}[tb]
-\noindent\fbox{\begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}
-\small\leftskip=0pt\rightskip=0pt\parfillskip=0pt plus 1fil\noindent
-\textbf{Practical summary.} For a TRT scheme with Guo forcing, the fourfold amplitude of a drop of radius $R$
-is $a_4\simeq B+A/R$ (Sec.~\ref{sec:drops}).
-\begin{list}{\textbullet}{\setlength{\leftmargin}{1em}\setlength{\labelwidth}{0.7em}\setlength{\labelsep}{0.3em}%
-\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{3pt}}
-\item The displacement $A$ is set mainly by the force stencil. Stencils isotropic to sixth or eighth
-order reduce it from about $0.03$ to $0$--$0.01$.
-\item The size-independent part $B$ vanishes at a model-dependent $\Lambda^\ast$, which a TRT scheme can
-use at any viscosity: $0.14$--$0.43$ in the two-dimensional models studied here, about $0.3$ for D3Q19
-spheres. Values chosen for other reasons, such as $1/4$ or $3/16$, remove $B$ only by chance.
-\item To estimate $\Lambda^\ast$, compute two flat interfaces with the one-dimensional solver of
-Appendix~\ref{app:solver}: the static axis-normal interface, whose vapor density forms a narrow band, and
-the steady diagonal interface at a few values of $\Lambda$. $\Lambda^\ast$ lies close to where the diagonal
-vapor density crosses the upper edge of the band (Sec.~\ref{sec:prediction}). The flux construction of
-Sec.~\ref{sec:fluxflat} also gives the size of $B$.
-\item With both remedies (eighth-order stencil, $\Lambda=1/6$), $a_4R$ stays below $0.01$ for
-$R\approx13$--$26$, four to six times less than with BGK collision at $\tau=1$.
-\end{list}
-\end{minipage}}
-\end{figure}
 
 Section~\ref{sec:model} defines the model. Section~\ref{sec:steady} derives the steady-state
 equations, and Sec.~\ref{sec:flat} applies them to flat interfaces. Section~\ref{sec:drops}
@@ -528,25 +504,24 @@ drops. Brackets are 68\% bootstrap intervals over the initial radii, which measu
 $G=-5.5$, larger drops move the zero by $-0.02$ to $-0.03$, and the box size moves $B$ by up to
 $2.5\times10^{-4}$ (about $0.015$ in $\Lambda^\ast$); we take these as the systematic uncertainty of the
 small-drop zeros of the other models. The axis band gives the vapor densities of static axis-normal
-interfaces.}
+interfaces. Measured values are from linear fits of $a_4R$ over $R\approx13$--$26$ ($13$--$20$ for spheres, where
+$R\approx26$ at $\Lambda=0.2$ and $0.25$ confirms the lines), except where noted.}
 \label{tab:predict}
 \footnotesize
 \begin{ruledtabular}
 \begin{tabular}{lcccc}
 model & axis band & $(1,1)$ & $(2,1)$ & measured\\
 \hline
-$G=-5.5$ & 0.0556--0.0569 & 0.245 & 0.272 & 0.221--0.236$^{\rm b}$\\
+$G=-5.5$ & 0.0556--0.0569 & 0.245 & 0.272 & 0.221--0.236\footnote{Drops of radius $20$--$60$ in boxes of side
+$8R$ (Sec.~\ref{sec:comparison}), with $a_4$ extrapolated linearly or quadratically in $1/R$; drops of radius
+$13$--$40$ give $0.254$ ($0.242$--$0.267$).}\\
 $G=-5.0$ & 0.1194--0.1195 & 0.165 & 0.175 & 0.162 (0.160--0.164)\\
 $G=-5.8$ & 0.0291--0.0324 & 0.385 & 0.421 & 0.430 (0.349--0.463)\\
 6th-order & 0.0612--0.0620 & 0.147 & & 0.141 (0.134--0.150)\\
 8th-order & 0.0721--0.0723 & 0.131 & & 0.139 (0.136--0.143)\\
-D3Q19 & 0.0556--0.0569 & 0.245 & 0.272$^{\rm a}$ & 0.300 (0.281--0.320)\\
+D3Q19 & 0.0556--0.0569 & 0.245 & 0.272\footnote{For spheres the $(1,1,1)$ orientation gives $0.328$.} & 0.300 (0.281--0.320)\\
 \end{tabular}
 \end{ruledtabular}
-\begin{flushleft}\footnotesize $^{\rm a}$For spheres the $(1,1,1)$ orientation gives $0.328$.\\
-$^{\rm b}$Drops of radius $20$--$60$ in boxes of side $8R$ (Sec.~\ref{sec:comparison}), with $a_4$
-extrapolated linearly or quadratically in $1/R$; drops of radius $13$--$40$ give $0.254$ ($0.242$--$0.267$).\\
-Other measured values from linear fits of $a_4R$ over $R\approx13$--$26$, and $13$--$20$ for spheres ($R\approx26$ at $\Lambda=0.2$ and $0.25$ confirms the lines).\end{flushleft}
 \end{table}
 
 In two dimensions the measured zeros range from $0.14$ to $0.43$, a factor of three, and the
@@ -1179,12 +1154,18 @@ give; its fitted value is effective because the flux feeds back on itself. What 
 %======================================================================
 \section{Discussion}\label{sec:discussion}
 
-\emph{Practical consequences.} The two contributions call for two remedies, summarized in the practical-summary box of
-Sec.~\ref{sec:intro}. The displacement $A$ is reduced by an interaction stencil of higher
-isotropy~\cite{Shan2006,Sbragaglia2007}, and the size-independent anisotropy $B$ is removed by choosing
-$\Lambda=\Lambda^\ast$, which a TRT scheme allows at any viscosity. For the BGK collision, where
-$\Lambda=(\tau-1/2)^2$, the common choice $\tau=1$ is close to the zero for $G=-5.5$ in two dimensions, but not for
-other interaction strengths or in three dimensions.
+\emph{Practical consequences.} The two contributions call for two remedies. The displacement $A$ is reduced by an
+interaction stencil of higher isotropy~\cite{Shan2006,Sbragaglia2007}: with the stencils isotropic to sixth and
+eighth order it falls from about $0.03$ to $0$--$0.01$. The size-independent anisotropy $B$ is removed by choosing
+$\Lambda=\Lambda^\ast$, which a TRT scheme allows at any viscosity. With the eighth-order stencil at $\Lambda=1/6$,
+close to its zero, $a_4R$ stays below $0.01$ for $R\approx13$--$26$, four to six times less than for the standard model
+with BGK collision at $\tau=1$. The value of $\Lambda^\ast$ depends on the model and can be estimated before any drop
+is simulated, from two flat interfaces computed with the one-dimensional solver of Appendix~\ref{app:solver}: the
+static axis-normal interface, whose vapor densities form a narrow band, and the steady diagonal interface at a few
+values of $\Lambda$. $\Lambda^\ast$ lies close to where the diagonal vapor density crosses the upper edge of the band
+(Sec.~\ref{sec:prediction}); the flux construction of Sec.~\ref{sec:fluxflat} also gives the magnitude of $B$. For the
+BGK collision, where $\Lambda=(\tau-1/2)^2$, the common choice $\tau=1$ is close to the zero for $G=-5.5$ in two
+dimensions, but not for other interaction strengths or in three dimensions.
 
 \emph{Relation to spurious currents.} The circulation described here is part of what is usually called the
 spurious current of pseudopotential models, the steady flow near a curved interface that should be at
@@ -1278,10 +1259,11 @@ author.
 \end{acknowledgments}
 
 \section*{Data availability}
-The code (lattice Boltzmann solver, one-dimensional flat-interface solver, kinetic-relation and inner-problem
-solvers), the symbolic check of Proposition~\ref{prop:steady} and the numerical check of
-Proposition~\ref{prop:flat}, and the data behind every figure and table are available at
-\url{https://github.com/mbasadi/fourfold-lbm}, which will be archived with a permanent identifier on publication.
+The data that support the findings of this article are openly available at
+\url{https://github.com/mbasadi/fourfold-lbm}, together with the code that produced them: the lattice Boltzmann
+solver, the one-dimensional flat-interface solver, the kinetic-relation and inner-problem solvers, the symbolic check
+of Proposition~\ref{prop:steady}, and the numerical check of Proposition~\ref{prop:flat}. The repository will be
+archived with a persistent identifier on publication.
 
 \appendix
 

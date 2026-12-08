@@ -1419,3 +1419,15 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
 - Conclusions trimmed (linear-fit relation, 3D fit numbers, alpha moved out; kept quadratic relation, A_inf range,
   bubble 61-92%). Numeric check: no new numbers; only dropped middle values now in tables/figures.
 - Paper 27 pages.
+
+## Part 57 - Physical Review E conventions
+
+- Removed the practical-summary box (not used in PRE); its content now sits in the Discussion paragraph
+  "Practical consequences" (stencil reduces A 0.03 -> 0-0.01; Lambda* at any viscosity; both remedies 4-6x;
+  how to estimate Lambda* from the axis band and the diagonal state; BGK tau=1 remark).
+- Contact line in APS form (\email[Contact author: ]); removed \homepage ORCID line (ORCID is entered at submission).
+- Data availability statement in APS wording ("The data that support the findings of this article are openly
+  available ..."); order ack -> data availability -> appendixes -> references, as APS style requires.
+- Table I notes converted from manual superscripts to REVTeX table footnotes; general note moved into the caption.
+- Still to do before submission: archive the repository with a DOI and cite it (APS asks for a persistent
+  identifier in the data availability reference); repository is currently private.
