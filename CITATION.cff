@@ -6,9 +6,7 @@ authors:
     given-names: Mohammad
     orcid: "https://orcid.org/0000-0002-2167-0906"
 repository-code: "https://github.com/mbasadi/fourfold-lbm"
-version: "1.0"
+version: "1.0.1"
 date-released: 2026-12-08
 type: software
-license:
-  - MIT
-  - CC-BY-4.0
+license: MIT

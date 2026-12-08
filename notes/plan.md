@@ -1453,3 +1453,11 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
 - GitHub release v1.0 created through the API. The Zenodo webhook could not be checked from here (hooks API not
   permitted through the proxy); if the Zenodo integration was not on before the release, a new release is needed
   for a DOI.
+
+## Part 60 - Zenodo fix
+
+- Zenodo marked release v1.0 "Failed". cffconvert shows CITATION.cff -> Zenodo metadata with license id as a list
+  [MIT, CC-BY-4.0]; a Zenodo record takes one license. Added .zenodo.json (takes precedence over CITATION.cff):
+  title, upload_type software, HTML description with the dual-license note, creator with ORCID and affiliation,
+  license "mit", keywords, version 1.0.1. CITATION.cff license now single MIT (data license stated in LICENSE-DATA,
+  README, the paper). Reference note "Version 1.0.1". User to publish release v1.0.1.

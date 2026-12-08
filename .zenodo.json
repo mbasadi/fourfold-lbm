@@ -1,0 +1,24 @@
+{
+  "title": "fourfold-lbm: Lattice Boltzmann code and data for the fourfold deformation of drops",
+  "upload_type": "software",
+  "description": "<p>Code and data for the article <em>Fourfold deformation of drops in pseudopotential lattice Boltzmann models: exact steady states and an evaporation–condensation mechanism</em> (submitted to Physical Review E).</p><ul><li><code>solver/</code>: D2Q9 and D3Q19 pseudopotential lattice Boltzmann solvers (TRT collision, Guo forcing)</li><li><code>theory/</code>: exact steady-state equations, one-dimensional flat-interface solver, kinetic-relation and curved inner-problem solvers, checks of Propositions 1 and 2</li><li><code>scripts/</code>, <code>analysis/</code>: simulation drivers, shape measurement, and the scripts that produce every figure and table</li><li><code>data/</code>: the data behind every figure and table</li><li><code>manuscript/</code>: the article source and PDF</li></ul><p>Licenses: code under the MIT License (LICENSE); data and figures (data/, manuscript/figs/) under CC BY 4.0 (LICENSE-DATA). The manuscript text and the review/ and notes/ directories are not covered by either license.</p>",
+  "creators": [
+    {
+      "name": "Asadi, Mohammad",
+      "orcid": "0000-0002-2167-0906",
+      "affiliation": "Independent Researcher, Montreal, QC, Canada"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "version": "1.0.1",
+  "keywords": [
+    "lattice Boltzmann",
+    "pseudopotential model",
+    "Shan-Chen",
+    "two-relaxation-time collision",
+    "multiphase flow",
+    "lattice anisotropy",
+    "drop deformation"
+  ]
+}
