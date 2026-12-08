@@ -3,7 +3,7 @@ message: "If you use this code or data, please cite it as below."
 title: "fourfold-lbm: Lattice Boltzmann code and data for the fourfold deformation of drops"
 authors:
   - family-names: Asadi
-    given-names: Mohammad
+    given-names: Mohammad Bagher
     orcid: "https://orcid.org/0000-0002-2167-0906"
 repository-code: "https://github.com/mbasadi/fourfold-lbm"
 doi: "10.5281/zenodo.24982016"

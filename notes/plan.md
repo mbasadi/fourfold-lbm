@@ -1468,3 +1468,9 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
   AsadiData2026 now Zenodo with DOI, version 1.0.1, source URL; CITATION.cff doi; README DOI badge and citation line.
 - scripts/make_arxiv.sh builds fourfold-lbm-arxiv.tar.gz (main.tex, main.bbl, 16 figure PDFs, 0.6 MB) and checks
   that it compiles on its own; output text identical to the repository PDF. Tarball git-ignored.
+
+## Part 62 - Author name
+
+- Author is Mohammad Bagher Asadi (user). Updated main.tex \author, refs.bib (Asadi, Mohammad Bagher -> "M. B. Asadi"),
+  CITATION.cff, .zenodo.json, LICENSE, LICENSE-DATA; rebuilt PDF and the arXiv package. The Zenodo v1.0.1 record
+  still says "Asadi, Mohammad": the user can edit its metadata on Zenodo (no new version needed).
