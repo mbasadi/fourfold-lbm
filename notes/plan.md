@@ -1402,3 +1402,20 @@ must be made public/archived before submission). App F: Q -> \mathcal Q (same ob
   converged by 5000 steps, equals map3d r0 = 13.3). The 3D solver has no higher-order force stencil, so only Lambda.
   2D D2Q9 R = 20: BGK tau = 1, D2Q9 force (a4R 0.0452) -> TRT Lambda = 1/6, eighth-order stencil (a4R 0.0077); both
   equal the committed map runs (0.0452, 0.0077).
+
+## Part 56 - Readability revision (user: items 1-3, 5-7 of my list; no symbol table)
+
+- Split old Sec. VII (10 subsections, ~6100 words) into VII "Mechanism and magnitude" (cycle, outer flow and
+  shape law, flux from flat interfaces, comparison with drops; ~2600 words) and new VIII "Beyond the leading order"
+  (displacement, flux at 1/R, convergence, drops and bubbles, residual; ~3300). New labels: sec:cycle,
+  sec:comparison, sec:flux1R, sec:beyond, eq:kinetic, eq:closure, app:V0. All sec:mechanism refs re-pointed.
+- Abstract 326 -> 256 tokens (~230 words): problem, two parts, Prop. 2, cycle, -nu m4/sigma, flux from flat
+  interfaces (1e-4), Lambda* computable, bubbles/spheres one line. A_inf, R^-1/2, 0.86-0.97 moved out.
+- Practical-summary box (float, page 2): A from stencil (0.03 -> 0-0.01), Lambda* model-dependent (0.14-0.43, ~0.3
+  spheres), how to estimate it from two flat interfaces, both remedies give a4R < 0.01 (4-6x below BGK tau=1).
+- Opening sentences for III, IV, V, VII, VIII; closing summaries for V, VII D, VIII. Sentences split throughout.
+- Moved to appendices: run-exclusion details (App. G), vapor-inertia numbers (App. D), quadrature and tension
+  choice incl. Tolman/Lulli remark (App. E), order-one V0 extrapolation details (new App. F subsection).
+- Conclusions trimmed (linear-fit relation, 3D fit numbers, alpha moved out; kept quadratic relation, A_inf range,
+  bubble 61-92%). Numeric check: no new numbers; only dropped middle values now in tables/figures.
+- Paper 27 pages.
