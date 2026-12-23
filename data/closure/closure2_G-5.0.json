@@ -1,0 +1,56 @@
+[
+ {
+  "Lambda": 0.0625,
+  "rho_l0": 1.8873485034036832,
+  "axis_in_band": false,
+  "J4": 0.004735392939617635,
+  "B_flux": -0.0029537131609391437,
+  "axis": "offset-averaged",
+  "n_orient": 14
+ },
+ {
+  "Lambda": 0.1,
+  "rho_l0": 1.8878075005505406,
+  "axis_in_band": false,
+  "J4": 0.0016049922691352687,
+  "B_flux": -0.001601788691751765,
+  "axis": "offset-averaged",
+  "n_orient": 14
+ },
+ {
+  "Lambda": 0.1667,
+  "rho_l0": 1.8884657335808104,
+  "axis_in_band": true,
+  "J4": -0.00012927395155348955,
+  "B_flux": 0.00021506953816334036,
+  "axis": "offset-averaged",
+  "n_orient": 14
+ },
+ {
+  "Lambda": 0.25,
+  "rho_l0": 1.889118387041088,
+  "axis_in_band": false,
+  "J4": -0.0007552103900458347,
+  "B_flux": 0.0018842574601941981,
+  "axis": "offset-averaged",
+  "n_orient": 14
+ },
+ {
+  "Lambda": 0.35,
+  "rho_l0": 1.8897510689858192,
+  "axis_in_band": false,
+  "J4": -0.0009678684729367817,
+  "B_flux": 0.0033807780990805746,
+  "axis": "offset-averaged",
+  "n_orient": 14
+ },
+ {
+  "Lambda": 1.0,
+  "rho_l0": 1.8922048273709442,
+  "axis_in_band": false,
+  "J4": -0.0008067147991805549,
+  "B_flux": 0.008051045900005537,
+  "axis": "offset-averaged",
+  "n_orient": 14
+ }
+]

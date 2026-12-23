@@ -1,0 +1,5 @@
+tau+=1.0 Lambda=0.1 slab=diag: rho_v=0.054014 rho_l=2.244464 max|u_n|=9.989e-03
+tau+=2.0 Lambda=0.1 slab=diag: rho_v=0.053989 rho_l=2.244425 max|u_n|=3.328e-03
+tau+=2.0 Lambda=0.25 slab=diag: rho_v=0.056974 rho_l=2.248734 max|u_n|=3.309e-03
+tau+=0.7 Lambda=0.25 slab=diag: rho_v=0.057195 rho_l=2.249061 max|u_n|=2.483e-02
+tau+=1.0 Lambda=0.04 slab=diag: rho_v=0.048526 rho_l=2.241246 max|u_n|=1.067e-02
