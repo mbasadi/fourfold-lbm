@@ -24,7 +24,7 @@ for t in Td:
 for t in Tb:
     m, p = np.array(t["m_out"]), np.array(t["pred"])
     ax[1].plot(1e4 * (p - p.mean()), 1e4 * (m - m.mean()), "^", ms=2.5, mfc="none", color=cols[t["Lambda"]])
-nu, sig = 1 / 6, 0.059
+nu, sig = 1 / 6, 0.0636  # virial tension
 for t in Td:
     cs = sorted([c for c in C if c["Lambda"] == t["Lambda"] and c["Rt"] == t["Rt"]], key=lambda c: c["k"])
     a = np.array([c["a4R"] for c in cs]); p = -(nu / sig) * np.array(t["R"]) * np.array(t["pred"])

@@ -5,8 +5,7 @@
       imposed flux, with the windows where the liquid plateaus are read. Data: data/closure/kinetic_slab_21.npz
       (theory/kinetic_slab_profile.py).
   manuscript/figs/inner_problem.pdf  (Appendix F) first-order outputs q K(theta) and Gamma(theta) for four Lambda
-      (data/closure/curved2_<Lambda>.json) and the second-order Gamma_2(theta) at Lambda = 1/4 for drops and bubbles
-      with three fit windows (data/closure/inner2_scan_final_0.25.json).
+      (data/closure/curved_closed_<Lambda>.json, theory/curved_closed.py).
 """
 
 import json
@@ -58,8 +57,8 @@ def kinetic_slab():
     ax2.fill_between(x, 0, -phi * np.sign(d["A"]) / np.abs(phi).max(), color="#c77c1e", alpha=0.3, lw=0)
     ax2.set_ylim(-1.2, 4.5)
     ax2.set_yticks([])
-    a.text(x[n // 2] + 7, 0.45, r"fan $A\phi_l$", color="#c77c1e", fontsize=7, ha="left")
-    a.text(1.5, 0.75, r"$-A\phi_v$", color="#c77c1e", fontsize=7, ha="left")
+    a.text(x[n // 2] + 7, 0.45, r"force $f_0\phi_l$", color="#c77c1e", fontsize=7, ha="left")
+    a.text(1.5, 0.75, r"$-f_0\phi_v$", color="#c77c1e", fontsize=7, ha="left")
     a.text(0.01, 0.97, "(a)", transform=a.transAxes, va="top")
 
     dr = (r - rs) * 1e4
@@ -87,42 +86,22 @@ def kinetic_slab():
 
 
 def inner_problem():
-    fig, axs = plt.subplots(1, 3, figsize=(7.0, 2.35), gridspec_kw={"wspace": 0.33})
-    a, b, c = axs
+    fig, axs = plt.subplots(1, 2, figsize=(3.4, 1.9), gridspec_kw={"wspace": 0.48})
+    a, b = axs
     for lam in (0.125, 0.1667, 0.25, 0.35):
-        rows = json.load(open(D / f"curved2_{lam}.json"))["rows"]
-        th = np.degrees([r["theta"] for r in rows])
-        q = 2 * lam
-        a.plot(th, [q * r["K"] for r in rows], MARK[lam] + "-", color=COLS[lam], ms=3, mfc="white", mew=0.8, lw=0.8,
-               label=LAB[lam])
-        b.plot(th, [r["Gamma"] for r in rows], MARK[lam] + "-", color=COLS[lam], ms=3, mfc="white", mew=0.8, lw=0.8)
-    a.set_ylabel(r"$qK(\theta)$")
-    b.set_ylabel(r"$\Gamma(\theta)$")
-    a.legend(fontsize=6.5, frameon=False, loc="lower left", handlelength=1.6, borderaxespad=0.2)
-    S = json.load(open(D / "inner2_scan_final_0.25.json"))
-    styles = {"a16": ("o", 16), "a20": ("s", 20), "a24": ("^", 24)}
-    for kind, col in (("drop", BLUE), ("bubble", RED)):
-        rows = S[kind]["rows"]
-        deg = np.array([r["deg"] for r in rows])
-        for key, (mk, _) in styles.items():
-            g2 = np.array([r[key]["Gamma"] for r in rows])
-            c.plot(deg, g2, mk, color=col, ms=3, mfc="white" if key != "a20" else col, mew=0.7, ls="none")
-        g20 = np.array([r["a20"]["Gamma"] for r in rows])
-        ok = deg >= 5
-        c.plot(deg[ok], g20[ok], color=col, lw=0.7)
-    c.axvspan(0, 5, color="0.88", lw=0)
-    c.text(2.5, -1.9, "near-\naxis\nwedge", ha="center", va="top", fontsize=6.3, color="0.35")
-    c.text(30, -2.4, "drops", color=BLUE, fontsize=7)
-    c.text(30, -3.1, "bubbles", color=RED, fontsize=7)
-    c.text(44, -7.9, r"fits from 16, 20, 24 l.u.", fontsize=6.3, ha="right", color="0.35")
-    c.set_ylim(-8.4, 1.0)
-    c.set_ylabel(r"$\Gamma_2(\theta)$, $\Lambda=1/4$")
-    for ax, lab in zip(axs, "abc"):
+        o = json.load(open(D / f"curved_closed_{lam}.json"))
+        th = np.degrees([r["theta"] for r in o["rows"]])
+        a.plot(th, [2 * lam * k for k in o["K"]], MARK[lam] + "-", color=COLS[lam], ms=2.6, mfc="white", mew=0.7, lw=0.8, label=LAB[lam])
+        b.plot(th, [r["Gamma"] for r in o["rows"]], MARK[lam] + "-", color=COLS[lam], ms=2.6, mfc="white", mew=0.7, lw=0.8)
+    a.set_ylabel(r"$qK(\theta)$", labelpad=1)
+    b.set_ylabel(r"$\Gamma(\theta)$", labelpad=1)
+    for ax, lab in zip(axs, "ab"):
         ax.set_xlim(0, 45)
         ax.set_xticks([0, 15, 30, 45])
         ax.set_xlabel(r"$\theta$ (degrees)")
-        ax.axhline(0, color="0.7", lw=0.4) if ax is c else None
         ax.text(-0.2, 1.02, f"({lab})", transform=ax.transAxes, va="bottom")
+    h, lb = a.get_legend_handles_labels()
+    fig.legend(h, lb, loc="lower center", bbox_to_anchor=(0.5, 0.97), ncol=4, fontsize=6.3, frameon=False, handlelength=1.2, columnspacing=0.8, handletextpad=0.3)
     fig.savefig(FIGS / "inner_problem.pdf")
     plt.close(fig)
 

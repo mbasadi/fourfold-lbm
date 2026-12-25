@@ -10,9 +10,63 @@ member of the offset family (no terrace pinning).
 Classes: CFlat (static slab), CFanSlab (two interfaces, imposed through-flux Jn, fans of amplitude A).
 """
 import numpy as np
+from scipy.linalg import lu_factor, lu_solve, solve_triangular
 from scipy.optimize import least_squares, root
 
 from flat1d import E, G, RHO_L, RHO_V, W, Flat, force_stencil, psi
+
+
+class _Sol:
+    def __init__(self, x):
+        self.x = x
+
+
+def fast_root(fun, x0, args=(), singular=False, tol=2e-14, eps=1e-7, maxit=25, cache=None, lsq=False, **_):
+    """Newton with a finite-difference Jacobian, reused while the residual keeps falling by 30x per step. The static
+    slab is translation invariant, so its Jacobian is singular: there the matrix is bordered
+    with the translation mode; singular = number of fields. cache: dict that
+    keeps the factorization between calls with nearby states (imposed fluxes only)."""
+    x = np.array(x0, float)
+    f = fun(x, *args)
+    solve = cache.get(len(x)) if cache is not None else None
+    for _it in range(maxit):
+        res = np.abs(f).max()
+        if res < tol:
+            break
+        if solve is None:
+            Jm = np.empty((len(f), len(x)))
+            for k in range(len(x)):
+                y = x.copy()
+                y[k] += eps
+                Jm[:, k] = (fun(y, *args) - f) / eps
+            if singular:
+                u = np.concatenate([np.roll(c, -1) - np.roll(c, 1) for c in x.reshape(singular, -1)])
+                u /= np.linalg.norm(u)  # translation mode: border the matrix with it
+                lu = lu_factor(np.block([[Jm, u[:, None]], [u[None, :], np.zeros((1, 1))]]))
+                solve = lambda b, lu=lu: lu_solve(lu, np.append(b, 0.0))[:-1]  # noqa: E731
+            elif lsq:  # consistent system with a few redundant rows
+                Q, Rm = np.linalg.qr(Jm)
+                solve = lambda b, Q=Q, Rm=Rm: solve_triangular(Rm, Q.T @ b)  # noqa: E731
+            else:
+                lu = lu_factor(Jm)
+                solve = lambda b, lu=lu: lu_solve(lu, b)  # noqa: E731
+            if cache is not None:
+                cache[len(x)] = solve
+        dx = solve(f)
+        xn = x - dx
+        fn = fun(xn, *args)
+        new = np.abs(fn).max()
+        while res > 1e-6 and not new < res and np.abs(dx).max() > 1e-8:  # far from the root: shorten the step
+            dx = dx / 2
+            xn = x - dx
+            fn = fun(xn, *args)
+            new = np.abs(fn).max()
+        if new > res and res < 1e-11:
+            break
+        if new > res / 30:
+            solve = None
+        x, f = xn, fn
+    return _Sol(x)
 
 
 class CFlat(Flat):
@@ -91,8 +145,7 @@ class CFanSlab(CFlat):
         r0 = self.initial() if r0 is None else r0
         mass = r0.sum() if mass is None else mass
         self.A = 0.0
-        sol = root(self.residual, np.concatenate([r0, np.zeros(2 * self.n)]), args=(mass,), method="hybr",
-                   options={"xtol": 1e-14, "maxfev": 400000})
+        sol = fast_root(self.residual, np.concatenate([r0, np.zeros(2 * self.n)]), args=(mass,), singular=3)
         x = sol.x
         return x[: self.n], x[self.n:].reshape(2, self.n), np.abs(self.residual(x, mass)).max()
 
@@ -103,7 +156,7 @@ class CFanSlab(CFlat):
             sol = least_squares(lambda x: self.residual_full(x, mass), x0, xtol=1e-15, ftol=1e-15, gtol=1e-15,
                                 max_nfev=400)
         else:
-            sol = root(self.residual_full, x0, args=(mass,), method="hybr", options={"xtol": 1e-14, "maxfev": 400000})
+            sol = fast_root(self.residual_full, x0, args=(mass,), cache=self.__dict__.setdefault("_lu", {}))
         x = sol.x
         err = np.abs(self.residual_full(x, mass)).max()
         self.A = x[-1]
@@ -188,7 +241,7 @@ class CFanSlab2(CFanSlab):
     def solve2(self, r0, J0, A0, B0, mass, Jn, Jt):
         self.Jn, self.Jt = Jn, Jt
         x0 = np.concatenate([r0, J0.ravel(), [A0, B0]])
-        sol = root(self.residual2, x0, args=(mass,), method="hybr", options={"xtol": 1e-14, "maxfev": 400000})
+        sol = fast_root(self.residual2, x0, args=(mass,), cache=self.__dict__.setdefault("_lu", {}))
         x = sol.x
         err = np.abs(self.residual2(x, mass)).max()
         self.A, self.B = x[-2], x[-1]
@@ -229,7 +282,7 @@ class CFanSlab3(CFanSlab2):
     def solve2(self, r0, J0, A0, B0, mass, Jn, Jt):
         self.Jn, self.Jt = Jn, Jt
         x0 = np.concatenate([r0, J0.ravel(), [A0, B0, self.C]])
-        sol = root(self.residual3, x0, args=(mass,), method="hybr", options={"xtol": 1e-14, "maxfev": 400000})
+        sol = fast_root(self.residual3, x0, args=(mass,), cache=self.__dict__.setdefault("_lu", {}))
         x = sol.x
         err = np.abs(self.residual3(x, mass)).max()
         self.A, self.B, self.C = x[-3], x[-2], x[-1]

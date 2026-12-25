@@ -18,6 +18,24 @@
   "n_orient": 14
  },
  {
+  "Lambda": 0.125,
+  "rho_l0": 1.888073207593234,
+  "axis_in_band": false,
+  "J4": 0.0006827572426076122,
+  "B_flux": -0.0008517430671252646,
+  "axis": "offset-averaged",
+  "n_orient": 14
+ },
+ {
+  "Lambda": 0.158,
+  "rho_l0": 1.888388268286887,
+  "axis_in_band": true,
+  "J4": -5.282734832447227e-06,
+  "B_flux": 8.33006091343974e-06,
+  "axis": "offset-averaged",
+  "n_orient": 14
+ },
+ {
   "Lambda": 0.1667,
   "rho_l0": 1.8884657335808104,
   "axis_in_band": true,

@@ -13,22 +13,36 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.ndimage import map_coordinates
+from scipy.ndimage import map_coordinates, spline_filter
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "analysis"))
 import an
 
 
-def polar(field, centre, r, theta):
+def polar(coef, centre, r, theta):
+    # coef: cubic-spline coefficients of the field, spline_filter(field, order=3, mode="grid-wrap")
     # arrays are [y, x]; centre from an.measure is (row, col)
     rows = centre[0] + r * np.sin(theta)
     cols = centre[1] + r * np.cos(theta)
-    return map_coordinates(field, [rows, cols], order=3, mode="grid-wrap")
+    return map_coordinates(coef, [rows, cols], order=3, mode="grid-wrap", prefilter=False)
 
 
 def harmonic(values, theta, n=4, kind="cos"):
     f = np.cos(n * theta) if kind == "cos" else np.sin(n * theta)
     return 2 * np.mean(values * f)
+
+
+def equimolar_a4(coef, centre, R, th, step=0.05, far=14.0, near=8.0):
+    """Fourfold amplitude of the equimolar surface, from the density alone (no contour): the cos 4theta part of the density,
+    minus the bulk fields (r^4 inside, r^-4 outside, fitted between `near` and `far` from the interface), integrated over
+    r dr across the layer and divided by (rho_in - rho_out) R^2."""
+    r = R + step * (np.arange(-int(min(far, R - 2) / step), int(far / step)) + 0.5)  # R lies between two points
+    rho = polar(coef, centre, r[:, None], th[None, :])
+    c4 = 2 * (rho * np.cos(4 * th)).mean(1)
+    i, o = r < R - near, r > R + near
+    x, y = (r / R) ** 4, (r / R) ** -4.0
+    bulk = np.where(r < R, (c4[i] @ x[i]) / (x[i] @ x[i]) * x, (c4[o] @ y[o]) / (y[o] @ y[o]) * y)
+    return float(((c4 - bulk) * r).sum() * step / ((rho[i].mean() - rho[o].mean()) * R**2))
 
 
 def analyse(path, L, G=-5.5):
@@ -42,15 +56,17 @@ def analyse(path, L, G=-5.5):
     psi = 1 - np.exp(-rho)
     p = rho / 3 + G * psi**2 / 6
     th = 2 * np.pi * np.arange(720) / 720
+    crho, cjx, cjy, cvx, cvy, cp = (spline_filter(f, order=3, mode="grid-wrap") for f in (rho, rho * ux, rho * uy, ux, uy, p))
+    m["a4_eq"] = equimolar_a4(crho, c, R, th)
     out = []
     for r in np.arange(2.0, min(L / 2 - 2, R + 30), 1.0):
         ct, st = np.cos(th), np.sin(th)
-        rr = polar(rho, c, r, th)
-        jx, jy = polar(rho * ux, c, r, th), polar(rho * uy, c, r, th)
-        vx, vy = polar(ux, c, r, th), polar(uy, c, r, th)
+        rr = polar(crho, c, r, th)
+        jx, jy = polar(cjx, c, r, th), polar(cjy, c, r, th)
+        vx, vy = polar(cvx, c, r, th), polar(cvy, c, r, th)
         jr = jx * ct + jy * st
         ut = -vx * st + vy * ct
-        pp = polar(p, c, r, th)
+        pp = polar(cp, c, r, th)
         out.append(
             (
                 r,

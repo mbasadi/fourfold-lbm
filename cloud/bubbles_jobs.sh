@@ -6,6 +6,7 @@ steps() { case $1 in 20) echo 150000;; 30) echo 300000;; 40) echo 400000;; 60) e
 : > jobs1.txt; : > jobs2.txt
 for lam in 0.125 0.1667 0.25 0.35; do for rt in 60 40 30 20; do for k in 0 1 2 3; do
   r0=$(python3 -c "print($rt+0.3+0.25*$k)"); L=$(L_OF $rt); st=$(steps $rt)
+  [ "$lam $rt $k" = "0.125 20 0" ] && st=600000  # this bubble is still moving at 150000 steps
   if [ $rt = 60 ]; then echo "4 $L $r0 $st $lam $rt $k" >> jobs1.txt; else echo "1 $L $r0 $st $lam $rt $k" >> jobs2.txt; fi
 done; done; done
 run() { th=$1; L=$2; R=$3; st=$4; lam=$5; rt=$6; k=$7; c=$((L/2)); f=out/bub_L${L}_R${rt}_k${k}_${lam}.bin

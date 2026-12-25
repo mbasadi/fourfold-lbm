@@ -1,12 +1,15 @@
 """Slip law on the drops at finite R: slip(R) = V_v - V_l from the Stokes fits (windows as in interface_stress.conditions)
 against the zero-shear flat slip s4 plus a curvature part and a slip length times the vapour shear:
    slip - s4 = c1/R - ell dV_v/dr.   Fit (c1, ell) per Lambda; inner problem (Lambda 1/4): ell ~ 3.75, c1 ~ 0.055.
-Uses the cached ring profiles /tmp/prof/ob_*.npz. -> data/closure/slip_law_drops.json"""
+Uses the cached ring profiles $FOURFOLD_WORK/prof/ob_*.npz. -> data/closure/slip_law_drops.json"""
+import os
+
 import json, sys
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "theory"))
 from interface_stress import BASIS, fit_phase  # noqa: E402
+WORK = os.environ.get("FOURFOLD_WORK", "work")  # raw fields and cached profiles
 NU = 1 / 6
 o1 = {round(x["Lambda"], 4): x for x in json.load(open(ROOT / "data/closure/o1_outer.json"))}
 def dV(c, pw, R, mu, h=1e-4):
@@ -17,7 +20,7 @@ for lam in ("0.125", "0.1667", "0.25", "0.35"):
     for Rt in (20, 30, 40, 60):
         acc = []
         for k in range(4):
-            z = np.load(f"/tmp/prof/ob_{lam}_{Rt}_{k}.npz"); t = z["t"]; R = float(z["R"])
+            z = np.load(f"{WORK}/prof/ob_{lam}_{Rt}_{k}.npz"); t = z["t"]; R = float(z["R"])
             r, rho, jr4, ut4 = t[:, 0], t[:, 1], t[:, 4], t[:, 5]
             res = {}
             for name, sel, pw in (("l", (r >= 4) & (r <= R - 5), (4, 6)), ("v", (r >= R + 5) & (r <= R + 14), (-4, -2))):

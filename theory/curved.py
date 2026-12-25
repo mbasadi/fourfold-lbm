@@ -59,7 +59,9 @@ class Curved:
         z = fs.z[i0:i1]
         rr = r[i0:i1]
         rl, rv = rr[: int(4 / self.h)].mean(), rr[-int(4 / self.h):].mean()
-        return z[0] + (rr.sum() * self.h - rv * (z[-1] + self.h - z[0])) / (rl - rv)
+        # the rectangle sum covers [z0 - h/2, z_end + h/2], so the liquid column starts half a cell before z[0]
+        # (without the h/2 the position came out 0.125 too far out at h = 0.25; corrected 2026-12-23)
+        return z[0] - 0.5 * self.h + (rr.sum() * self.h - rv * (z[-1] + self.h - z[0])) / (rl - rv)
 
     def plateau_l(self, fs, r):
         z1 = self.ze1(fs, r)

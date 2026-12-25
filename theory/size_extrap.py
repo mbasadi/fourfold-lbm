@@ -1,5 +1,7 @@
 """Interface data of steady drops at three radii (box/R fixed ~4.9) and their extrapolation
 q(R) = q0 + q1/R. Usage: size_extrap.py Lambda f13 f26 f39"""
+import os
+
 import sys
 from pathlib import Path
 import numpy as np
@@ -27,4 +29,5 @@ for k in keys:
     out[k] = dict(values=y.tolist(), q0=c[0], q1=c[1], q0_big2=c2[0])
     print(f"  {k:8s} " + " ".join(f"{v:+.3e}" for v in y) + f"   q0={c[0]:+.3e} q1={c[1]:+.3e}  (q0 from R26,R39: {c2[0]:+.3e})")
 import json
-json.dump(dict(Lambda=lam, R=R.tolist(), data=out), open(f"/tmp/diag/extrap_{lam}.json", "w"), indent=1)
+WORK = os.environ.get("FOURFOLD_WORK", "work")  # raw fields and cached profiles
+json.dump(dict(Lambda=lam, R=R.tolist(), data=out), open(f"{WORK}/diag/extrap_{lam}.json", "w"), indent=1)

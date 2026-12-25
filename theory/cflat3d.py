@@ -12,7 +12,7 @@ interface pinned (density at one node).
 stress3(): link-spread lattice stress (kinetic + bond), as theory/cmoment.py, with P_tt the mean of the two tangential
 diagonal components; tension = excess of P_nn - P_tt (theory/layer_moment.excess_moment)."""
 import numpy as np
-from scipy.optimize import root
+from cflat import fast_root
 
 from flat1d import E3, G, RHO_L, RHO_V, W3, Flat, psi
 import layer_moment as lm
@@ -135,18 +135,16 @@ class CSlab3(Flat):
         self.mode = "static"
         r0 = self.initial()
         mass = r0.sum()
-        sol = root(lambda x: self.residual_all(np.concatenate([x, np.zeros(5)]), mass), np.concatenate([r0, np.zeros(3 * self.n)]),
-                   method="hybr", options={"xtol": 1e-14, "maxfev": 400000})
+        sol = fast_root(lambda x: self.residual_all(np.concatenate([x, np.zeros(5)]), mass), np.concatenate([r0, np.zeros(3 * self.n)]), singular=4)
         x = sol.x
         err = np.abs(self.residual_all(np.concatenate([x, np.zeros(5)]), mass)).max()
         return x[:self.n], x[self.n:].reshape(3, self.n), err, mass
 
     def solve_flow(self, r0, J0, mass, Jn, Ut, amp0=None):
-        from scipy.optimize import least_squares
         self.mode = "flow"
         self.Jn, self.Ut = Jn, np.asarray(Ut, float)
         x0 = np.concatenate([r0, J0.ravel(), np.zeros(5) if amp0 is None else amp0])
-        sol = least_squares(lambda x: self.residual_all(x, mass), x0, method="lm", xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=200)
+        sol = fast_root(lambda x: self.residual_all(x, mass), x0, lsq=True)
         x = sol.x
         err = np.abs(self.residual_all(x, mass)).max()
         return x[:self.n], x[self.n:4 * self.n].reshape(3, self.n), x[4 * self.n:], err
@@ -207,6 +205,33 @@ def stress3(fs, r, J):
         Pnn += (e @ nh) ** 2 * V * Bx
         Ptt += 0.5 * ((e @ t1) ** 2 + (e @ t2) ** 2) * V * Bx
     return np.fft.ifft(Pnn).real, np.fft.ifft(Ptt).real, chk
+
+
+def tension_along(fs, r, J, t, margin=8.0):
+    """Component t.gamma.t of the surface stress: excess of P_nn - P_tt for one tangential direction t."""
+    f, fstar, _ = populations3(fs, r, J)
+    nh = fs.nh
+    g = np.zeros(fs.n, complex)
+    for i in range(1, len(fs.W)):
+        e = fs.E[i]
+        Bx = box(fs, fs.cs[i]) if abs(fs.cs[i]) > 1e-12 else 1.0
+        g += ((e @ nh) ** 2 - (e @ t) ** 2) * np.fft.fft(fstar[i]) * Bx
+    ps = psi(r); P = np.fft.fft(ps)
+    for (e, w), mshift in zip(fs.stencil, fs.st_shift):
+        c = e @ nh
+        Bx = box(fs, c) if abs(c) > 1e-12 else 1.0
+        g += ((e @ nh) ** 2 - (e @ t) ** 2) * np.fft.fft(0.5 * fs.g * w * ps * np.fft.ifft(P * mshift).real) * Bx
+    g = np.fft.ifft(g).real
+    return lm.excess_moment(fs.z, g, r, fs.h, fs.L / 2 + margin, fs.L - margin, 1 / fs.h, fs.n, r, t @ (fs.q * J / r))[0]
+
+
+def surface_stress(fs, r, J):
+    """Mean tension and traceless in-plane part (3x3 Cartesian tensor) of the surface stress gamma = T P + D."""
+    t1, t2 = fs.t1, fs.t2
+    g1, g2, g12 = (tension_along(fs, r, J, t) for t in (t1, t2, (t1 + t2) / np.sqrt(2)))
+    T = 0.5 * (g1 + g2)
+    d11, d12 = 0.5 * (g1 - g2), g12 - T
+    return T, d11 * (np.outer(t1, t1) - np.outer(t2, t2)) + d12 * (np.outer(t1, t2) + np.outer(t2, t1))
 
 
 def tension3(fs, r, J, margin=8.0):

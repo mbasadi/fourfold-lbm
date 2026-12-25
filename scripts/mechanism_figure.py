@@ -203,15 +203,15 @@ def plot():
         ("1  Flat interfaces: only an axis-normal one\n"
          "can be at rest; other orientations carry a\n"
          r"steady flow and a $\Lambda$-dependent coexistence"),
-        (r"2  A density at rest has the form $f(x)+h(y)$;" "\n"
-         "a drop has not, so mass circulates, with\n"
+        ("2  A drop has one bulk state for every direction,\n"
+         "so mass crosses its interface and circulates:\n"
          r"normal flux $\propto\cos4\theta$, through both phases"),
         ("3  The interface layer balances the viscous\n"
          "stress of this flow; in 2D its tension drops out:\n"
          r"$a_4=-\nu(m_l+m_v)/2\sigma-Z_4/\sigma R$"),
-        ("4  Size-independent flux $m_4$ from flat interfaces:\n"
-         r"$B=-\nu m_4/\sigma$; the $1/R$ flux and the surface"
-         "\nof tension $Z_4$ give the displacement $A$"),
+        ("4  For large $R$ only the flux remains; flat\n"
+         "interfaces give it, with nothing adjusted:\n"
+         r"$a_4\to B=-\nu m_4/\sigma$"),
     ]
     ys = [0.83, 0.595, 0.36, 0.125]
     for i, (txt, yc) in enumerate(zip(boxes, ys)):

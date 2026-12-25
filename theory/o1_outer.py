@@ -8,16 +8,28 @@ Usage: o1_outer.py -> data/closure/o1_outer.json"""
 import json
 from pathlib import Path
 import numpy as np
+from scipy.interpolate import CubicSpline
 from interface_stress import BASIS
 ROOT = Path(__file__).resolve().parents[1]; D = ROOT / "data/closure"
 NU, RHO_L = 1 / 6, 2.2477
 g = np.linspace(0, np.pi / 4, 4001)
-def ext_even(th, v, ends=None):  # symmetric about 0 and pi/4 (cos 4theta-type quantities)
-    t = np.concatenate([-th[::-1], th, np.pi / 2 - th[::-1]]); w = np.concatenate([v[::-1], v, v[::-1]]); o = np.argsort(t)
-    return np.interp(g, t[o], w[o])
+def _ext(th, v, sign):
+    """Cubic spline through v(th) and its images under theta -> -theta and theta -> pi/2 - theta (period pi/2)."""
+    t = np.concatenate([-th, th])
+    w = np.concatenate([sign * v, v])
+    o = np.argsort(t)
+    t, w = t[o], w[o]
+    return CubicSpline(np.append(t, t[0] + np.pi / 2), np.append(w, w[0]), bc_type="periodic")(g - np.pi / 2 * (g > t[-1]) * (g - np.pi / 2 >= t[0]))
+
+
+def ext_even(th, v):  # symmetric about 0 and pi/4 (cos 4theta-type quantities)
+    return _ext(np.asarray(th), np.asarray(v), 1)
+
+
 def ext_odd(th, v):  # odd about 0 and pi/4 (sin 4theta-type quantities)
-    t = np.concatenate([-th[::-1], th, np.pi / 2 - th[::-1]]); w = np.concatenate([-v[::-1], v, -v[::-1]]); o = np.argsort(t)
-    return np.interp(g, t[o], w[o])
+    return _ext(np.asarray(th), np.asarray(v), -1)
+
+
 amp_c = lambda f: 2 * np.trapezoid(f * np.cos(4 * g), g) / (np.pi / 4)  # noqa: E731
 amp_s = lambda f: 2 * np.trapezoid(f * np.sin(4 * g), g) / (np.pi / 4)  # noqa: E731
 def solve(m4, s4, T4, rho_v, R=1.0):
@@ -33,24 +45,25 @@ def solve(m4, s4, T4, rho_v, R=1.0):
     V = lambda cc, pw, mu: sum(ci * BASIS[k][1](R, mu) for ci, k in zip(cc, pw))  # noqa: E731
     S = lambda cc, pw, mu: R * sum(ci * BASIS[k][4](R, mu) for ci, k in zip(cc, pw))  # noqa: E731
     return dict(V_l=V(c[:2], Lp, mul), V_v=V(c[2:], Vp, muv), RS_l=S(c[:2], Lp, mul), RS_v=S(c[2:], Vp, muv))
-ot = {round(x["Lambda"], 4): x for x in json.load(open(D / "outer_tangential.json"))}
-out = []
-for lam in (0.125, 0.1667, 0.25, 0.35):
-    L4 = round(lam, 4); f = D / f"slip_check_{lam}.json"
-    if not f.exists():
-        print(f"Lambda {lam}: no slip data yet"); continue
-    S = json.load(open(f)); th = np.array([x["theta"] for x in S])
-    s4 = amp_s(ext_odd(th, np.array([x["slip"] for x in S])))
-    rho_v = np.mean([x["rho_v"] for x in S])
-    CM = json.load(open(D / f"cmoment_{lam}.json"))["rows"]; thc = np.array([x["theta"] for x in CM])
-    T4 = amp_c(ext_even(thc, np.array([x["sigma"] for x in CM]))); T4s = amp_c(ext_even(thc, np.array([x["sigma_static"] for x in CM])))
-    m4 = json.load(open(D / f"curved_{lam}.json"))["m4_O1"]
-    o = ot[L4]
-    r = solve(m4, s4, T4, rho_v); rs = solve(m4, s4, T4s, rho_v)
-    meas = dict(V_l=o["ut_l_inf"], V_v=o["ut_v_inf"], RS_l=o["Rsrt_l_inf"], RS_v=o["Rsrt_v_inf"])
-    T4_drop = (o["Rsrt_v_inf"] - o["Rsrt_l_inf"]) / 4
-    out.append(dict(Lambda=L4, s4=s4, T4=T4, T4_static=T4s, T4_drop=T4_drop, m4=m4, pred=r, pred_static_T=rs, drop=meas))
-    print(f"Lambda {lam}: inputs slip s4 {s4:+.5f} (drop {o['ut_v_inf'] - o['ut_l_inf']:+.5f}), T4 {T4:+.5f} (static {T4s:+.5f}; drop-implied {T4_drop:+.5f}), m4 {m4:+.2e}")
-    for k in ("V_l", "V_v", "RS_l", "RS_v"):
-        print(f"     {k:5s} predicted {r[k]:+.5f} (static T4 {rs[k]:+.5f})   drop {meas[k]:+.5f}")
-json.dump(out, open(D / "o1_outer.json", "w"), indent=1)
+if __name__ == "__main__":
+    ot = {round(x["Lambda"], 4): x for x in json.load(open(D / "outer_tangential.json"))}
+    out = []
+    for lam in (0.125, 0.1667, 0.25, 0.35):
+        L4 = round(lam, 4); f = D / f"slip_check_{lam}.json"
+        if not f.exists():
+            print(f"Lambda {lam}: no slip data yet"); continue
+        S = json.load(open(f)); th = np.array([x["theta"] for x in S])
+        s4 = amp_s(ext_odd(th, np.array([x["slip"] for x in S])))
+        rho_v = np.mean([x["rho_v"] for x in S])
+        CM = json.load(open(D / f"cmoment_{lam}.json"))["rows"]; thc = np.array([x["theta"] for x in CM])
+        T4 = amp_c(ext_even(thc, np.array([x["sigma"] for x in CM]))); T4s = amp_c(ext_even(thc, np.array([x["sigma_static"] for x in CM])))
+        m4 = json.load(open(D / f"curved_{lam}.json"))["m4_O1"]
+        o = ot[L4]
+        r = solve(m4, s4, T4, rho_v); rs = solve(m4, s4, T4s, rho_v)
+        meas = dict(V_l=o["ut_l_inf"], V_v=o["ut_v_inf"], RS_l=o["Rsrt_l_inf"], RS_v=o["Rsrt_v_inf"])
+        T4_drop = (o["Rsrt_v_inf"] - o["Rsrt_l_inf"]) / 4
+        out.append(dict(Lambda=L4, s4=s4, T4=T4, T4_static=T4s, T4_drop=T4_drop, m4=m4, pred=r, pred_static_T=rs, drop=meas))
+        print(f"Lambda {lam}: inputs slip s4 {s4:+.5f} (drop {o['ut_v_inf'] - o['ut_l_inf']:+.5f}), T4 {T4:+.5f} (static {T4s:+.5f}; drop-implied {T4_drop:+.5f}), m4 {m4:+.2e}")
+        for k in ("V_l", "V_v", "RS_l", "RS_v"):
+            print(f"     {k:5s} predicted {r[k]:+.5f} (static T4 {rs[k]:+.5f})   drop {meas[k]:+.5f}")
+    json.dump(out, open(D / "o1_outer.json", "w"), indent=1)

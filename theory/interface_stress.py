@@ -13,6 +13,8 @@ so with X = R J4 - 15 sigma a4 and Y = R K4:  T4 = (2Y - X)/7,  P4 = (Y - 4X)/14
     a4 = (R J4 - T4 + 4 P4) / (15 sigma). Viscous stress of the LBM:
 rho nu (grad u + grad u^T).
 """
+import os
+
 
 import sys
 from pathlib import Path
@@ -22,6 +24,7 @@ import sympy as sp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from drop_diagnostics import analyse  # noqa: E402
+WORK = os.environ.get("FOURFOLD_WORK", "work")  # raw fields and cached profiles
 
 N = 4
 _r, _mu = sp.symbols("r mu", positive=True)
@@ -70,7 +73,7 @@ def conditions(path, L, taup=1.0, sigma=0.059, win=(5, 14), G=-5.5):
     liq = (r >= 4) & (r <= R - win[0])
     vap = (r >= R + win[0]) & (r <= R + win[1])
     rl, rv = rho[liq].mean(), rho[vap].mean()
-    out = {"R": R, "a4": m["a4"], "rho_l": rl, "rho_v": rv}
+    out = {"R": R, "a4": m["a4"], "a4_eq": m["a4_eq"], "rho_l": rl, "rho_v": rv}
     for name, sel, powers, rb in (("l", liq, (4, 6), rl), ("v", vap, (-4, -2), rv)):
         c, rel = fit_phase(r[sel], jr4[sel] / rho[sel], ut4[sel], powers)
         mu = rb * nu
@@ -114,4 +117,4 @@ if __name__ == "__main__":
             f"ut_l={o['ut_l']:+.2e} ut_v={o['ut_v']:+.2e} RJ4={o['R'] * o['J4']:+.2e} RK4={o['Y']:+.2e} "
             f"T4={o['T4']:+.2e} P4={o['P4']:+.2e} a4_bulk={o['a4_bulk']:+.2e} fit={o['fit_rel_l']:.2f},{o['fit_rel_v']:.2f}"
         )
-    json.dump(res, open("/tmp/diag/interface_stress.json", "w"), indent=1)
+    json.dump(res, open(f"{WORK}/diag/interface_stress.json", "w"), indent=1)

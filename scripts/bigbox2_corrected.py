@@ -22,12 +22,12 @@ def fit(x, y, e, deg):
 def zero(lam, y, e=None, n=4000):
     def z(v):
         i = np.where(np.sign(v[:-1]) != np.sign(v[1:]))[0]
-        return np.nan if len(i) == 0 else lam[i[0]] - v[i[0]] * (lam[i[0] + 1] - lam[i[0]]) / (v[i[0] + 1] - v[i[0]])
+        return np.nan if len(i) == 0 else lam[i[0]] * (lam[i[0] + 1] / lam[i[0]]) ** (-v[i[0]] / (v[i[0] + 1] - v[i[0]]))  # linear in ln Lambda
     r = np.random.default_rng(0)
     return z(y), (np.nanstd([z(y + e * r.normal(size=len(y))) for _ in range(n)]) if e is not None else None)
 
 
-def summarize(terr, a4R_of, raw):
+def summarize(terr, a4R_of):
     rows = []
     for lam in (0.125, 0.1667, 0.25, 0.35):
         tt = sorted([t for t in terr if t["Lambda"] == lam], key=lambda t: t["Rt"])
@@ -41,9 +41,9 @@ def summarize(terr, a4R_of, raw):
             ed.append((ac + NU * mc / SIG).std(ddof=1) / np.sqrt(n)); a_raw.append((ak / Rk).mean()); m_raw.append(mk.mean()); sdr.append(ak.std()); sdc.append((ac * Rk).std())
         R, a, ea, m, em, a_raw, m_raw, ed = map(np.array, (R, a, ea, m, em, a_raw, m_raw, ed))
         x = 1 / R; d = a + NU * m / SIG
-        p = raw[lam]
+        B_flux = [x["B"]["spline"] for x in load("closure2_quadrature.json")["G-5.5"] if abs(x["Lambda"] - lam) < 2e-3][0]
         r = dict(Lambda=lam, R=R.tolist(), a4R=(a * R).tolist(), a4R_se=(ea * R).tolist(), m=m.tolist(), m_se=em.tolist(),
-                 sd_raw=sdr, sd_corr=sdc, sigma=SIG, m0_pred=p["m0_pred"], B_flux_pred=-NU * p["m0_pred"] / SIG)
+                 sd_raw=sdr, sd_corr=sdc, sigma=SIG, m0_pred=-B_flux * SIG / NU, B_flux_pred=B_flux)
         for tag, deg in (("lin", 1), ("quad", 2)):
             for nm, y, e in (("B", a, ea), ("m0", m, em), ("res", d, ed)):
                 c, s = fit(x, y, e, deg)
@@ -61,7 +61,6 @@ def summarize(terr, a4R_of, raw):
 
 
 if __name__ == "__main__":
-    raw = {round(x["Lambda"], 4): x for x in load("bigbox2_summary.json")}
     C = load("centres.json"); Pb = load("per_offset_bubbles.json")
     print("per-offset bubble keys:", list(Pb[0]))
     get = lambda S: (lambda lam, Rt: [x["a4R"] for x in sorted([x for x in S if x["Lambda"] == lam and x["Rt"] == Rt], key=lambda x: x["k"])])  # noqa: E731
@@ -71,7 +70,7 @@ if __name__ == "__main__":
         for t in T:
             if "m" not in t:
                 t["m"] = ((np.array(t["m_in"]) + np.array(t["m_out"])) / 2).tolist()
-        rows = summarize(T, get(S), raw)
+        rows = summarize(T, get(S))
         print(name)
         for r in rows:
             f = lambda k: f"{r[k]*1e4:+6.2f}({r[k+'_se']*1e4:.2f})"  # noqa: E731

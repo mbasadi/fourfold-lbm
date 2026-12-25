@@ -14,7 +14,7 @@ from scipy.interpolate import PchipInterpolator, CubicSpline
 from scipy.optimize import brentq
 
 D = Path(__file__).resolve().parents[1] / "data/closure"
-SIGMA = {"G-5.0": 0.0334 / 0.9277, "G-5.5": 0.0636, "G-5.8": 0.076 / 0.9277, "stencil6": 0.065 / 0.9277, "stencil8": 0.078 / 0.9277}
+SIGMA = {k: round(v["sigma"], 4) for k, v in json.load(open(D / "virial_tension.json")).items()}  # theory/virial_tension.py
 GRID = np.linspace(0, np.pi / 4, 8001)
 
 

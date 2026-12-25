@@ -1,12 +1,15 @@
 """Window study for the bubbles' exterior (liquid) and interior (vapour) fluxes, from the cached ring profiles
-(/tmp/prof/bub_*.npz). For each window, the k-averaged R(m + m4) per R, the terrace-corrected residual against the inner
+($FOURFOLD_WORK/prof/bub_*.npz). For each window, the k-averaged R(m + m4) per R, the terrace-corrected residual against the inner
 prediction (as scripts/side_compare.py), and fits a + b/R. Bubbles still moving (centre off both symmetric points by
 > 0.02) can be excluded. Also the drops' liquid side for comparison. -> data/closure/bubble_windows.json"""
+import os
+
 import json, sys
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "theory"))
 from interface_stress import BASIS, fit_phase  # noqa: E402
+WORK = os.environ.get("FOURFOLD_WORK", "work")  # raw fields and cached profiles
 NU, CL2 = 1 / 6, 0.16012
 D = ROOT / "data/closure"
 sc = {round(x["Lambda"], 4): x for x in json.load(open(D / "side_compare.json"))}
@@ -36,11 +39,11 @@ for lam, lamf in (("0.125", 0.125), ("0.1667", 0.1667), ("0.25", 0.25), ("0.35",
                     ks = [k for k in range(4) if not (excl and moving(lamf, Rt, k))]
                     vals, Rv, base, pm = [], [], [], []
                     for k in ks:
-                        z = np.load(f"/tmp/prof/bub_{lam}_{Rt}_{k}.npz"); R = float(z["R"])
+                        z = np.load(f"{WORK}/prof/bub_{lam}_{Rt}_{k}.npz"); R = float(z["R"])
                         vals.append(flux(z["t"], R, side, d0, d1)); base.append(flux(z["t"], R, side, *wins[side][0])); Rv.append(R)
                         pm.append(tb[i]["pred"][k])
                     # residual = default residual + R * (mean flux change from the window and from the subset) - terrace correction of the subset
-                    allbase = np.mean([flux(np.load(f"/tmp/prof/bub_{lam}_{Rt}_{k}.npz")["t"], float(np.load(f"/tmp/prof/bub_{lam}_{Rt}_{k}.npz")["R"]), side, *wins[side][0]) for k in range(4)])
+                    allbase = np.mean([flux(np.load(f"{WORK}/prof/bub_{lam}_{Rt}_{k}.npz")["t"], float(np.load(f"{WORK}/prof/bub_{lam}_{Rt}_{k}.npz")["R"]), side, *wins[side][0]) for k in range(4)])
                     d = np.mean(vals) - allbase
                     res.append(meas0[i] - pred + Rs[i] * d - Rs[i] * np.mean(pm))
                 res = np.array(res); A = np.c_[np.ones(4), 1 / Rs]; ab, *_ = np.linalg.lstsq(A, res, rcond=None)

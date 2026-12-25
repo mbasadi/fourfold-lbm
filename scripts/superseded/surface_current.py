@@ -4,9 +4,12 @@ tangent of the outward normal (a, b). Zero on axes and diagonals by symmetry. Fo
 Q(theta) = Q1 sin 4theta + Q2 sin 8theta are fitted. On a drop of radius R, mass conservation in the
 interface layer then requires m_l - m_v = (4 Q1 / R) cos 4theta at leading order.
 Usage: surface_current.py Lambda [Lambda ...]  (tau+ = 1, q = 2 Lambda)."""
+import os
+
 import json, sys
 import numpy as np
 from flat1d import Flat
+WORK = os.environ.get("FOURFOLD_WORK", "work")  # raw fields and cached profiles
 
 ORIENT = [(4, 1), (3, 1), (2, 1), (3, 2), (4, 3)]
 res = []
@@ -26,4 +29,4 @@ for lam in map(float, sys.argv[1:]):
     c = np.linalg.lstsq(X, Q, rcond=None)[0]
     res.append(dict(Lambda=lam, theta=th.tolist(), Q=Q.tolist(), Q1=c[0], Q2=c[1]))
     print(f"Lambda={lam:.4f} Q1={c[0]:+.3e} Q2={c[1]:+.3e}  Q(theta)=" + " ".join(f"{x:+.2e}" for x in Q), flush=True)
-json.dump(res, open("/tmp/diag/surface_current.json", "w"), indent=1)
+json.dump(res, open(f"{WORK}/diag/surface_current.json", "w"), indent=1)

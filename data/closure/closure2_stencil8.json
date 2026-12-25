@@ -18,6 +18,15 @@
   "n_orient": 14
  },
  {
+  "Lambda": 0.12,
+  "rho_l0": 2.2700094853160997,
+  "axis_in_band": true,
+  "J4": -2.4268201054289827e-05,
+  "B_flux": 1.244523130989222e-05,
+  "axis": "offset-averaged",
+  "n_orient": 14
+ },
+ {
   "Lambda": 0.1667,
   "rho_l0": 2.270334862135267,
   "axis_in_band": false,

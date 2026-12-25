@@ -48,24 +48,40 @@ def psi(r):
     return 1 - np.exp(-r)
 
 
+def tuned(e4):
+    s = -e4 / 2
+    return 8 / 15 + 4 * s / 3, 1 / 15 - s / 6, -1 / 30 - 5 * s / 24, 0, -1 / 240 - s / 48
+
+
+def mixed(al):
+    return (1 - al) / 3 + al * 4 / 15, (1 - al) / 12 + al / 10, al / 120, 0, 0
+
+
 def force_stencil(name):
-    """Force stencils of solver/sc2d.c: "0" (D2Q9 weights), "6" and "8" (higher-order isotropy)."""
+    """Force stencils of solver/sc2d.c: "0" (D2Q9 weights), "6" and "8" (higher-order isotropy); "6p", "8p": stencils of Lulli et al.,
+    PRE 103, 063309 (2021), Table II, with the axis-normal interface of "6" and "8" and a fourth-order isotropic pressure tensor;
+    "e<e4>": stencils of Lulli and Ching, PRE 112, 035308 (2025), Table II, isotropic to sixth order, whose fourth moment e4 sets the interface width;
+    "m<alpha>": (1 - alpha) "0" + alpha "6", sixth-moment anisotropy 1 - alpha times that of "0"."""
     w1, w2, w4, w5, w8 = {
         "0": (1 / 3, 1 / 12, 0, 0, 0),
         "6": (4 / 15, 1 / 10, 1 / 120, 0, 0),
         "8": (4 / 21, 4 / 45, 1 / 60, 2 / 315, 1 / 5040),
-    }[name]
+        "6p": (19 / 60, 1 / 15, -1 / 240, 1 / 120, -1 / 480),
+        "8p": (4 / 15, 4 / 105, -1 / 420, 2 / 105, -1 / 336),
+    }[name] if name[0] not in "em" else tuned(float(name[1:])) if name[0] == "e" else mixed(float(name[1:]))
     table = {1: w1, 2: w2, 4: w4, 5: w5, 8: w8}
     out = []
     for dy in range(-2, 3):
         for dx in range(-2, 3):
             w = table.get(dx * dx + dy * dy, 0)
-            if w > 0:
+            if w != 0:
                 out.append((np.array([dx, dy]), w / 3))
     return out
 
 
 class Flat:
+    second = 1.0  # 1: Guo source; 0: the same source without its second-order moment (Buick and Greated)
+
     def __init__(
         self, normal, n, lam, q=None, g=G, rho_l=RHO_L, rho_v=RHO_V, stencil="0"
     ):
@@ -101,7 +117,7 @@ class Flat:
         for i in range(len(self.W)):
             e = self.E[i]
             eJ, eF = e @ J, e @ F
-            extra = (9 * eJ * eF - 3 * (J * F).sum(0)) / r * lam  # Lambda * S_i / w_i
+            extra = self.second * (9 * eJ * eF - 3 * (J * F).sum(0)) / r * lam  # Lambda * S_i / w_i
             if self.q is not None:
                 u = self.q * J / r
                 extra = extra + r * (

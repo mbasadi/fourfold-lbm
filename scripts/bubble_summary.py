@@ -1,11 +1,14 @@
 """Bubble runs (vapour inside, G = -5.5, TRT tau+ = 1, boxes 160 (R0 20) and 210 (R0 30), two initial radii 0.5 apart):
 a4 R, Stokes fluxes inside/outside, liquid pressure, identity residual (layer term), predictions. -> data/closure/bubble_summary.json"""
+import os
+
 import json, sys
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "theory")); sys.path.insert(0, str(ROOT / "analysis"))
 import an, drop_diagnostics as dd, interface_stress as ist  # noqa: E402
+WORK = os.environ.get("FOURFOLD_WORK", "work")  # raw fields and cached profiles
 orig = an.measure
 dd.an.measure = lambda rho, *a, **k: orig(rho.max() + rho.min() - rho, *a, **k)
 NU, SIG = 1 / 6, 0.059
@@ -16,7 +19,7 @@ out = []
 for (lam, R0), fl in files.items():
     rows = []
     for fn in fl:
-        f = "/tmp/bub/" + fn; L = int(fn.split("_L")[1].split("_")[0])
+        f = f"{WORK}/bub/" + fn; L = int(fn.split("_L")[1].split("_")[0])
         m, t = dd.analyse(f, L, -5.5); R = m["Req"]; r, rho, p4, jr4, ut4 = t[:, 0], t[:, 1], t[:, 3], t[:, 4], t[:, 5]
         res = {}
         for name, sel, pw in (("in", (r >= 4) & (r <= R - 5), (4, 6)), ("out", (r >= R + 5) & (r <= R + 14), (-4, -2))):

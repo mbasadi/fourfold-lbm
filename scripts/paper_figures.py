@@ -261,8 +261,8 @@ def main():
             color=col,
             label=rf"$R\approx{R:.0f}$",
         )
-    ax.axvspan(0.245, 0.328, color="0.9", lw=0)
     ax.axvline(numbers["sphere3d"]["Lambda_star"], color=RED, lw=0.8, ls="--")
+    ax.axvline(json.load(open(DATA / "closure" / "closure3d_full_summary.json"))["zero_pred"], color="k", lw=0.8, ls=":")  # flat interfaces
     ax.set_xlabel(r"$\Lambda$")
     ax.set_ylabel(r"mean $c_4R$")
     ax.legend(fontsize=7, loc="upper left")

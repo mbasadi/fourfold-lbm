@@ -48,9 +48,9 @@ def box(fs, c):
     return B
 
 
-def stress(fs, r, J):
+def stress(fs, r, J, taup=1.0):
     """P_nn, P_tt (link-spread, kinetic + bond) on the grid."""
-    f, fstar, chk = populations(fs, r, J)
+    f, fstar, chk = populations(fs, r, J, taup)
     nh, th = fs.nh, fs.th
     Pnn = np.zeros(fs.n, complex)
     Ptt = np.zeros(fs.n, complex)
@@ -71,8 +71,8 @@ def stress(fs, r, J):
     return np.fft.ifft(Pnn).real, np.fft.ifft(Ptt).real, chk
 
 
-def moment(fs, r, J, margin=8.0):
-    Pnn, Ptt, chk = stress(fs, r, J)
+def moment(fs, r, J, margin=8.0, taup=1.0):
+    Pnn, Ptt, chk = stress(fs, r, J, taup)
     g = Pnn - Ptt
     z0, z1 = fs.L / 2 + margin, fs.L - margin
     u = fs.q * J / r
