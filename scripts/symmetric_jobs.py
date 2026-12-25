@@ -57,6 +57,12 @@ for R in (20, 30, 40, 60, 90):  # wider force stencils (theory/zero_formula.py f
         for st, rho in RHO6.items():
             for k in range(4 if R == 90 else 8):  # k = 4-7: shifted by an eighth
                 print(8 * R if R < 90 else 540, f"{R + 0.3 + 0.25 * (k % 4) + 0.125 * (k > 3):.3f}", 0, 400000, "4e-11" if R < 90 else "8e-11", f"out/stencil{st}_G-5.5_L{lam}_R{R}_k{k}.bin", 4.0, lam, "-5.5", *rho)
+BLIND = {"m-0.5": ("-5.5", ("0.25",), (2.265, 0.0545)), "m2": ("-5.5", ("0.125", "0.25"), (2.29, 0.0688)), "m0": ("-5.25", ("0.08", "0.6"), (2.073, 0.084))}
+for R in (14, 20, 30, 40, 60):  # test of the predictions in data/closure/round_drop.json (scripts/blind_drops.py): m<alpha>, STENCIL = (1 - alpha) (1/3, 1/12, 0, 0, 0) + alpha (4/15, 1/10, 1/120, 0, 0)
+    for m, (G, lams, rho) in BLIND.items():
+        for lam in lams:
+            for k in range(4):
+                print(8 * R, f"{R + 0.3 + 0.25 * k:.2f}", 0, 400000, "4e-11", f"out/blind_{m}_G{G}_L{lam}_R{R}_k{k}.bin", 4.0, lam, G, *rho)
 for G, (lams, Rs) in MAPS.items():
     for lam in lams:
         for R in Rs:
