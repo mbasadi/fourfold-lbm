@@ -1,4 +1,4 @@
-"""Symbolic proof of Proposition 1 (manuscript Sec. II): solve the pair equations, write
+"""Symbolic proof of Proposition 1 (manuscript Sec. III): solve the pair equations, write
 c = cosh D, s = sinh D in terms of T = tanh(D/2), and check that the population m and the mass
 term take the stated forms, in which q = 1/omega_- - 1/2 enters only through J = j/q and S = S+/q.
 

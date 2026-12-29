@@ -7,6 +7,8 @@
 // environment variable FIRST=1: force source without its second-order moment (the source of Buick and Greated) instead of the Guo source.
 // environment variable STENCIL="W1 W2 W4 W5 W8": weights of the interaction force for links of squared length 1, 2, 4, 5, 8 (sum of W e_x^2 = 1).
 // environment variable EXPINV=1: psi = exp(-1/rho) instead of 1 - exp(-rho).
+// environment variable REC=<n>: every n steps the time and the position of the interface (mean of rho_l and rho_v) in the rows y = 0, 1, ..., up to the
+// diagonal, and the density at the center and in the corner of the box, are appended to out.bin.rec (doubles; first number: values per record).
 // stops when max |rho(t) - rho(t - 10000)| < tol; writes the full box (rho, ux, uy, Fx, Fy) as sc2d.c does,
 // with the drop at node L/2 (centre 0) or L/2 - 1/2 (centre 1).
 #include <math.h>
@@ -25,6 +27,14 @@ static void ghosts(double *p) {
   int s0 = c ? 1 : 2, s1 = c ? M : M - 1;
   for (int y = 1; y <= M; y++) { p[y * W] = p[y * W + s0]; p[y * W + M + 1] = p[y * W + s1]; }
   memcpy(p, p + s0 * W, 8 * W); memcpy(p + (M + 1) * W, p + s1 * W, 8 * W);
+}
+static void record(FILE *h, long t, const double *rho, double rl, double rv, int n) {  // tanh profile between two nodes
+  double b[n + 3], m = .5 * (rl + rv), a = 2 / (rl - rv);
+  b[0] = t; b[n + 1] = rho[W + 1]; b[n + 2] = rho[M * W + M];
+  for (int y = 1; y <= n; y++) { const double *r = rho + y * W; int x = 1; while (x < M && r[x + 1] > m) x++;
+    double p = atanh(fmin(.999, a * (r[x] - m))), q = atanh(fmax(-.999, a * (r[x + 1] - m)));
+    b[y] = x - 1 + .5 * c + p / (p - q); }
+  fwrite(b, 8, n + 3, h);
 }
 static void ghosts2(const double *p, double *P) {  // copy of psi with a rim of two nodes (index (y + 1) * (M + 4) + x + 1)
   int V = M + 4;
@@ -75,6 +85,8 @@ int main(int n_, char **v) {
   if (sten) { if (sscanf(sten, "%lf %lf %lf %lf %lf", &b1, &b2, &b4, &b5, &b8) != 5) return fprintf(stderr, "STENCIL needs five weights\n"), 1;
     b1 /= 3; b2 /= 3; b4 /= 3; b5 /= 3; b8 /= 3; wide = calloc((M + 4L) * (M + 4), 8); Sx = calloc(W, 8); Sy = calloc(W, 8); }
   int inv = getenv("EXPINV") != NULL;
+  long rec = getenv("REC") ? atol(getenv("REC")) : 0; int nr = R * .75 + 4; FILE *hr = NULL;
+  if (rec) { char name[4096]; snprintf(name, sizeof name, "%s.rec", out); hr = fopen(name, "wb"); double z = nr + 3; fwrite(&z, 8, 1, hr); }
   long sp = getenv("RRE") ? atol(getenv("RRE")) : 0; int ks = 0;
   for (long t = 1;; t++) {
     for (int y = 1; y <= M; y++) {
@@ -87,6 +99,7 @@ int main(int n_, char **v) {
     ghosts(psi);
     if (sten) ghosts2(psi, wide);
     int last = 0;
+    if (rec && t % rec == 0) record(hr, t, rho, rl, rv, nr);
     if (t % 10000 == 0) { double d = 0; for (int y = 1; y <= M; y++) for (int x = 1; x <= M; x++) { int n = y * W + x; d = fmax(d, fabs(rho[n] - old[n])); old[n] = rho[n]; }
       if (t % 50000 == 0) printf("%s t %ld change %.2e\n", out, t, d), fflush(stdout);
       if (d < tol || t >= T) last = 1, printf("%s stop t %ld change %.2e\n", out, t, d); }
@@ -120,6 +133,7 @@ int main(int n_, char **v) {
     for (int i = 0; i < 9; i++) { double *q = f[i]; f[i] = g[i]; g[i] = q; }
     if (sp && t >= 4 * sp && t % sp == 0) { rre(f, ks); ks = ks == KR ? 0 : ks + 1; }
   }
+  if (hr) fclose(hr);
   double *Z = malloc(40L * L * L); double *S[5] = {rho, X[0], X[1], X[2], X[3]};
   for (int k = 0; k < 5; k++) for (int y = 0; y < L; y++) for (int x = 0; x < L; x++) {
     int a = x - L / 2, b = y - L / 2, sa = 1, sb = 1;  // image in the quadrant; centre 1: x >= L/2 is a >= 0 -> a + 1/2

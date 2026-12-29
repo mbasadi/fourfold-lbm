@@ -1,5 +1,5 @@
 """Angular dependence of the sixth lattice moment S6(n) = sum_i w_i (e_i.n)^6, which sets the
-anisotropic part of the fifth-order term M5 for a density varying along n (Appendix B)."""
+anisotropic part of the fifth-order term M5 for a density varying along n (Supplemental Material)."""
 
 import sympy as sp
 

@@ -147,13 +147,13 @@ def solve_banded(blocks, rhs, border=None):
         row, col, val = np.concatenate([row, p[i], np.full(len(k), m)]), np.concatenate([col, np.full(len(i), m), p[k]]), np.concatenate([val, c[i], r[k]])
     lu = splu(sps.csc_matrix((val, (row, col))), permc_spec="NATURAL")
     x = lu.solve(y)
-    return (x[p], x[m]) if border is not None else (x[p], lambda q: _again(lu, p, q))
+    return (x[p], x[m]) if border is not None else (x[p], lambda q, trans="N": _again(lu, p, q, trans))
 
 
-def _again(lu, p, rhs):
+def _again(lu, p, rhs, trans="N"):
     y = np.empty(len(p))
     y[p] = np.concatenate(rhs)
-    return lu.solve(y)[p]
+    return lu.solve(y, trans)[p]
 
 
 class Drop:

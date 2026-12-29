@@ -1,4 +1,4 @@
-"""Quadrature error of the fourteen-orientation projection of the closure flux (Sec. VII C).
+"""Quadrature error of the fourteen-orientation projection of the closure flux (Sec. VI C).
 The closure evaluates J(theta) = K (rho_l0 - rho*) on 14 rational orientations (axis offset-averaged), interpolates
 linearly in theta and projects on cos 4theta with zero mean flux (theory/closure2.py). Here the same data are
 projected with (i) linear interpolation (the paper's value), (ii) monotone cubic (PCHIP) interpolation, (iii) a

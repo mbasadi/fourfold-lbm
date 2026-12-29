@@ -249,25 +249,6 @@ def main():
     fig.savefig(FIGS / "collapse.pdf")
     plt.close(fig)
 
-    # 3D raw: mean c4 R versus Lambda at the two radii
-    fig, ax = plt.subplots(figsize=(W1, 2.1))
-    for rt, col in zip(rts3, (GREY, BLUE)):
-        R = np.mean([np.mean([p[0] for p in g3[(lam, rt)]]) for lam in lams3])
-        ax.plot(
-            lams3,
-            [np.mean([p[1] for p in g3[(lam, rt)]]) for lam in lams3],
-            "o-",
-            ms=3,
-            color=col,
-            label=rf"$R\approx{R:.0f}$",
-        )
-    ax.axvline(numbers["sphere3d"]["Lambda_star"], color=RED, lw=0.8, ls="--")
-    ax.axvline(json.load(open(DATA / "closure" / "closure3d_full_summary.json"))["zero_pred"], color="k", lw=0.8, ls=":")  # flat interfaces
-    ax.set_xlabel(r"$\Lambda$")
-    ax.set_ylabel(r"mean $c_4R$")
-    ax.legend(fontsize=7, loc="upper left")
-    fig.savefig(FIGS / "spheres.pdf")
-    plt.close(fig)
 
     numbers["predicted"] = {k: pred[k]["Lambda_star"] for k in pred}
     numbers["predicted_21"] = {"map1": 0.272, "G-5.0": 0.175, "G-5.8": 0.421}

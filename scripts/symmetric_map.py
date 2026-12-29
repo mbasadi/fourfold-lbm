@@ -23,7 +23,8 @@ if len(sys.argv) > 1:
         runs.append(dict(G=float(G), Lambda=float(lam), Rt=int(rt), k=int(k), R=o["Req"], a4R=o["a4"] * o["Req"]))
     json.dump(dict(runs=runs), open(OUT, "w"), indent=0)
 runs = json.load(open(OUT))["runs"]
-old = {"-5.5": {float(k): (v["A_lin"], v["B_lin"], v["R"], v["mean_a4R"]) for k, v in json.load(open(ROOT / "data/map1/fit.json")).items()}}
+p1 = json.load(open(ROOT / "data/paper_numbers.json"))["map1"]  # scripts/paper_figures.py
+old = {"-5.5": {float(k): (p1["A"][k], p1["B"][k]) for k in p1["B"]}}
 m2 = json.load(open(ROOT / "data/map2/fit_with_map3.json"))
 for g in ("-5.0", "-5.8"):
     old[g] = {float(k): (v["A"], v["B"], v["R"], v["mean_a4R"]) for k, v in m2[f"G{g}"].items() if k[0].isdigit()}

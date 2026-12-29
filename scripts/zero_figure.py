@@ -24,7 +24,7 @@ S = {"0": ("k", "o", "fourth order"), "6": (COLS[0.125], "s", "sixth"), "8": (CO
 DROPS = {-5.0: (0.158, 0.001), -5.5: (0.199, 0.001), -5.8: (0.255, 0.002)}
 fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.45), gridspec_kw={"wspace": 0.42})
 x = np.linspace(-5.9, -4.15, 36)
-a.plot(x, [formula(v)["zero"] for v in x], "k-", lw=1.0, label="Eq. (26)")
+a.plot(x, [formula(v)["zero"] for v in x], "k-", lw=1.0, label="equation of state")
 a.axhline(0.1, color=COLS[0.125], lw=1.0, ls="--")
 for st, (col, m, lab) in S.items():
     v = sorted((o for o in Z.values() if o["stencil"] == st), key=lambda o: o["G"])
@@ -34,7 +34,7 @@ for st, (col, m, lab) in S.items():
     k = np.argsort(w)[: 3 if st == "0" else 1]
     b.plot([0, 0.17], [0, 0.17 * (y[k] * w[k]).sum() / (w[k] ** 2).sum()], color=col, lw=0.8, ls=":")
 a.errorbar(list(DROPS), [v[0] for v in DROPS.values()], [v[1] for v in DROPS.values()], fmt="*", color="k", ms=6.5, elinewidth=0.8, label="drops", zorder=5)
-a.set(xlabel=r"$G$", ylabel=r"$\Lambda^\ast$", xlim=(-5.95, -4.1), ylim=(0.06, 0.275))
+a.set(xlabel=r"$G$", ylabel=r"$\Lambda^\ast$", xlim=(-5.95, -4.1), ylim=(0.06, 0.36))
 a.legend(fontsize=6.2, frameon=False, loc="upper right", handlelength=1.4, labelspacing=0.3)
 b.axhline(0, color="0.6", lw=0.5)
 b.set(xlabel=r"$1/W^2$", ylabel=r"$\Lambda^\ast-\Lambda_0^\ast$", xlim=(0, 0.17), ylim=(-0.05, 0.04))

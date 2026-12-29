@@ -1,4 +1,4 @@
-"""Profiles of one through-flux slab (Appendix E, Fig. kinetic_slab): normal (2,1), Lambda = 1/4, G = -5.5,
+"""Profiles of one through-flux slab (Appendix D, Fig. kinetic_slab): normal (2,1), Lambda = 1/4, G = -5.5,
 96 physical lattice units, imposed mean flux J = 2e-4, and the static slab at the same pin.
 Usage: python theory/kinetic_slab_profile.py -> data/closure/kinetic_slab_21.npz"""
 import sys

@@ -1,4 +1,4 @@
-"""Symbolic check of the sphere's closure with the full surface stress (Appendix D).
+"""Symbolic check of the sphere's closure with the full surface stress (Supplemental Material).
 Outer degree-4 Stokes flow in both phases (normal mass flux m Y, tangential velocity t grad_s Y at r = R), layer balance
   R[Sigma_rr] = 18 sigma c + 2 T4,      R[Sigma_rt] = -(T4 + tau),
 where T4 is the cubic-harmonic part of the mean tension and tau that of the divergence of the traceless in-plane part D:

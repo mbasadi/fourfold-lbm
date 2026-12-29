@@ -2,7 +2,7 @@
 (a) R (a4 - B) at G = -5.5: drops (symbols) and theory (lines), B from flat interfaces in both
 (b) the same for all large-drop averages, measured against predicted
 (c) the parts of a4 due to the force stencil and to the collision, Lambda = 1/4
-(d) a4 R of small drops for mixed force stencils; the coefficient A is the intercept of a line through each set"""
+(d) a4 R of the drops that were run after the prediction (scripts/blind_drops.py)"""
 import json
 import sys
 from pathlib import Path
@@ -64,20 +64,18 @@ c.set(xscale="log", xlabel=r"$R$", ylim=(-26, 38), xlim=(12, 330))
 c.set_ylabel(r"$10^4a_4$", labelpad=-2)
 c.set_xticks([20, 50, 100, 200], ["20", "50", "100", "200"])
 c.minorticks_off()
-for m, al, col, mk in (("m1", "1", "#2f7d3a", "s"), ("m0.5", "1/2", "#c77c1e", "^"), ("m-0.5", "-1/2", "#b2312c", "D")):
-    q = next(q for q in cases if q["kind"] == "mix" and q["model"] == m)
-    R = np.array(q["R"])
-    t = R * np.array([o["contour"] for o in q["theory"]])
-    d.plot(R, t, color=col, lw=1, label=rf"$\alpha={al}$")
-    if m != "m-0.5":
-        d.plot(R, R * np.array(q["a4"]), mk, color=col, ms=4, mfc="white", mew=0.9)
-q = next(q for q in cases if q["kind"] == "small" and q["model"] == "G-5.5" and q["Lambda"] == 0.25)
-R = np.array(q["R"])[:3]
-d.plot(R, R * np.array([o["contour"] for o in q["theory"]])[:3], color="#1f5fa8", lw=1, label=r"$\alpha=0$")
-d.plot(R, R * np.array(q["a4"])[:3], "o", color="#1f5fa8", ms=4, mfc="white", mew=0.9)
-d.set(xlabel=r"$R$", ylim=(0.015, 0.062))
-d.set_ylabel(r"$a_4R$", labelpad=1)
-d.legend(fontsize=5.8, loc="upper center", ncol=2, handlelength=1.2, columnspacing=0.8, borderaxespad=0.1)
+T = json.load(open(ROOT / "data/closure/blind_drops.json"))["rows"]
+for (m, lam), lab, col, mk in ((("m2", 0.25), r"$\alpha=2$, $\Lambda=1/4$", "#c77c1e", "^"), (("m2", 0.125), r"$\alpha=2$, $\Lambda=1/8$", "#1f5fa8", "o"),
+                               (("m-0.5", 0.25), r"$\alpha=-1/2$, $\Lambda=1/4$", "#b2312c", "D"), (("G-5.25", 0.08), r"$G=-5.25$, $\Lambda=0.08$", "#2f7d3a", "s")):
+    v = [r for r in T if (r["model"], r["Lambda"]) == (m, lam)]
+    R, y, t = (np.array([f(r) for r in v]) for f in (lambda r: r["R"], lambda r: r["a4"], lambda r: r["theory"]["a4"] + r["shift"]))
+    g = np.linspace(R[0], R[-1], 100)
+    d.plot(g, np.interp(g, R, t * R) if len(R) < 5 else np.polyval(np.polyfit(R, t * R, 4), g), color=col, lw=1)
+    d.plot(R, y * R, mk, color=col, ms=4, mfc="white", mew=0.9, label=lab)
+d.axhline(0, color="0.7", lw=0.5, zorder=0)
+d.set(xlabel=r"$R$", ylim=(-0.135, 0.26), xlim=(10, 65))
+d.set_ylabel(r"$a_4R$", labelpad=-1)
+d.legend(fontsize=5.8, loc="upper left", handletextpad=0.1, borderaxespad=0.1, labelspacing=0.25)
 for x, n in zip(axs, "abcd"):
     x.set_title(f"({n})", fontsize=8, loc="left", pad=3)
 fig.savefig(ROOT / "manuscript/figs/round_drop.pdf")

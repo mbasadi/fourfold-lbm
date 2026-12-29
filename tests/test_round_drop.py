@@ -42,3 +42,14 @@ def test_harmonic_operator():
         u = sum(f(np.hypot(x[0] + s * a, x[1] + s * b)) for a, b in ((1, 0), (0, 1), (-1, 0), (0, -1)))
         v.append(2 * np.mean(u * np.cos(4 * th)) / (4 * s**4 / 192))
     assert abs((4 * v[1] - v[0]) / 3 - exact) < 2e-3 * abs(exact)
+
+
+def test_blind_drops():
+    """drops run after the prediction: the theory at their radii, and the sign of the finite-size coefficient for a reversed force anisotropy"""
+    rows = json.load(open(ROOT / "data/closure/blind_drops.json"))["rows"]
+    d = np.array([[r["Lambda"], r["R"], r["a4"], r["theory"]["a4"] + r["shift"]] for r in rows])
+    slow = d[:, 0] < 0.5
+    assert np.sqrt(((d[slow, 2] - d[slow, 3]) ** 2).mean()) < 1.5e-5
+    for lam in (0.125, 0.25):
+        v = np.array([(r["R"], r["a4"] * r["R"]) for r in rows if r["model"] == "m2" and r["Lambda"] == lam and r["Rt"] <= 40])
+        assert np.polyfit(v[:, 0], v[:, 1], 1)[1] < -0.015

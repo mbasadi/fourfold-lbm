@@ -1,10 +1,10 @@
 """Appendix figures.
 
-  manuscript/figs/kinetic_slab.pdf   (Appendix E) a through-flux slab of normal (2,1), Lambda = 1/4:
+  manuscript/figs/kinetic_slab.pdf   (Appendix D) a through-flux slab of normal (2,1), Lambda = 1/4:
       density across the period with the two interfaces and the fan forces, and the change of density caused by the
       imposed flux, with the windows where the liquid plateaus are read. Data: data/closure/kinetic_slab_21.npz
       (theory/kinetic_slab_profile.py).
-  manuscript/figs/inner_problem.pdf  (Appendix F) first-order outputs q K(theta) and Gamma(theta) for four Lambda
+  manuscript/figs/inner_problem.pdf  (Supplemental Material) first-order outputs q K(theta) and Gamma(theta) for four Lambda
       (data/closure/curved_closed_<Lambda>.json, theory/curved_closed.py).
 """
 
