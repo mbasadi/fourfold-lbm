@@ -16,7 +16,7 @@ rows = [r for r in band["rows"] if r["res"] < 1e-8]; s = np.array([r["s"] for r 
 o = np.argsort(s); ax[0].plot(s[o], 1e3 * (rl[o] - band["mean_l"]), "o", ms=2.5, color="C0")
 ss = np.linspace(0, 1, 200); g1 = complex(*band["g"][1])
 ax[0].plot(ss, 1e3 * 2 * (g1 * np.exp(2j * np.pi * ss)).real, "-", lw=0.8, color="k")
-ax[0].set_xlabel(r"offset $s$"); ax[0].set_ylabel(r"$10^3[\rho^\ast(s)-\langle\rho^\ast\rangle]$")
+ax[0].set_xlabel(r"offset $\zeta$"); ax[0].set_ylabel(r"$10^3[\rho^\ast(\zeta)-\langle\rho^\ast\rangle]$")
 cols = {0.125: "C0", 0.1667: "C1", 0.25: "C2", 0.35: "C3"}
 for t in Td:
     m, p = np.array(t["m"]), np.array(t["pred"])

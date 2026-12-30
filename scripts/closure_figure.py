@@ -1,5 +1,6 @@
 """Paper figure: B from small drops (open) and large drops (filled, symmetric_drops.json) versus the flux prediction (theory/closure2.py), five 2D models."""
 import json
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -13,7 +14,8 @@ Q = json.load(open(D / "closure2_quadrature.json"))  # spline projection, virial
 for v in d:
     pred = lambda lam: [q["B"]["spline"] for q in Q[v] if abs(q["Lambda"] - lam) < 1e-3]  # noqa: E731
     d[v]["rows"] = [[x[0], pred(x[0])[0]] + list(x[2:]) for x in d[v]["rows"] if pred(x[0])]
-plt.rcParams.update({"font.size": 8})
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import large_drop_figures  # noqa: E402, F401  (sets the style)
 fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.7))
 labels = {"G-5.5": "$G=-5.5$", "G-5.0": "$G=-5.0$", "G-5.8": "$G=-5.8$", "stencil6": "6th order", "stencil8": "8th order"}
 S = [r for r in json.load(open(D / "symmetric_drops.json"))["fits"] if r["set"] == "slow" and "B_cub" in r]
@@ -34,13 +36,13 @@ for v, o in d.items():
     ax[1].plot(1e3 * x, 1e3 * (s * x + b), "-", color=ln.get_color(), lw=0.8)
 ax[0].set_xscale("log")
 ax[0].set_xlabel(r"$\Lambda$")
-ax[0].set_ylabel(r"$10^3B$")
+ax[0].set_ylabel(r"$10^3B_{\rm fit}$, $10^3B$")
 ax[0].axhline(0, color="k", lw=0.5)
 ax[0].legend(fontsize=6, frameon=False)
 lim = [-5, 8]
 ax[1].plot(lim, lim, "k:", lw=0.8)
 ax[1].set_xlabel(r"$10^3B_{\rm flux}$ (flat interfaces)")
-ax[1].set_ylabel(r"$10^3B$ (drops)")
+ax[1].set_ylabel(r"$10^3B_{\rm fit}$, $10^3B$ (drops)")
 ax[0].text(0.02, 0.92, "(a)", transform=ax[0].transAxes)
 ax[1].text(0.02, 0.92, "(b)", transform=ax[1].transAxes)
 fig.tight_layout()

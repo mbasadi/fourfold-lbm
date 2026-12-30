@@ -1,6 +1,6 @@
 """Two lattice sketches.
 
-  manuscript/figs/flat_links.pdf   - why only an axis-normal flat interface can be at rest (Proposition 2):
+  manuscript/figs/flat_links.pdf   - why only an axis-normal flat interface can be at rest (rest states):
                                      D2Q9 links and the lattice lines n = N.x for N = (1,0), (1,1), (2,1)
   manuscript/figs/curved_step.pdf  - a link step from a point near a curved interface (Eq. curvop): the distance from
                                      the circle changes by j c + j^2 kappa (t.e)^2 / 2 and the normal turns by

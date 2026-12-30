@@ -148,8 +148,9 @@ def main():
     fig, (a1, a2) = plt.subplots(
         1, 2, figsize=(2 * W1, 2.3), gridspec_kw={"wspace": 0.32}
     )
-    cmap = plt.get_cmap("coolwarm")
     shown = [0.02, 0.0625, 0.1, 1 / 6, 0.25, 0.5625, 2.25]
+    dark = ["#08306b", "#1f6fb4", "#3f9fbf", "#5b8c3a", "#b8860b", "#d1541a", "#8b1a1a"]
+    marks = ["o", "s", "^", "D", "v", "p", "*"]
     A1, B1 = [], []
     for lam in lams1:
         R = np.array([np.mean([p[0] for p in g1[(lam, rt)]]) for rt in rts1])
@@ -158,26 +159,27 @@ def main():
         A1.append(a)
         B1.append(b)
         if any(abs(lam - s) < 1e-9 for s in shown):
-            col = cmap((np.log(lam) - np.log(0.02)) / (np.log(2.25) - np.log(0.02)))
-            a1.plot(R, m, "o", ms=3, color=col)
+            j = int(np.argmin(np.abs(np.array(shown) - lam)))
+            col = dark[j]
             rr = np.linspace(0, 42, 2)
             a1.plot(
-                rr, a + b * rr, "-", color=col, lw=0.8, label=rf"$\Lambda={lam:.3g}$"
+                rr, a + b * rr, "-", color=col, lw=0.8
             )
+            a1.plot(R, m, marks[j], ms=5 if marks[j] == "*" else 3.2, color=col, label=rf"$\Lambda={lam:.3g}$")
     a1.axhline(0, color="0.7", lw=0.5)
     a1.set_xlim(0, 42)
     a1.set_xlabel(r"$R$")
     a1.set_ylabel(r"mean $a_4R$")
     a1.legend(fontsize=6, ncol=2, loc="upper left", bbox_to_anchor=(0.06, 1.0))
-    a1.text(-0.16, 1.08, "(a)", transform=a1.transAxes, ha="left", va="top")
+    a1.set_title("(a)", loc="left", fontsize=8)
     a1.set_ylim(-0.23, 0.40)
-    a2.plot(lams1, 1e3 * np.array(B1), "o-", color=BLUE, ms=3, label=r"$10^3B$")
-    a2.plot(lams1, 10 * np.array(A1), "s--", color=GREY, ms=3, label=r"$10A$")
+    a2.plot(lams1, 1e3 * np.array(B1), "o-", color=BLUE, ms=3, label=r"$10^3B_{\rm fit}$")
+    a2.plot(lams1, 10 * np.array(A1), "s--", color=GREY, ms=3, label=r"$10A_{\rm fit}$")
     a2.axhline(0, color="0.7", lw=0.5)
     a2.set_xscale("log")
     a2.set_xlabel(r"$\Lambda$")
     a2.legend(fontsize=7, loc="upper left")
-    a2.text(-0.16, 1.08, "(b)", transform=a2.transAxes, ha="left", va="top")
+    a2.set_title("(b)", loc="left", fontsize=8)
     fig.savefig(FIGS / "map2d.pdf")
     plt.close(fig)
     z, lo, hi = zero_with_ci(g1, lams1, rts1)
@@ -246,7 +248,6 @@ def main():
     ax.set_ylabel(r"$B/\max|B|$")
     ax.legend(fontsize=6, loc="upper left")
     ax.set_xlim(-0.42, 0.42)
-    fig.savefig(FIGS / "collapse.pdf")
     plt.close(fig)
 
 

@@ -1,4 +1,4 @@
-"""Schematic of the matching behind Proposition 3 (shape law) -> manuscript/figs/layer.pdf.
+"""Schematic of the matching behind the shape law -> manuscript/figs/layer.pdf.
 
 (a) One period of the fourfold pattern, theta from one axis to the next, with the interface straightened:
     the bulk Stokes flows of the two phases, their normal fluxes and slip at the circle r = R, and the
@@ -14,7 +14,7 @@ import numpy as np
 
 mpl.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import FancyArrowPatch, Rectangle
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG = ROOT / "manuscript" / "figs" / "layer.pdf"
@@ -59,7 +59,7 @@ def panel_a(ax):
         arrow(ax, (t + dx / 2, -0.47), (t - dx / 2, -0.47), color=GREEN)
         arrow(ax, (t - dx / 2, 0.42), (t + dx / 2, 0.42), color=GREEN)
     ax.text(0.02, 0.29, r"$m_v\cos4\theta$", color=RED, fontsize=7.5)
-    ax.text(0.02, -0.42, r"$m_l\cos4\theta$", color=RED, fontsize=7.5)
+    ax.text(0.145, -0.33, r"$m_l\cos4\theta$", color=RED, fontsize=7.5)
     ax.text(0.125, 0.49, r"$t_v\sin4\theta$", color=GREEN, fontsize=7.5, ha="center")
     ax.text(0.125, -0.59, r"$t_l\sin4\theta$", color=GREEN, fontsize=7.5, ha="center")
     ax.text(0.5, 0.62, r"vapor ($\rho_v$): Stokes flow", ha="center", fontsize=7.5)
@@ -101,36 +101,14 @@ def panel_b(ax):
     ax.axis("off")
 
 
-def panel_c(ax):
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
-    ax.axis("off")
-    ax.add_patch(FancyBboxPatch((0.0, 0.03), 1.0, 0.94, boxstyle="round,pad=0.0,rounding_size=0.03", fc="#f6f6f6",
-                                ec="0.6", lw=0.5))
-    lines = [
-        (0.86, "outer flow (Stokes):", 7),
-        (0.74, r"$4R\mathcal{N}_4-R\mathcal{S}_4=-30\,\nu\,(m_l+m_v)$", 8),
-        (0.62, r"slip $t_l,t_v$ drops out", 6.8),
-        (0.48, "layer (exact, symmetric stress):", 7),
-        (0.36, r"$4R\mathcal{N}_4-R\mathcal{S}_4=60\,(\sigma a_4+Z_4/R)$", 8),
-        (0.24, r"tension anisotropy $T_4$ drops out", 6.8),
-        (0.1, r"$\Rightarrow\ a_4=-\nu(m_l+m_v)/2\sigma-Z_4/\sigma R$", 8),
-    ]
-    for y, t, fs in lines:
-        ax.text(0.5, y, t, ha="center", va="center", fontsize=fs)
-
-
 def main():
-    fig = plt.figure(figsize=(7.0, 2.5))
-    a = fig.add_axes([0.0, 0.02, 0.47, 0.9])
-    b = fig.add_axes([0.485, 0.02, 0.25, 0.92])
-    c = fig.add_axes([0.745, 0.08, 0.255, 0.84])
+    fig = plt.figure(figsize=(3.4, 4.3))
+    a = fig.add_axes([0.0, 0.46, 1.0, 0.52])
+    b = fig.add_axes([0.2, 0.0, 0.6, 0.43])
     panel_a(a)
     panel_b(b)
-    panel_c(c)
-    fig.text(0.005, 0.95, "(a)")
-    fig.text(0.485, 0.95, "(b)")
-    fig.text(0.745, 0.95, "(c)")
+    fig.text(0.0, 0.965, "(a)")
+    fig.text(0.0, 0.41, "(b)")
     fig.savefig(FIG, bbox_inches="tight")
     print("wrote", FIG)
 

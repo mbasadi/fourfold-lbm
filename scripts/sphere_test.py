@@ -1,6 +1,7 @@
 """Large spheres (scripts/sphere_jobs.py) against data/closure/sphere_predictions.json. Written before any of the spheres was measured.
 sphere_test.py DIR   measure DIR/*.bin -> data/closure/large_spheres.json
 sphere_test.py       report
+sphere_test.py table rows of the table in the Supplemental Material (added after the comparison)
 
 Comparison: mean of c4 over the four initial radii (contour at the equimolar radius, 4000 rays) against the prediction at the mean measured radius (parabola in R through
 the three stored values next to it) plus the stored estimate for the box. Error of a mean: half the difference between the two interleaved pairs of radii, as for the
@@ -40,7 +41,7 @@ def zero(lam, y):
 def report():
     P = json.load(open(C / "sphere_predictions.json"))
     D = json.load(open(C / "large_spheres.json"))
-    E = []
+    E, rows = [], []
     for Rt in sorted({r["Rt"] for r in D}):
         lam, y, p, se = [], [], [], []
         for o in P:
@@ -52,14 +53,18 @@ def report():
             t = float(np.polyval(np.polyfit(np.array(o["R"][g]) - R, np.array(o["c4"][g]) + o["box_shift"][g][1], 2), 0))
             lam.append(o["Lambda"]), y.append(c.mean()), p.append(t), se.append(abs(c[::2].mean() - c[1::2].mean()) / 2)
             print(f"R {R:.2f} Lambda {o['Lambda']}: c4 {c.mean() * 1e4:+.3f} +- {se[-1] * 1e4:.3f} (each: {np.round(c * 1e4, 2)}) predicted {t * 1e4:+.3f} difference {(c.mean() - t) * 1e4:+.3f}e-4")
+            rows.append(f"${o['Lambda']}$ & ${R:.1f}$ & ${t * 1e4:.2f}$ & ${c.mean() * 1e4:.2f}$ & ${(c.mean() - t) * 1e4:.2f}$\\\\")
         E += list(np.array(y) - np.array(p))
         if len(lam) == 3:
             s = [zero(lam, np.array(y) + np.random.default_rng(i).normal(size=3) * se) for i in range(4000)]
             print(f"R {Rt}: zero of c4 {zero(lam, y):.4f} +- {np.nanstd(s):.4f} (scatter over the initial radii), predicted {zero(lam, p):.4f}")
     print(f"{len(E)} means: rms difference {np.sqrt(np.mean(np.square(E))) * 1e4:.3f}, largest {np.abs(E).max() * 1e4:.3f}, mean {np.mean(E) * 1e4:+.3f}e-4")
+    return rows
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
+    if len(sys.argv) > 1 and sys.argv[1] != "table":
         measure(sys.argv[1])
-    report()
+    rows = report()
+    if sys.argv[1:] == ["table"]:
+        print("\n".join(rows))

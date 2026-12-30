@@ -21,19 +21,20 @@ from zero_formula import formula  # noqa: E402
 Z = json.load(open(ROOT / "data/closure/zero_formula.json"))
 D = json.load(open(ROOT / "data/closure/stencil_drops.json"))["fits"]
 S = {"0": ("k", "o", "fourth order"), "6": (COLS[0.125], "s", "sixth"), "8": (COLS[0.35], "D", "eighth")}
-DROPS = {-5.0: (0.158, 0.001), -5.5: (0.199, 0.001), -5.8: (0.255, 0.002)}
-fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.45), gridspec_kw={"wspace": 0.42})
+DROPS = {-5.0: (0.158, 0.001), -5.5: (0.200, 0.002), -5.8: (0.255, 0.003)}  # zeros of B (scripts/extraction.py)
+fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.0, 2.45), gridspec_kw={"wspace": 0.55})
 x = np.linspace(-5.9, -4.15, 36)
 a.plot(x, [formula(v)["zero"] for v in x], "k-", lw=1.0, label="equation of state")
 a.axhline(0.1, color=COLS[0.125], lw=1.0, ls="--")
 for st, (col, m, lab) in S.items():
     v = sorted((o for o in Z.values() if o["stencil"] == st), key=lambda o: o["G"])
-    a.plot([o["G"] for o in v], [o["zero"] for o in v], m, color=col, ms=3.8, mfc="white", mew=0.9, label=lab)
+    a.plot([o["G"] for o in v], [o["zero"] for o in v], m, color=col, ms=3.8, mfc="white", mew=0.9, label=lab, zorder=6)
     y, w = np.array([o["zero"] - o["formula"]["zero"] for o in v]), np.array([o["formula"]["width"] ** -2 for o in v])
     b.plot(w, y, m, color=col, ms=3.8, mfc="white", mew=0.9)
-    k = np.argsort(w)[: 3 if st == "0" else 1]
-    b.plot([0, 0.17], [0, 0.17 * (y[k] * w[k]).sum() / (w[k] ** 2).sum()], color=col, lw=0.8, ls=":")
-a.errorbar(list(DROPS), [v[0] for v in DROPS.values()], [v[1] for v in DROPS.values()], fmt="*", color="k", ms=6.5, elinewidth=0.8, label="drops", zorder=5)
+    if st == "0":  # proportional to 1/W^2, fitted to the three widest interfaces
+        k = np.argsort(w)[:3]
+        b.plot([0, 0.17], [0, 0.17 * (y[k] * w[k]).sum() / (w[k] ** 2).sum()], color=col, lw=0.8, ls=":")
+a.errorbar(list(DROPS), [v[0] for v in DROPS.values()], [v[1] for v in DROPS.values()], fmt="*", color="#c77c1e", ms=9, elinewidth=0.8, label="drops", zorder=4)
 a.set(xlabel=r"$G$", ylabel=r"$\Lambda^\ast$", xlim=(-5.95, -4.1), ylim=(0.06, 0.36))
 a.legend(fontsize=6.2, frameon=False, loc="upper right", handlelength=1.4, labelspacing=0.3)
 b.axhline(0, color="0.6", lw=0.5)
