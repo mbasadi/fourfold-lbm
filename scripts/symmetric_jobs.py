@@ -73,3 +73,10 @@ for R in (20, 30, 40):
         print(16 * R, f"{R + 0.3 + 0.25 * k:.2f}", 0, 700000, "1e-10", f"out/box_G-5.0_L0.25_R{R}_k{k}.bin", 1.0, 0.25, "-5.0", *RHO["-5.0"])
 for tp in (2.0, 1.0, 0.7, 0.6):
     print(160, "20.30", 0, 200000, "4e-11", f"out/visc_G-5.5_L0.2_t{tp}.bin", tp, 0.2, "-5.5", *RHO["-5.5"])
+for R in (20, 30, 40, 60):  # eightfold part at a value of Lambda close to the zero of the fourfold part (predictions: scripts/harmonics.py)
+    for k in range(4):
+        print(8 * R, f"{R + 0.3 + 0.25 * k:.2f}", 0, 700000, "4e-11", f"out/eight_G-5.5_L0.2_R{R}_k{k}.bin", 2.0, "0.2", "-5.5", *RHO["-5.5"])
+for R in (20, 30, 40, 60, 90):  # psi = exp(-1/rho), run with EXPINV=1 (predictions: theory/other_psi.py; comparison: scripts/second_psi.py)
+    for lam in ("0.125", "0.25"):
+        for k in range(4):
+            print(8 * R if R < 90 else 540, f"{R + 0.3 + 0.25 * k:.2f}", 0, 700000, "4e-11" if R < 90 else "8e-11", f"out/psi_G-9.6_L{lam}_R{R}_k{k}.bin", 4.0, lam, "-9.6", 2.572, 0.398)
