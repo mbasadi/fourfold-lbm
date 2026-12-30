@@ -70,7 +70,7 @@ def flat_links():
                     bbox=dict(fc="white", ec="none", pad=0.15, alpha=0.85))
         arrow(ax, (-h + 0.2, h - 0.35), tuple(np.array([-h + 0.2, h - 0.35]) + 1.1 * N / np.linalg.norm(N)),
               color="k", lw=1.0, ms=7)
-        ax.text(-h + 0.25, h - 0.05, r"$\mathbf{n}$", fontsize=8, ha="left", va="bottom")
+        ax.text(-h + 0.25, h - 0.05, r"$\mathbf{n}$", fontsize=8, ha="left", va="bottom", zorder=5, bbox=dict(fc="white", ec="none", pad=0.6, alpha=0.9))
         ax.set_xlim(-h - 0.5, h + 0.5)
         ax.set_ylim(-h - 0.5, h + 0.5)
         ax.set_aspect("equal")

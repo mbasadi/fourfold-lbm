@@ -99,7 +99,7 @@ def figure():
         a.plot([140, 175], [z, z], color=c, lw=1.1, ls=":")
         a.text(33, {"G-5.8": 0.269, "G-5.5": 0.207, "G-5.0": 0.151}[G], f"$G={G[1:]}$", color=c, fontsize=8)
         print(G, "limit", round(z, 4), "large", np.round(big, 4).tolist(), "small", np.round(small, 4).tolist(), "theory at 20, 40, 90", [round(root(*theory(T, G, q)), 3) for q in (20, 40, 90)])
-    a.set(xscale="log", xlim=(13, 175), ylim=(0.05, 0.29), xlabel=r"$R$", ylabel=r"$\Lambda$ of a round drop")
+    a.set(xscale="log", xlim=(13, 175), ylim=(0.05, 0.29), xlabel=r"$R$", ylabel=r"$\Lambda$ at which $a_4=0$")
     a.set_xticks([15, 20, 30, 40, 60, 90, 140], ["15", "20", "30", "40", "60", "90", "140"])
     a.minorticks_off()
     fig.savefig(ROOT / "manuscript/figs/round_lambda.pdf")

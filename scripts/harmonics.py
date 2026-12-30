@@ -52,18 +52,22 @@ def predict(variant):
     return out
 
 
-def measure(path):
-    sys.path.insert(0, str(ROOT / "analysis"))
+def amplitudes(path):
+    """mean radius and amplitudes a4, a8, a12 of the density contour (mean of the two bulk densities) of a drop centered on the node L/2"""
     from scipy.ndimage import map_coordinates, spline_filter
     from scipy.optimize import brentq
 
-    lam, R, k = re.match(r"eight_G-5.5_L([\d.]+)_R(\d+)_k(\d)", Path(path).stem).groups()
     L = round((Path(path).stat().st_size / 40) ** 0.5)
     r = np.fromfile(path).reshape(5, L, L)[0]
     level, s, c = (r[L // 2, L // 2] + r[0, 0]) / 2, spline_filter(r, order=5, mode="grid-wrap"), L // 2
     th, R0 = np.arange(720) * np.pi / 360, np.sqrt((r > level).sum() / np.pi)
     q = np.array([brentq(lambda x: map_coordinates(s, [[c + x * np.sin(t)], [c + x * np.cos(t)]], order=5, mode="grid-wrap", prefilter=False)[0] - level, R0 - 4, R0 + 4, xtol=1e-11) for t in th])  # noqa: B023
-    return dict(Lambda=float(lam), Rt=int(R), k=int(k), taup=2.0, R=float(q.mean()), **{f"a{n}": float(2 * np.mean(q * np.cos(n * th)) / q.mean()) for n in (4, 8, 12)})
+    return dict(R=float(q.mean()), **{f"a{n}": float(2 * np.mean(q * np.cos(n * th)) / q.mean()) for n in (4, 8, 12)})
+
+
+def measure(path):
+    lam, R, k = re.match(r"eight_G-5.5_L([\d.]+)_R(\d+)_k(\d)", Path(path).stem).groups()
+    return dict(Lambda=float(lam), Rt=int(R), k=int(k), taup=2.0, **amplitudes(path))
 
 
 if __name__ == "__main__":

@@ -24,8 +24,8 @@ def pred(c):
     return np.array([o["a4"] for o in c["theory"]]) - c["limit"]["a4"][0]
 
 
-fig, axs = plt.subplots(1, 4, figsize=(7.1, 2.15), gridspec_kw=dict(wspace=0.52, left=0.06, right=0.995, bottom=0.2, top=0.9))
-a, b, c, d = axs
+fig, axs = plt.subplots(2, 2, figsize=(7.1, 4.0), gridspec_kw=dict(wspace=0.24, hspace=0.36, left=0.08, right=0.99, bottom=0.09, top=0.95))
+a, b, c, d = axs.ravel()
 for q in cases:
     if q["kind"] != "large":
         continue
@@ -42,26 +42,26 @@ for q in cases:
     b.plot(t, y, "o" if st else "^", color="#1f5fa8" if st else "#c77c1e", ms=3.2, mfc="none", mew=0.7, label=None)
 a.axhline(0, color="0.7", lw=0.5, zorder=0)
 a.set(xlabel=r"$1/R$", xlim=(0, 0.053), ylim=(-0.017, 0.0375))
-a.set_ylabel(r"$R\,(a_4-B)$", labelpad=1)
-a.legend(fontsize=5.8, loc="upper left", handletextpad=0.1, borderaxespad=0.1, ncol=2, columnspacing=0.6)
+a.set_ylabel(r"$R\,(a_4^{\rm eq}-B)$", labelpad=1)
+a.legend(fontsize=7.5, loc="upper left", handletextpad=0.1, borderaxespad=0.1, ncol=2, columnspacing=0.6)
 v = np.array([-0.02, 0.034])
 b.plot(v, v, "k:", lw=0.7)
 b.plot([], [], "o", color="#1f5fa8", mfc="none", ms=3.2, label="lattice weights")
 b.plot([], [], "^", color="#c77c1e", mfc="none", ms=3.2, label="other stencils")
-b.set(xlabel=r"$R\,(a_4-B)$ predicted", xlim=v, ylim=v)
+b.set(xlabel=r"$R\,(a_4^{\rm eq}-B)$ predicted", xlim=v, ylim=v)
 b.set_ylabel("measured", labelpad=1)
-b.legend(fontsize=5.8, loc="upper left", handletextpad=0.1, borderaxespad=0.1)
+b.legend(fontsize=7.5, loc="upper left", handletextpad=0.1, borderaxespad=0.1)
 w = next(q for q in cases if q["kind"] == "wide" and q["Lambda"] == 0.25)
 R = np.array(w["R"])
 F, C = (1e4 * np.array([o[k] for o in w["theory"]]) for k in ("aF", "aC"))
 L = next(q for q in cases if q["kind"] == "large" and q["model"] == "G-5.5" and q["Lambda"] == 0.25)
 for y, col, ls, name, yy in ((C, "#b2312c", "--", "collision", 30.5), (F, "#1f5fa8", "-.", "force", -13.5), (F + C, "k", "-", "sum", 14.5)):
     c.plot(R, y, color=col, ls=ls, lw=1.1)
-    c.text(95, yy, name, fontsize=6.5, color="0.15")
+    c.text(95, yy, name, fontsize=8, color="0.15")
 c.plot(L["R"], 1e4 * np.array(L["a4"]), "o", ms=3.8, mfc="white", mec="k", mew=0.8)
 c.axhline(0, color="0.7", lw=0.5, zorder=0)
 c.set(xscale="log", xlabel=r"$R$", ylim=(-26, 38), xlim=(12, 330))
-c.set_ylabel(r"$10^4a_4$", labelpad=-2)
+c.set_ylabel(r"$10^4a_4^{\rm eq}$", labelpad=-2)
 c.set_xticks([20, 50, 100, 200], ["20", "50", "100", "200"])
 c.minorticks_off()
 T = json.load(open(ROOT / "data/closure/blind_drops.json"))["rows"]
@@ -74,9 +74,9 @@ for (m, lam), lab, col, mk in ((("m2", 0.25), r"$\alpha=2$, $\Lambda=1/4$", "#c7
     d.plot(R, y * R, mk, color=col, ms=4, mfc="white", mew=0.9, label=lab)
 d.axhline(0, color="0.7", lw=0.5, zorder=0)
 d.set(xlabel=r"$R$", ylim=(-0.135, 0.26), xlim=(10, 65))
-d.set_ylabel(r"$a_4R$", labelpad=-1)
-d.legend(fontsize=5.8, loc="upper left", handletextpad=0.1, borderaxespad=0.1, labelspacing=0.25)
-for x, n in zip(axs, "abcd"):
+d.set_ylabel(r"$a_4^{\rm eq}R$", labelpad=1)
+d.legend(fontsize=7.5, loc="upper left", handletextpad=0.1, borderaxespad=0.1, labelspacing=0.25)
+for x, n in zip(axs.ravel(), "abcd"):
     x.set_title(f"({n})", fontsize=8, loc="left", pad=3)
 fig.savefig(ROOT / "manuscript/figs/round_drop.pdf")
 fig.savefig("/tmp/round_drop.png", dpi=220)
