@@ -308,8 +308,29 @@ MODELS = {
 S6 = 1 / 6
 
 
-def drop(model, lam, Rd, tries=3):
-    """round drop of equimolar radius Rd and its fourfold response, split into the parts due to the force stencil (F) and to the collision and streaming (C)"""
+def on_nodes(d, shifts=16, amplitude=0.01):
+    """a4 of the density contour of the calculated drop, read from the values at the lattice nodes as on the simulated drops (analysis/an.py: cubic splines),
+    averaged over the position of the interface between the nodes (the profile shifted by 0 to 1 lattice units), minus the a4 of the exact contour: value for the
+    round drop plus the part linear in the deformation, from a deformation of +-<amplitude> lattice units (the calculated density is linear in it)"""
+    sys.path.insert(0, str(ROOT / "analysis"))
+    from an import measure
+
+    even = lambda y: CubicSpline(np.r_[-d.r[:8][::-1], d.r], np.r_[y[:8][::-1], y])  # noqa: E731
+    r0, r4, L = even(d.rho), even(d.x4[: d.N]), int(2 * d.Rd + 30) // 2 * 2
+    y, x = np.mgrid[0:L, 0:L] - L // 2
+    r, c4, out = np.hypot(x, y), np.cos(4 * np.arctan2(y, x)), []
+    exact = -float(r4(d.Rd) / r0(d.Rd, 1))  # displacement of the contour, lattice units
+    f = amplitude / max(abs(exact), amplitude)
+    for s in np.arange(shifts) / shifts:
+        q = np.minimum(np.abs(r - s), d.r[-1] - 1)
+        p, m = (measure(r0(q) + e * f * r4(q) * c4)["a4"] for e in (1, -1))
+        out.append((p + m) / 2 + ((p - m) / 2 / f - exact / (d.Rd + s)))
+    return float(np.mean(out))
+
+
+def drop(model, lam, Rd, tries=3, nodes=False):
+    """round drop of equimolar radius Rd and its fourfold response, split into the parts due to the force stencil (F) and to the collision and streaming (C);
+    nodes: with the difference between the contour read at the lattice nodes and the exact contour"""
     st, g, rl, rv, w = MODELS[model]
     mix = None
     if model == "truncated":  # the stencil that solver/sc2d.c applied for FORCE_MIX = -0.5: the negative weight left out
@@ -326,6 +347,8 @@ def drop(model, lam, Rd, tries=3):
     # density contour at the equimolar radius, for the data measured on contours
     c = float(-CubicSpline(d.r, d.x4[: d.N])(d.Rd) / CubicSpline(d.r, d.rho)(d.Rd, 1) / d.Rd)
     p = lambda r: r / 3 + g * (1 - np.exp(-r)) ** 2 / 6  # noqa: E731
+    if nodes:
+        o["nodes"] = on_nodes(d)
     return dict(o, model=model, aF=F["a4"], aC=C["a4"], mF=F["m"], mC=C["m"], contour=c, sigma=float(d.Rd * (p(d.rho[0]) - p(d.rho[-1]))), rho_in=float(d.rho[0]), rho_out=float(d.rho[-1]), err=float(d.err))
 
 

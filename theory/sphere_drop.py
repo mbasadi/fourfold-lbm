@@ -194,7 +194,29 @@ class Sphere(rd.Drop):
         return dict(R=float(R), a4=float(ceq), contour=con, Lambda=self.lam, m_v=float(m), t_v=float(t))
 
 
-def drop(lam, Rd, g=-5.5, h=0.25, nchi=24, rmax=None, tries=3):
+def on_nodes(d, shifts=8, amplitude=0.01, count=4000):
+    """c4 of the density contour of the calculated sphere, read from the values at the lattice nodes as on the simulated spheres (analysis/an3d_sym.py), averaged
+    over the position of the interface between the nodes, minus the c4 of the exact contour; as on_nodes in theory/round_drop.py"""
+    sys.path.insert(0, str(ROOT / "analysis"))
+    from an3d_sym import measure
+
+    even = lambda y: CubicSpline(np.r_[-d.r[:8][::-1], d.r], np.r_[y[:8][::-1], y])  # noqa: E731
+    r0, r4, M = even(d.rho), even(d.x4[: d.N]), int(d.Rd + 18)
+    g = np.arange(M, dtype=float) ** 2
+    r = np.sqrt(g[:, None, None] + g[None, :, None] + g[None, None, :])
+    q = g[:, None, None] ** 2 + g[None, :, None] ** 2 + g[None, None, :] ** 2
+    Y = 5 * np.sqrt(21) / 4 * (q / np.maximum(r, 1) ** 4 - 0.6)
+    exact = -float(r4(d.Rd) / r0(d.Rd, 1))
+    f, out = amplitude / max(abs(exact), amplitude), []
+    for s in np.arange(shifts) / shifts:
+        x = np.minimum(np.abs(r - s), d.r[-1] - 1)
+        a, b = r0(x), f * r4(x) * Y
+        p, m = (measure(a + e * b, count)["c4"] for e in (1, -1))
+        out.append((p + m) / 2 + ((p - m) / 2 / f - exact / (d.Rd + s)))
+    return float(np.mean(out))
+
+
+def drop(lam, Rd, g=-5.5, h=0.25, nchi=24, rmax=None, tries=3, nodes=False):
     d = Sphere(lam, g=g, h=h, nchi=nchi, rmax=rmax or 4 * Rd + 20)
     R0 = Rd
     for _ in range(tries):
@@ -205,6 +227,8 @@ def drop(lam, Rd, g=-5.5, h=0.25, nchi=24, rmax=None, tries=3):
     F, C = d.fourfold(1, 0), d.fourfold(0, 1)
     o = d.fourfold()
     p = lambda r: r / 3 + g * (1 - np.exp(-r)) ** 2 / 6  # noqa: E731
+    if nodes:
+        o["nodes"] = on_nodes(d)
     return dict(o, cF=F["contour"], cC=C["contour"], sigma=float(d.Rd * (p(d.rho[0]) - p(d.rho[-1])) / 2), rho_in=float(d.rho[0]), rho_out=float(d.rho[-1]), err=float(d.err), s0=float(d.s0))
 
 
@@ -309,6 +333,7 @@ def scan():
 
 
 def report():
+    """the exact contour of the calculated density; with the contour read at the lattice nodes: scripts/sphere_nodes.py"""
     cases = json.load(open(ROOT / "data/closure/sphere_drop.json"))
     lam = np.array([c["Lambda"] for c in cases])
     zero = lambda y: float(np.interp(0, y, lam))  # noqa: E731

@@ -1,5 +1,5 @@
 """Shape of a large drop in all harmonics cos(n theta), n = 4, 8, 12, from the flux of flat interfaces.
-Shape law for mode n (elimination of App. D for a general n): a_n = -(2/n) nu (m_l + m_v)/sigma - Z_n/(sigma R), hence a_n -> -(4/n) nu m_n/sigma.
+Shape law for mode n (elimination of App. D for a general n): a_n = -(2/n) (nu_l m_l + nu_v m_v)/sigma - Z_n/(sigma R), with one viscosity a_n = -(2/n) nu (m_l + m_v)/sigma - Z_n/(sigma R), hence a_n -> -(4/n) nu m_n/sigma.
 harmonics.py            the shape law checked symbolically for n = 4, 8, 12; predictions -> data/closure/harmonics.json
 harmonics.py drops DIR  a4, a8, a12 of the drops DIR/eight_*.bin (scripts/symmetric_jobs.py) -> data/closure/eightfold_drops.json
 harmonics.py report     comparison"""
@@ -17,13 +17,13 @@ SIGMA = {k: v["sigma"] for k, v in json.load(open(D / "virial_tension.json")).it
 
 
 def shape_law(n):
-    """a_n from the Stokes flow of both phases and the layer conditions, for a general even mode n"""
+    """a_n from the Stokes flow of both phases and the layer conditions, for a general even mode n and different kinematic viscosities nu_l, nu_v of the phases"""
     import sympy as sp
 
-    r, R, nu, s, a, Z, T = sp.symbols("r R nu sigma a Z T", positive=True)
+    r, R, nl, nv, s, a, Z, T = sp.symbols("r R nu_l nu_v sigma a Z T", positive=True)
     ml, mv, tl, tv, rl, rv, A, B = sp.symbols("m_l m_v t_l t_v rho_l rho_v A B")
     out = {}
-    for side, p, q, rho, m, t in (("l", n, n + 2, rl, ml, tl), ("v", -n, 2 - n, rv, mv, tv)):
+    for side, p, q, rho, nu, m, t in (("l", n, n + 2, rl, nl, ml, tl), ("v", -n, 2 - n, rv, nv, mv, tv)):
         f = A * r**p + B * r**q  # stream function f(r) sin(n theta): u_r = n f/r cos, u_theta = -f' sin
         f = f.subs(sp.solve([(rho * n * f / r).subs(r, R) - m, (-sp.diff(f, r)).subs(r, R) - t], [A, B], dict=True)[0])
         ur, ut, mu = n * f / r, -sp.diff(f, r), rho * nu
@@ -32,7 +32,7 @@ def shape_law(n):
     N, S = (R * (out["v"][i] - out["l"][i]) for i in (0, 1))
     Q, Tt = -n * (s * a + Z / R), T - s * a
     x = sp.solve([sp.Eq(N, Tt - n * Q), sp.Eq(S, n * Tt - Q)], [a, T], dict=True)[0][a]
-    return sp.simplify(x + sp.Rational(2, n) * nu * (ml + mv) / s + Z / (s * R)) == 0
+    return sp.simplify(x + sp.Rational(2, n) * (nl * ml + nv * mv) / s + Z / (s * R)) == 0
 
 
 def predict(variant):

@@ -1,0 +1,41 @@
+\contentsline {title}{Supplemental Material: Drop deformation by spurious evaporation and condensation\\ in pseudopotential lattice Boltzmann models}{1}{}
+\tocdepth@munge 
+\contentsline {section}{\numberline {}Contents}{1}{}
+\tocdepth@restore 
+\contentsline {section}{\numberline {S1}Remarks on the steady-state equations}{1}{}
+\contentsline {subsection}{\numberline {A}The second-order moment and the viscosity}{1}{}
+\contentsline {subsection}{\numberline {B}Gradient expansion of the rest condition}{1}{}
+\contentsline {subsection}{\numberline {C}Nonuniform states at rest}{2}{}
+\contentsline {section}{\numberline {S2}Disturbed flat interfaces}{3}{}
+\contentsline {section}{\numberline {S3}Shape measurement}{3}{}
+\contentsline {section}{\numberline {S4}Fits to small drops}{4}{}
+\contentsline {subsection}{\numberline {A}The finite-size coefficient}{4}{}
+\contentsline {subsection}{\numberline {B}Fitted and predicted anisotropy}{4}{}
+\contentsline {subsection}{\numberline {C}Fitted and asymptotic zeros}{4}{}
+\contentsline {section}{\numberline {S5}Vapor inertia and a liquid-only form of the shape law}{4}{}
+\contentsline {section}{\numberline {S6}Flat interfaces with a flux}{5}{}
+\contentsline {section}{\numberline {S7}Errors of the large drops}{6}{}
+\contentsline {section}{\numberline {S8}Lattice offsets}{7}{}
+\contentsline {section}{\numberline {S9}Bubbles and free large drops}{8}{}
+\contentsline {subsection}{\numberline {A}Bubbles}{8}{}
+\contentsline {subsection}{\numberline {B}Free large drops}{8}{}
+\contentsline {section}{\numberline {S10}Drops without the second-order moment}{9}{}
+\contentsline {section}{\numberline {S11}Other force stencils and the interface width}{9}{}
+\contentsline {section}{\numberline {S12}A second interaction function}{11}{}
+\contentsline {section}{\numberline {S13}Terms of order $1/R$}{12}{}
+\contentsline {subsection}{\numberline {A}The finite-size part on the drops}{12}{}
+\contentsline {subsection}{\numberline {B}The layer part}{12}{}
+\contentsline {subsection}{\numberline {C}The flux at order $1/R$}{13}{}
+\contentsline {subsection}{\numberline {D}The feedback at finite radius}{14}{}
+\contentsline {section}{\numberline {S14}Curved inner problem}{14}{}
+\contentsline {subsection}{\numberline {A}Order-one states}{14}{}
+\contentsline {subsection}{\numberline {B}First order}{15}{}
+\contentsline {subsection}{\numberline {C}Order-one liquid velocity}{15}{}
+\contentsline {section}{\numberline {S15}Surface of tension of flat states}{16}{}
+\contentsline {section}{\numberline {S16}Expansion in the lattice anisotropy}{16}{}
+\contentsline {subsection}{\numberline {A}Averaged link sums}{16}{}
+\contentsline {subsection}{\numberline {B}Results}{17}{}
+\contentsline {subsection}{\numberline {C}Leading order in the gradients}{17}{}
+\contentsline {section}{\numberline {S17}Three-dimensional drops}{19}{}
+\contentsline {subsection}{\numberline {A}Prediction from flat interfaces}{19}{}
+\contentsline {subsection}{\numberline {B}Finite-size part of spheres}{19}{}

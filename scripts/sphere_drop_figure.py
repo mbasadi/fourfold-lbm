@@ -8,12 +8,14 @@ import numpy as np
 from paper_figures import BLUE, DATA, FIGS, GREEN, GREY, RED, W1
 
 cases = json.load(open(DATA / "closure/sphere_drop.json"))
+nodes = json.load(open(DATA / "closure/sphere_nodes.json"))  # contour read at the lattice nodes (scripts/sphere_nodes.py)
 lam = np.array([c["Lambda"] for c in cases])
 fig, (a, b) = plt.subplots(2, 1, figsize=(W1, 3.9), sharex=True, gridspec_kw=dict(hspace=0.08))
 fd, ft, sub, rows = [], [], [], {13: [], 20: [], 26: []}
 for c in cases:
     R, y = np.array(c["R"]), np.array(c["c4R"])
     fin = np.array([o["contour"] for o in c["theory"]]) - c["limit"]["contour"][0]
+    fin = fin + [[q["nodes"] for q in nodes if q["Lambda"] == c["Lambda"] and abs(q["R"] - r) < 1e-9][0] for r in R]
     t = (c["B_flat"] + fin) * R
     for r, u, v in zip(R, y, t):
         rows[min(rows, key=lambda q: abs(q - r))].append((c["Lambda"], u, v))

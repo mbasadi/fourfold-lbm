@@ -1,6 +1,6 @@
 """Size-independent anisotropy against the width of the interface, from flat interfaces that carry a flux (as theory/closure_cont.py and theory/zero_formula.py flux):
 the interface widened by a weaker attraction (G = -5.5, -5.0, -4.8, -4.4 with the lattice weights) and by the stencils of Lulli and Ching isotropic to sixth order
-(e4 = 2/5, 4/5, 9/5 at G = -5.5). Slabs and grids of the list CASES in theory/zero_formula.py, plateaus read at 4-5 widths from the interface.
+(e4 = 2/5, 4/5, 6/5, 9/5 at G = -5.5). Slabs and grids of the list CASES in theory/zero_formula.py, plateaus read at 4-5 widths from the interface.
 width_flux.py [compute] -> data/closure/width_flux.json"""
 import json
 import sys
@@ -13,7 +13,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "theory"))
 OUT = ROOT / "data/closure/width_flux.json"
-NAMES = ("G-5.5", "G-5.0", "G-4.8", "G-4.4", "6", "e0.8", "e1.8")
+NAMES = ("G-5.5", "G-5.0", "G-4.8", "G-4.4", "6", "e0.8", "e1.2", "e1.8")
+EIGHT = ("8", "8_G-4.8", "8_G-4.4")  # the eighth-order stencil at Lambda = 1/8 and other strengths of the interaction
 
 
 def one(a):
@@ -43,4 +44,4 @@ def one(a):
 
 if __name__ == "__main__":
     with ProcessPoolExecutor(2) as ex:
-        json.dump(list(ex.map(one, [(n, x) for x in (0.125, 0.25) for n in NAMES])), open(OUT, "w"), indent=1)
+        json.dump(list(ex.map(one, [(n, x) for x in (0.125, 0.25) for n in NAMES] + [(n, 0.125) for n in EIGHT] + [(n, 0.5) for n in ("6", "e0.8", "e1.2", "e1.8")])), open(OUT, "w"), indent=1)

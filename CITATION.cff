@@ -6,8 +6,8 @@ authors:
     given-names: Mohammad Bagher
     orcid: "https://orcid.org/0000-0002-2167-0906"
 repository-code: "https://github.com/mbasadi/fourfold-lbm"
-doi: "10.5281/zenodo.24982016"
-version: "1.0.1"
-date-released: 2026-12-08
+doi: "10.5281/zenodo.25817988"
+version: "1.1"
+date-released: 2026-12-30
 type: software
 license: MIT

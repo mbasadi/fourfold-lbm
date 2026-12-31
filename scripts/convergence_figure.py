@@ -41,7 +41,7 @@ def main():
         ax.set_xlabel(r"$1/R$")
         ax.set_title(LAB[lam], fontsize=8, pad=3)
         print(lam, y.round(4))
-    axs[0].set_ylabel(r"$R\,(a_4^{\rm eq}-B)$")
+    axs[0].set_ylabel(r"$R\,(a_4^{\rm eq}-B_{\rm flux})$")
     axs[0].set_ylim(-0.022, 0.032)
     h = [Line2D([], [], color="0.3", marker="o", ls="", ms=4.2, mfc="white", mew=0.9), Line2D([], [], color="0.3", lw=0.9),
          Line2D([], [], color="0.6", marker="*", ls="", ms=8, mec="k", mew=0.4)]

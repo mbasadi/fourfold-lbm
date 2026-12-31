@@ -1,7 +1,7 @@
 {
   "title": "fourfold-lbm: Lattice Boltzmann code and data for the fourfold deformation of drops",
   "upload_type": "software",
-  "description": "<p>Code and data for the article <em>Drop deformation by spurious evaporation and condensation in pseudopotential lattice Boltzmann models</em> (submitted to Physical Review E).</p><ul><li><code>solver/</code>: D2Q9 and D3Q19 pseudopotential lattice Boltzmann solvers (TRT collision, Guo forcing)</li><li><code>theory/</code>: exact steady-state equations, one-dimensional flat-interface solver, kinetic-relation and curved inner-problem solvers, checks of Propositions 1 and 2</li><li><code>scripts/</code>, <code>analysis/</code>: simulation drivers, shape measurement, and the scripts that produce every figure and table</li><li><code>data/</code>: the data behind every figure and table</li><li><code>manuscript/</code>: the article source and PDF</li></ul><p>Licenses: code under the MIT License (LICENSE); data and figures (data/, manuscript/figs/) under CC BY 4.0 (LICENSE-DATA). The manuscript text is not covered by either license.</p>",
+  "description": "<p>Code and data for the article <em>Drop deformation by spurious evaporation and condensation in pseudopotential lattice Boltzmann models</em>.</p><ul><li><code>solver/</code>: D2Q9 and D3Q19 pseudopotential lattice Boltzmann solvers (TRT collision, Guo forcing)</li><li><code>theory/</code>: exact steady-state equations, one-dimensional flat-interface solver, expansion in the lattice anisotropy for drops and spheres, zero of the anisotropy from the equation of state</li><li><code>scripts/</code>, <code>analysis/</code>: run lists of the simulations, shape measurement, and the scripts that produce the figures and tables</li><li><code>data/</code>: the data of the figures and tables</li><li><code>manuscript/</code>: the article and its Supplemental Material (source and PDF)</li></ul><p>Licenses: code under the MIT License (LICENSE); data and figures (data/, manuscript/figs/) under CC BY 4.0 (LICENSE-DATA). The manuscript text is not covered by either license.</p>",
   "creators": [
     {
       "name": "Asadi, Mohammad Bagher",
@@ -11,7 +11,7 @@
   ],
   "license": "mit",
   "access_right": "open",
-  "version": "1.0.1",
+  "version": "1.1",
   "keywords": [
     "lattice Boltzmann",
     "pseudopotential model",

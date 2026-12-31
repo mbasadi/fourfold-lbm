@@ -1,7 +1,9 @@
 """Lambda at which a drop is round (a4 = 0 on the density contour) against its radius, for three interaction strengths.
-Lines: theory, a4(R) = B_flux + a4^(1)(R) - a4^(1)(infinity), with the contour term of theory/round_drop.py. Symbols: drops; the difference between drops and
+Lines: theory, a4(R) = B_flux + a4^(1)(R) - a4^(1)(infinity), with the contour term of theory/round_drop.py, the contour read from the values at the lattice nodes as on
+the drops (on_nodes). Symbols: drops; the difference between drops and
 theory is interpolated in ln Lambda between the simulated values.
-round_lambda.py compute -> data/closure/round_lambda.json;  round_lambda.py -> manuscript/figs/round_lambda.pdf"""
+round_lambda.py compute -> data/closure/round_lambda.json; round_lambda.py contour -> data/closure/contour_term.json (contour minus equimolar surface, theory
+and drops of Table II, and its part in the bias of the linear fits);  round_lambda.py -> manuscript/figs/round_lambda.pdf"""
 import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
@@ -21,7 +23,7 @@ near = lambda a, b: abs(a - b) < 2e-3  # noqa: E731
 def one(a):
     from round_drop import drop
 
-    o = drop(*a, tries=1 if a[2] > 200 else 3)
+    o = drop(*a, tries=1 if a[2] > 200 else 3, nodes=a[2] < 150)
     print(a, o["a4"], flush=True)
     return o
 
@@ -40,7 +42,7 @@ def compute():
             v = np.array([(1 / res[G, x, R]["R"], res[G, x, R]["a4"]) for R in LIM]) if not q else None
             lim = q[0]["limit"]["a4"][0] if q else float(np.polyfit(v[:, 0], v[:, 1], 3)[-1])
             B = [r["B"]["spline"] for r in json.load(open(D / "closure2_quadrature.json"))[G] if near(r["Lambda"], x)][0]
-            out.append(dict(model=G, Lambda=x, B=B, limit=lim, R=[res[G, x, R]["R"] for R in RS], a4=[res[G, x, R]["a4"] for R in RS], contour=[res[G, x, R]["contour"] for R in RS]))
+            out.append(dict(model=G, Lambda=x, B=B, limit=lim, R=[res[G, x, R]["R"] for R in RS], a4=[res[G, x, R]["a4"] for R in RS], contour=[res[G, x, R]["contour"] + res[G, x, R]["nodes"] for R in RS]))
     json.dump(out, open(D / "round_lambda.json", "w"), indent=1)
 
 
@@ -105,5 +107,26 @@ def figure():
     fig.savefig(ROOT / "manuscript/figs/round_lambda.pdf")
 
 
+def contour():
+    """contour minus equimolar amplitude: theory with the reading at the nodes against the averages of the large drops; bias of the linear fits"""
+    S = json.load(open(D / "symmetric_drops.json"))
+    small = [f for f in json.load(open(D / "symmetric_map.json"))["fits"] if 0.12 < f["Lambda"] < 0.51]
+    fix = lambda x: 1 / 6 if near(x, 1 / 6) else x  # noqa: E731
+    big = sorted({(r["G"], r["Lambda"]) for r in S["runs"]})
+    jobs = [(f"G{G}", fix(L), float(R)) for G, L in big for R in (20, 30, 40, 60, 90, 140)] + [(f"G{f['G']}", fix(f["Lambda"]), float(R)) for f in small for R in f["R"]]
+    with ProcessPoolExecutor(2) as ex:
+        res = dict(zip(jobs, ex.map(one, jobs)))
+    out = dict(large=[], small=[])
+    for G, L in big:
+        for R in (20, 30, 40, 60, 90, 140):
+            o = res[f"G{G}", fix(L), float(R)]
+            v = [r["a4"] - r["a4_eq"] for r in S["runs"] if (r["G"], r["Lambda"], r["Rt"]) == (G, L, R) and r["taup"] >= 2]
+            out["large"].append(dict(G=G, Lambda=L, R=R, theory=o["contour"] - o["a4"] + o["nodes"], nodes=o["nodes"], drops=float(np.mean(v)), n=len(v)))
+    for f in small:
+        o, R = [res[f"G{f['G']}", fix(f["Lambda"]), float(R)] for R in f["R"]], np.array(f["R"])
+        out["small"].append(dict(G=f["G"], Lambda=f["Lambda"], R=f["R"], bias=float(np.polyfit(R, R * [q["contour"] - q["a4"] + q["nodes"] for q in o], 1)[0])))
+    json.dump(out, open(D / "contour_term.json", "w"), indent=1)
+
+
 if __name__ == "__main__":
-    compute() if sys.argv[1:] == ["compute"] else figure()
+    dict(compute=compute, contour=contour).get("".join(sys.argv[1:]), figure)()

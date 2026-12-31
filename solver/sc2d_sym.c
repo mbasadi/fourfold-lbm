@@ -9,6 +9,7 @@
 // environment variable EXPINV=1: psi = exp(-1/rho) instead of 1 - exp(-rho).
 // environment variable REC=<n>: every n steps the time and the position of the interface (mean of rho_l and rho_v) in the rows y = 0, 1, ..., up to the
 // diagonal, and the density at the center and in the corner of the box, are appended to out.bin.rec (doubles; first number: values per record).
+// environment variable POPS=<file>: the nine populations after the last collision, on the full box, are written to <file> (start for sc2d_free.c).
 // stops when max |rho(t) - rho(t - 10000)| < tol; writes the full box (rho, ux, uy, Fx, Fy) as sc2d.c does,
 // with the drop at node L/2 (centre 0) or L/2 - 1/2 (centre 1).
 #include <math.h>
@@ -139,4 +140,11 @@ int main(int n_, char **v) {
     int a = x - L / 2, b = y - L / 2, sa = 1, sb = 1;  // image in the quadrant; centre 1: x >= L/2 is a >= 0 -> a + 1/2
     if (a < 0) { a = c ? -a - 1 : -a; sa = -1; } if (b < 0) { b = c ? -b - 1 : -b; sb = -1; }
     Z[(k * (long)L + y) * L + x] = S[k][(b + 1) * W + a + 1] * (k == 1 || k == 3 ? sa : k == 2 || k == 4 ? sb : 1); }
+  if (getenv("POPS")) { double *B = malloc(8L * L * L); FILE *q = fopen(getenv("POPS"), "wb"); if (!q) return fprintf(stderr, "cannot write POPS\n"), 1;
+    for (int i = 0; i < 9; i++) { for (int y = 0; y < L; y++) for (int x = 0; x < L; x++) {
+        int a = x - L / 2, b = y - L / 2, ex = cx[i], ey = cy[i];
+        if (a < 0) a = c ? -a - 1 : -a, ex = -ex; if (b < 0) b = c ? -b - 1 : -b, ey = -ey;
+        B[(long)y * L + x] = g[mir(ex, ey)][(b + 1) * W + a + 1]; }
+      fwrite(B, 8, (long)L * L, q); }
+    fclose(q); }
   FILE *h = fopen(out, "wb"); fwrite(Z, 8, 5L * L * L, h); fclose(h); return 0; }
